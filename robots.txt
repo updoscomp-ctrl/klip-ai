@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://klip.updos.co.il/sitemap.xml
