@@ -254,7 +254,7 @@ const veil=$('#veil');$$('a[href^="#"]').forEach(l=>l.addEventListener('click',e
  veil.classList.add('on');setTimeout(()=>{scrollTo({top:y,behavior:'instant'});setTimeout(()=>{scrollTo({top:'top' in l.dataset?0:landAt(t),behavior:'instant'});veil.classList.remove('on')},300)},230)}));
 
 /* section menu: follows the page, swipes by finger with a soft tick, and lights the place you are in */
-{const box=$('#tabs .tk'),A=[...box.querySelectorAll('a')],ink=box.querySelector('.ink'),secs=A.map(l=>$(l.getAttribute('href'))),top=$$('nav>a[href^="#"]');let on=-1,mid=-1,own=-1e9,q=0,lockTo=-1,lockT=0;
+{const box=$('#tabs .menurow'),A=[...box.querySelectorAll('a')],ink=box.querySelector('.ink'),secs=A.map(l=>$(l.getAttribute('href'))),top=$$('nav>a[href^="#"]');let on=-1,mid=-1,own=-1e9,q=0,lockTo=-1,lockT=0;
  const flat=()=>calm||window.STILL||document.documentElement.classList.contains('still');
  const bend=()=>{q=0;if(!box.clientWidth)return;const c=box.scrollLeft+box.clientWidth/2;let b=0,bd=1e9;A.forEach((l,i)=>{const d=l.offsetLeft+l.offsetWidth/2-c,t=Math.max(-1,Math.min(1,d/(box.clientWidth*.56))),m=Math.abs(d);if(m<bd){bd=m;b=i}l._t=flat()?'':` rotateY(${(-t*34).toFixed(1)}deg) scale(${(1-Math.abs(t)*.1).toFixed(3)})`;l.style.transform=l._t});
   if(b!==mid){mid=b;if(performance.now()-own<1400)fx('tick',.4)}};
@@ -267,7 +267,7 @@ const veil=$('#veil');$$('a[href^="#"]').forEach(l=>l.addEventListener('click',e
  A.forEach((l,i)=>l.addEventListener('click',()=>{own=-1e9;lockT=performance.now()+1100;set(i);l.classList.remove('hit');void l.offsetWidth;l.classList.add('hit');setTimeout(spy,1150)}));
  addEventListener('scroll',spy,{passive:true});const re=()=>{put();bend();spy()};addEventListener('resize',re);document.fonts&&document.fonts.ready.then(re);re()}
 /* questions: subject on one side, answers beside it */
-{const G=$$('.qp .fg'),N=$('.qn');N.innerHTML=G.map((g,i)=>`<button type="button" data-g="${i}">${g.querySelector('h3').textContent}</button>`).join('');const pick=i=>{G.forEach((g,x)=>g.classList.toggle('on',x===i));N.querySelectorAll('button').forEach((b,x)=>b.setAttribute('aria-pressed',x===i))};pick(0);N.onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.g)}}
+{const G=$$('.qp .fg'),N=$('.qn');N.innerHTML=G.map((g,i)=>`<button type="button" data-g="${i}">${g.querySelector('h3').textContent}</button>`).join('');const pick=i=>{G.forEach((g,x)=>g.classList.toggle('on',x===i));$$('.qp details[open]').forEach(d=>d.open=false);N.querySelectorAll('button').forEach((b,x)=>b.setAttribute('aria-pressed',x===i))};pick(0);N.onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.g)}}
 /* accessibility menu, remembered on this device */
 {const d=$('#ad2'),c=document.documentElement.classList,o=window.A11Y||{},save=()=>{try{localStorage.setItem('klip-a11y',JSON.stringify(o))}catch(e){}},
 show=()=>d.querySelectorAll('[data-s]').forEach(b=>{const k=b.dataset.s;if(k==='reset')return;b.setAttribute('aria-pressed',!!o[k]);if(k==='size')b.textContent=o.size?`הגדלת טקסט ${o.size}`:'הגדלת טקסט'});
