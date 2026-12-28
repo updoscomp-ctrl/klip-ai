@@ -235,7 +235,7 @@ const nav=$('#nav'),bar=()=>nav.classList.toggle('on',scrollY>innerHeight*.5);ad
 const mb=$('#mus');const LOOP=79.9400,vs=$('#vol');let ac,mg,fxB=null,fxG=null,fxAt=0,mOn=true,loud=false;try{localStorage.removeItem('klip-music');mOn=sessionStorage.getItem('klip-music')!=='off';const q=localStorage.getItem('klip-vol');if(q!==null&&+q>=5&&+q<=100)vs.value=q}catch(e){}
 const FX={tick:[0,.37,.5],whoosh:[.49,1.02,.42],pick:[1.63,1.16,.5],boom:[2.91,3.4,.8],close:[6.43,.84,.5],pop:[7.39,.48,.45],sweep:[7.99,2.6,.34],done:[10.71,3.1,.42],air:[13.93,2,.3]};
 fx=(k,v=1)=>{if(!fxB||!mOn||ac.state!=='running'||document.hidden||(full&&!full.paused&&k!=='boom'))return;const n=performance.now();if(n-fxAt<70)return;fxAt=n;const q=FX[k],s=ac.createBufferSource(),g=ac.createGain();s.buffer=fxB;g.gain.value=q[2]*v*Math.pow(vs.value/100,1.2);s.connect(g);g.connect(fxG);s.start(0,q[0],q[1])};
-const mShow=()=>{const p=!!mOn;const live=p&&!!ac&&ac.state==='running';mb.setAttribute('aria-pressed',live);mb.setAttribute('aria-label',live?'השתקת המוזיקה':'הפעלת מוזיקה')};
+const mShow=()=>{const p=!!mOn;const live=p&&!!ac&&ac.state==='running';mb.classList.toggle('live',live);mb.setAttribute('aria-label',live?'השתקת המוזיקה':'הפעלת מוזיקה');mb.title=live?'לחצו להשתקה':'לחצו להפעלה';mb.querySelector('.lb').innerHTML=live?'<em>השתקת מוזיקה</em><s>השתקה</s>':'<em>הפעלת מוזיקה</em><s>הפעלה</s>'};
 const paint=()=>vs.style.setProperty('--v',(mOn?vs.value:0)+'%'),lvl=()=>.95*Math.pow(vs.value/100,1.6);paint();
 const mSet=()=>{if(!ac)return;const go=mOn&&!dlg.open&&hv.muted&&!document.hidden,n=ac.currentTime;mg.gain.cancelScheduledValues(n);mg.gain.setTargetAtTime(go?lvl():0,n,go?(loud?.05:.7):.12);loud=true;if(go)ac.resume()};
 function mStart(){if(ac)return;const X=window.AudioContext||window.webkitAudioContext;if(!X)return;ac=new X();ac.addEventListener('statechange',()=>{mShow();mSet()});mg=ac.createGain();mg.gain.value=0;mg.connect(ac.destination);fxG=ac.createGain();fxG.connect(ac.destination);fetch('media/fx.mp3').then(r=>r.arrayBuffer()).then(b=>new Promise((y,n)=>ac.decodeAudioData(b,y,n))).then(b=>fxB=b).catch(()=>{});
@@ -246,11 +246,25 @@ const early=()=>{if(!mOn||ac)return;mStart();ac&&ac.resume().catch(()=>{})};docu
 mb.onclick=()=>{if(!ac||ac.state!=='running'){mOn=true;mStart();ac&&ac.resume().catch(()=>{})}else mOn=!mOn;try{sessionStorage.setItem('klip-music',mOn?'on':'off')}catch(e){}if(mOn&&+vs.value<5)vs.value=60;paint();mShow();mSet()};
 vs.oninput=()=>{mOn=+vs.value>0;if(mOn){mStart();ac&&ac.resume().catch(()=>{})}try{localStorage.setItem('klip-vol',vs.value);sessionStorage.setItem('klip-music',mOn?'on':'off')}catch(e){}paint();mShow();mSet()};
 document.addEventListener('visibilitychange',mSet);dlg.addEventListener('close',mSet);hv.addEventListener('volumechange',mSet);full.addEventListener('play',mSet);mShow();
+const landAt=t=>Math.round(t.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(t).scrollMarginTop)||0));
 const veil=$('#veil');$$('a[href^="#"]').forEach(l=>l.addEventListener('click',e=>{const t=$(l.getAttribute('href'));if(!t)return;e.preventDefault();
- const y='top' in l.dataset?0:Math.round(t.getBoundingClientRect().top+scrollY),far=Math.abs(y-scrollY)>innerHeight*1.4;
+ const y='top' in l.dataset?0:landAt(t),far=Math.abs(y-scrollY)>innerHeight*1.4;
  if(!far||calm)return scrollTo({top:y,behavior:calm?'auto':'smooth'});
- veil.classList.add('on');setTimeout(()=>{scrollTo({top:y,behavior:'instant'});setTimeout(()=>{scrollTo({top:'top' in l.dataset?0:Math.round(t.getBoundingClientRect().top+scrollY),behavior:'instant'});veil.classList.remove('on')},300)},230)}));
+ veil.classList.add('on');setTimeout(()=>{scrollTo({top:y,behavior:'instant'});setTimeout(()=>{scrollTo({top:'top' in l.dataset?0:landAt(t),behavior:'instant'});veil.classList.remove('on')},300)},230)}));
 
+/* section menu: follows the page, swipes by finger with a soft tick, and lights the place you are in */
+{const box=$('#tabs .tr'),A=[...box.querySelectorAll('a')],ink=box.querySelector('.ink'),secs=A.map(l=>$(l.getAttribute('href'))),top=$$('nav>a[href^="#"]');let on=-1,mid=-1,own=-1e9,q=0,lockTo=-1,lockT=0;
+ const flat=()=>calm||window.STILL||document.documentElement.classList.contains('still');
+ const bend=()=>{q=0;if(!box.clientWidth)return;const c=box.scrollLeft+box.clientWidth/2;let b=0,bd=1e9;A.forEach((l,i)=>{const d=l.offsetLeft+l.offsetWidth/2-c,t=Math.max(-1,Math.min(1,d/(box.clientWidth*.56))),m=Math.abs(d);if(m<bd){bd=m;b=i}l._t=flat()?'':` rotateY(${(-t*34).toFixed(1)}deg) scale(${(1-Math.abs(t)*.1).toFixed(3)})`;l.style.transform=l._t});
+  if(b!==mid){mid=b;if(performance.now()-own<1400)fx('tick',.4)}};
+ const put=()=>{const l=A[on];if(!l||!l.offsetWidth)return;ink.style.width=l.offsetWidth+'px';ink.style.transform=`translateX(${l.offsetLeft}px)`};
+ const set=i=>{if(i===on)return;on=i;A.forEach((l,x)=>{l.classList.toggle('on',x===i);x===i?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current')});const id=A[i].getAttribute('href');top.forEach(l=>l.classList.toggle('on',l.getAttribute('href')===id));put();ink.classList.remove('go');void ink.offsetWidth;ink.classList.add('go');
+  if(performance.now()-own>1600&&box.clientWidth)box.scrollTo({left:A[i].offsetLeft+A[i].offsetWidth/2-box.clientWidth/2,behavior:flat()?'auto':'smooth'})};
+ const spy=()=>{if(performance.now()<lockT)return;const y=innerHeight*.45;let i=0;secs.forEach((s,x)=>{if(s.getBoundingClientRect().top<=y)i=x});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)i=A.length-1;set(i)};
+ box.addEventListener('scroll',()=>q||(q=requestAnimationFrame(bend)),{passive:true});['touchstart','touchmove','wheel'].forEach(x=>box.addEventListener(x,()=>own=performance.now(),{passive:true}));
+ box.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();box.scrollLeft-=e.deltaY}},{passive:false});
+ A.forEach((l,i)=>l.addEventListener('click',()=>{own=-1e9;lockT=performance.now()+1100;set(i);l.classList.remove('hit');void l.offsetWidth;l.classList.add('hit');setTimeout(spy,1150)}));
+ addEventListener('scroll',spy,{passive:true});const re=()=>{put();bend();spy()};addEventListener('resize',re);document.fonts&&document.fonts.ready.then(re);re()}
 /* questions: subject on one side, answers beside it */
 {const G=$$('.qp .fg'),N=$('.qn');N.innerHTML=G.map((g,i)=>`<button type="button" data-g="${i}">${g.querySelector('h3').textContent}</button>`).join('');const pick=i=>{G.forEach((g,x)=>g.classList.toggle('on',x===i));N.querySelectorAll('button').forEach((b,x)=>b.setAttribute('aria-pressed',x===i))};pick(0);N.onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.g)}}
 /* accessibility menu, remembered on this device */
@@ -262,5 +276,5 @@ $('#ab').onclick=()=>{show();d.showModal()};d.querySelector('[data-close]').oncl
 
 /* quiet touches: a soft rush of air the first time a section opens, a glass tick on buttons and questions */
 {const met=new Set(),io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!met.has(e.target)){met.add(e.target);fx('air')}}),{threshold:.35});$$('main>section:not(#work)').forEach(x=>io.observe(x));
-document.addEventListener('click',e=>{const b=e.target.closest('a,summary,button');if(b&&!b.closest('#kinds,#looks,#of,#rail,.o1,.sc,.scr')&&!b.matches('#watch,#bigb,[data-film],[data-ad],#shut,#mus'))fx(b.matches('nav a')?'whoosh':'tick')})}
+document.addEventListener('click',e=>{const b=e.target.closest('a,summary,button');if(b&&!b.closest('#kinds,#looks,#of,#rail,.o1,.sc,.scr')&&!b.matches('#watch,#bigb,[data-film],[data-ad],#shut,#mus'))fx(b.matches('nav a,#tabs a')?'whoosh':'tick')})}
 }
