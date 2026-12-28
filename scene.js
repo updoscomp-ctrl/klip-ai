@@ -173,20 +173,20 @@ function frame(now){
 
   const A=on(a),K=on(c),E=on(z);let lim=9,low=-9,ox=0,oy=0,oS=0,oR=5.4,fade=1;root.visible=A||K;rib.visible=A||K&&c.bottom>VH*.55;
   if(A){
-    const p=clamp(-a.top/VH),e=0,dn=clamp(a.top/VH,0,1.2),lift=clamp((VH-a.bottom)/VH,0,1.2)-dn;
+    const p=clamp(-a.top/VH),e=0,dn=clamp(a.top/VH,0,1.2),lift=clamp((innerHeight-a.bottom)/VH,0,1.2)-dn;
     scrM.map=ready?vt:poster;glass.material.envMapIntensity=.42;
     const pr0=hero.querySelector('p').getBoundingClientRect(),ac=hero.querySelector('.acts').getBoundingClientRect(),tp=pr0.bottom-Math.min(0,a.bottom-innerHeight)-Math.max(0,a.top)+14,bt=ac.top-Math.min(0,a.bottom-innerHeight)-Math.max(0,a.top)-14,fitS=Math.min((bt-tp)/VH*WH/6.62,.84*WH*VW/VH/3.5);
     const S=small?mix(fitS,.42,e):clamp(VW/VH*.86,.9,1.42),px=X(small?.5:.5-Math.min(.23,560/VW)),py=Y((small?mix((tp+bt)/2/VH,.72,e):mix(.535,.83,e))-lift);
-    root.position.set(px,py+(calm?0:Math.sin(tt*.7)*.06*(1-e)),0);root.scale.setScalar(S);
-    root.rotation.set(mix(-.03,-1.02,e)+ptr.Y*.14,mix(small?.3:.36,0,e)+ptr.X*.35+(calm?0:Math.sin(tt*.5)*.16*(1-e)),mix(.015,.5,e));
+    root.position.set(px,py+(calm?0:Math.sin(tt*.7)*(small?.03:.06)),0);root.scale.setScalar(S);
+    root.rotation.set(mix(-.03,-1.02,e)+ptr.Y*.14,(small?.1:.36)+ptr.X*(small?.15:.35)+(calm?0:Math.sin(tt*.5)*(small?.12:.16)),mix(.015,.5,e));
     halo.material.opacity=1-e;halo.visible=e<.98;L.forEach((g,i)=>g.position.z=base[i]+e*(5-i)*1.24+(calm?0:e*Math.sin(tt+i)*.035));
     rib.position.set(px,mix(small?py-1.1:py,py+1.4,e),mix(-3.4,-4.5,e));rib.rotation.set(mix(.5,1.35,e)+ptr.Y*.3,tt*.16+p*3.2,tt*.1);rib.scale.setScalar(S*mix(small?.8:.98,1.1,e)*(1-ease(clamp((e-.35)/.45))));rib.visible=e<.79;
-    lim=Y(tp/VH);low=Y((bt+6)/VH);ox=px;oy=py;oS=mix(small?.62:1.05,S*1.5,e);oR=mix(5.6,8,e);fade=1;
+    lim=Y(tp/VH);low=Y((bt+6)/VH);ox=px;oy=py;oS=small?0:1.05;oR=mix(5.6,8,e);fade=1;
   }else if(K){
     drawUser(now);scrM.map=ut;glass.material.envMapIntensity=.3;halo.visible=true;halo.material.opacity=1;
-    const g=gap.getBoundingClientRect(),q=clamp((VH-c.top)/(VH+c.height)),px=X(small?.5:(g.left+g.width*.46)/VW),py=small?Y((g.top+g.height*.53)/VH):Y(clamp(.54+Math.max(0,c.top)/VH-Math.max(0,VH-c.bottom)/VH,-1,2)),S=small?clamp(VH/VW*.54,.7,1.06):clamp(VW/VH*.72,.8,1.22);
+    const g=gap.getBoundingClientRect(),q=clamp((VH-c.top)/(VH+c.height)),px=X(small?.5:(g.left+g.width*.46)/VW),py=small?Y((g.top+g.height*.5)/VH):Y(clamp(.54+Math.max(0,c.top)/VH-Math.max(0,VH-c.bottom)/VH,-1,2)),S=small?Math.min(g.height*.93/VH*WH/6.62,.78*WH*VW/VH/3.5):clamp(VW/VH*.72,.8,1.22);
     L.forEach((g,i)=>g.position.z=base[i]);root.scale.setScalar(S);root.position.set(px,py+(calm?0:Math.sin(tt)*.1),0);
-    root.rotation.set(-.08+ptr.Y*.25,mix(-.95,.55,q)+ptr.X*.5,.05+(calm?0:Math.sin(tt*.6)*.03));
+    root.rotation.set((small?-.02:-.08)+ptr.Y*.25*(small?.4:1),small?mix(-.4,.4,q)+ptr.X*.2:mix(-.95,.55,q)+ptr.X*.5,(small?.3:1)*.05+(calm?0:Math.sin(tt*.6)*.03));
     rib.position.set(px,py,-3.4);rib.rotation.set(.55,tt*.2+q*2,tt*.12);rib.scale.setScalar(S*1.12);
   }
   /* the ring of clips belongs to its own screen and leaves before the next text arrives */

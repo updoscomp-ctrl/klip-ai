@@ -9,18 +9,18 @@ const hv=$('#flat'),calm=!!window.STILL,small=innerWidth<760,wide=/^(ad|eduday|e
 const V=[
  ['site','shop','האתר החדש של אפדוס','האווטאר לוקח את הצופים לסיור באתר'],
  ['skin','shop','מדבקת גב בהתאמה אישית','סרטון מבצע לחג החנוכה'],
- ['ps5','shop','הגרלת PS5','סרטון הגרלה עם שלבי השתתפות ברורים'],
- ['storage','shop','הטלפון אומר: אין מקום','מדריך לפינוי אחסון, צעד אחר צעד'],
- ['vs','shop','מה הלקוח אומר ומה אני רואה','סרטון הומור מהמעבדה, בשני מסכים'],
+ ['ps5','shop','הגרלת PS5','סרטון שהפקנו להגרלה באפדוס, עם שלבי השתתפות ברורים'],
+ ['storage','shop','הטלפון מלא? אל תמחקו תמונות','מדריך לפינוי אחסון, צעד אחר צעד'],
+ ['vs','shop','מה שהלקוח אומר, מה שאני רואה','סרטון הומור מהמעבדה, ארבעה מקרים של לקוחות'],
  ['city','shop','עיר בתוך הטלפון','פותחים מכשיר ומגלים בתוכו עיר שלמה, בסצנות AI'],
- ['mom','shop','מה שאני מסדר לאמא','הגדרות שכדאי להפעיל בטלפון של ההורים'],
+ ['mom','shop','מה שאני מסדר לאמא','חמש הגדרות שכדאי להפעיל בטלפון של ההורים'],
  ['theft','shop','גנבו לי את הטלפון','פתיחה כמו מצלמת אבטחה, ואז שלושה טיפים'],
  ['track','shop','ככה תדעו שלא עוקבים אחריכם','ארבע בדיקות פרטיות בדקה אחת'],
  ['mavrik','client','המבריק, שטיפת רכב','תמונות פשוטות של העסק הפכו לפרסומת'],
  ['ad','shop','מכשיר לחיים','פרסומת קולנועית לאפדוס מחשבים וסלולר'],
  ['edu70','client','70 שנות חינוך וצמיחה','סרט לעיריית מעלות־תרשיחא'],
  ['eduday','client','יום בחיי מחנך','סרט אנימציה לעיריית מעלות־תרשיחא'],
- ['prodrive','client','PRODRIVE, ליסינג','פרסומת של 30 שניות עם רכבים בתלת ממד'],
+ ['prodrive','client','PRODRIVE, ליסינג','פרסומת של 30 שניות עם הדגמים והמחירים על המסך'],
  ['miwho','client','MiWho, סרטון תדמית','סרטון הסבר של דקה לפלטפורמה לגיבוש צוותים'],
  ['gaming','shop','מחשב גיימינג','השקת מוצר עם אווטאר וגרפיקה'],
  ['pov','shop','הטלפון מדבר','מכשיר שבור מספר את הסיפור מנקודת המבט שלו'],
@@ -135,7 +135,7 @@ const cmpSee=new IntersectionObserver(es=>es.forEach(e=>{const was=cmpOn;cmpOn=e
 /* what can be ordered: a service, exactly what comes with it, and real examples */
 const S=[
  ['פרסומת למוצר או למבצע','סרטון קצר שמציג מה אתם מוכרים, כמה זה עולה ואיך מזמינים',['תסריט קצר שמתחיל ישר לעניין','כתוביות, מחירים ופרטי קשר על המסך','מוזיקה וקריינות לפי הצורך'],'תמונות או צילום של המוצר, המחיר ופרטי הקשר',['prodrive','mavrik','skin']],
- ['עריכה לצילומים שלכם','צילמתם בטלפון, ואנחנו הופכים את זה לסרטון שנעים לראות',['בחירת הקטעים הטובים וקצב נכון','תיקון צבע, אור וסאונד','כתוביות, אפקטים וגרפיקה'],'הסרטונים והתמונות שכבר יש לכם',['mavrik','vs','storage']],
+ ['עריכה לצילומים שלכם','צילמתם בטלפון, ואנחנו הופכים את זה לסרטון שנעים לראות',['בחירת הקטעים הטובים וקצב נכון','תיקון צבע, אור וסאונד','כתוביות, אפקטים וגרפיקה'],'הסרטונים והתמונות שכבר יש לכם',['mavrik','prodrive']],
  ['פרסומת קולנועית','סיפור קצר ברמה של פרסומת טלוויזיה, עם רגע שזוכרים',['רעיון ותסריט מקורי לעסק','סצנות קולנועיות ותלת ממד','פסקול ועיצוב סאונד'],'שיחה קצרה על העסק ועל מה שחשוב לכם להגיד',['ad','city']],
  ['סרטון תדמית','מי אתם, מה אתם עושים ולמה כדאי לבחור בכם',['תסריט שמסביר את העסק בפשטות','קריינות בעברית','עיצוב לפי הצבעים והלוגו שלכם'],'לוגו, תמונות וכמה מילים על העסק',['miwho','site']],
  ['סרטון עם אווטאר','מצטלמים פעם אחת, ומכאן הדמות שלכם מדברת בכל סרטון חדש',['דמות וקול שנראים ונשמעים כמוכם','סרטונים חדשים מטקסט בלבד','כתוביות וגרפיקה'],'צילום קצר שלכם ואישור להשתמש בפנים ובקול',['track','notme','theft']],
@@ -163,8 +163,8 @@ filmer.observe($('.scr video'));$$('.of video').forEach(v=>filmer.observe(v));
  TXT='שטיפת רכב ידנית במעלות. אפשר לעשות מזה פרסומת?';let heard=0,run=0,inA=false,inB=false,last=0,made=false;
  const wait=ms=>new Promise(r=>setTimeout(r,ms)),show=n=>{M(n).classList.add('v');if(heard<1&&n<5)fx('pop')},p=v=>{outs.style.setProperty('--p',v);pc.textContent=Math.round(v*100)+'%'};
  const wipe2=(ms,id)=>new Promise(r=>{const t0=performance.now();F.classList.add('cook');if(heard<1)fx('sweep');try{vd.currentTime=0}catch(e){}const f=n=>{if(id!==run)return r();const k=Math.min(1,(n-t0)/ms);p(k<.5?2*k*k:1-2*(1-k)**2);k<1?requestAnimationFrame(f):(F.classList.remove('cook'),heard++<1&&id===run&&fx('done'),r())};requestAnimationFrame(f)});
- async function chat(id){const ok=()=>id===run;F.querySelectorAll('.m').forEach(m=>m.classList.remove('v'));ph2.classList.remove('seen');F.classList.remove('fly');st.textContent='מחוברים';ty.textContent='';
-  await wait(350);if(!ok())return;show(1);await wait(650);if(!ok())return;for(let i=0;i<=TXT.length;i+=2){ty.textContent=TXT.slice(Math.max(0,i-30),i);await wait(24);if(!ok())return}ty.textContent='';show(2);await wait(500);if(!ok())return;show(3);await wait(500);if(!ok())return;ph2.classList.add('seen');st.textContent='מקלידים…';await wait(650);if(!ok())return;show(4);st.textContent='מחוברים';F.classList.add('fly')}
+ async function chat(id){const ok=()=>id===run;F.querySelectorAll('.m').forEach(m=>m.classList.remove('v'));ph2.classList.remove('seen');F.classList.remove('fly');st.textContent='מחובר';ty.textContent='';
+  await wait(350);if(!ok())return;show(1);await wait(650);if(!ok())return;for(let i=0;i<=TXT.length;i+=2){ty.textContent=TXT.slice(Math.max(0,i-30),i);await wait(24);if(!ok())return}ty.textContent='';show(2);await wait(500);if(!ok())return;show(3);await wait(500);if(!ok())return;ph2.classList.add('seen');st.textContent='מקלידים…';await wait(650);if(!ok())return;show(4);st.textContent='מחובר';F.classList.add('fly')}
  async function story(){const id=++run;if(calm){F.querySelectorAll('.m').forEach(m=>m.classList.add('v'));F.classList.add('fly');p(1);return}
   p(made&&!inA?1:0);if(!inA||small)await(inA?chat(id):0);else await chat(id);if(id!==run)return;if(!small||inB){await wait(250);if(id!==run)return;if(!(made&&small))await wipe2(1900,id);made=true}if(id!==run)return;show(5);await wait(9000);if(id===run&&(inA||inB)&&!dlg.open)story()}
  const wake=()=>{const on=inA||inB;if(on){if(!calm)vd.play().catch(()=>{});}else{vd.pause();run++}};
@@ -177,35 +177,34 @@ const T={
  'נדל״ן':['home','הבית הבא שלכם','אור','מרחב','להיכנס ולהתאהב','תאמו ביקור','בית בגליל','luxe'],
  'עיצוב שיער':['salon','הגיע הזמן למראה חדש','צבע','תנועה','השיער שתמיד רציתם','קבעו תור','סטודיו נועם','luxe'],
  'תכשיטים':['jewel','רגע שנשאר לתמיד','ברק','נצח','תכשיט אחד, סיפור שלם','תאמו פגישה','תכשיטי אלמוג','luxe'],
- 'רכב':['car','הרכב הבא שלכם','עוצמה','שליטה','מתיישבים, ומבינים','תאמו נסיעה','אוטו פרימיום','film'],
+ 'רכב':['car','הרכב הבא שלכם','עוצמה','שליטה','נסיעה אחת ותבינו למה','תאמו נסיעה','אוטו פרימיום','film'],
  'אירועים':['event','הלילה שלא תשכחו','אור','רגש','האירוע שלכם, בדיוק כמו שחלמתם','בדקו תאריך','גן האלונים','luxe'],
- 'נופש':['villa','החופשה מחכה לכם','שקט','מים','להגיע, לנשום, להישאר','בדקו תאריך','וילה כרמים','luxe'],
+ 'נופש':['villa','החופשה מחכה לכם','שקט','מים','חופשה שלא רוצים לחזור ממנה','בדקו תאריך','וילה כרמים','luxe'],
  'קליניקה':['clinic','רגע אחד בשבילכם','טיפול','רוגע','מתמסרים לידיים טובות','קבעו טיפול','קליניקת אור','luxe'],
  'אופנה':['shop','הקולקציה החדשה כאן','למדוד','להתאהב','מצאנו לכם בדיוק את זה','בואו לראות','בוטיק מאיה','luxe'],
  'בית קפה':['cafe','הבוקר מתחיל כאן','קפה','אהבה','שומרים לכם כיסא','קפצו לבקר','קפה בוקר','luxe'],
  'קונדיטוריה':['cake','מתוק ברמה אחרת','קרם','אהבה','העוגה שכולם יצלמו','הזמינו עוגה','קונדיטוריה לביא','luxe'],
  'פרחים':['flowers','להגיד את זה בפרחים','צבע','רוך','זר שנעשה רק בשבילכם','הזמינו זר','פרחי השדה','luxe'],
- 'אוכל':['food','הערב אוכלים טוב','אש','טעם','טרי, חם, עכשיו','הזמינו עכשיו','המטבח של רון','film'],
+ 'אוכל':['food','הערב אוכלים טוב','אש','טעם','מהמטבח ישר לצלחת','הזמינו עכשיו','המטבח של רון','film'],
  'ברבר':['hair','הגיע הזמן להתחדש','דיוק','סגנון','יוצאים מכאן אחרים','קבעו תור','הברבר','film'],
  'מוסך':['garage','משהו רועש במנוע?','מאבחנים','מתקנים','חוזרים לכביש בראש שקט','קבעו תור','מוסך הגליל','film'],
  'בנייה':['build','בונים את זה נכון','חוזק','דיוק','מהיסודות ועד הפרט האחרון','בקשו הצעה','אבן ובית','film'],
  'כושר':['gym','עוד חזרה אחת','כוח','התמדה','הגרסה החזקה שלכם מתחילה כאן','בואו לאימון','כוח הצפון','film'],
  'שירותים':['office','ההחלטה הנכונה','ניסיון','אמון','מישהו חזק לצידכם','דברו איתנו','משרד לוי','film'],
- 'סלולר':['tech','נשבר? יש תקווה','אבחון','תיקון','חוזרים להיות מחוברים','שלחו הודעה','מעבדת הצפון','film'],
+ 'סלולר':['tech','נשבר? יש תקווה','אבחון','תיקון','חוזרים להיות מחובר','שלחו הודעה','מעבדת הצפון','film'],
  'חיות':['pets','היום הוא מתפנק','רכות','טיפוח','חוזרים הביתה מאושרים','קבעו תור','חברים על ארבע','film'],
  'תחום אחר':['any','הגיע הזמן שיכירו אתכם','סיפור','רגש','העסק שלכם, כמו בסרט','דברו איתנו','העסק שלכם','film']
 };
-const AD=window.AD,C={name:'',kind:'מסעדת שף',look:''},mine=[];let touched=false,tryOn=false,near=false;
+const AD=window.AD,C={name:'',kind:'מסעדת שף',look:''},mine=[];let touched=false,tryOn=false,near=false,lit=-1;
 $('#kinds').innerHTML=Object.keys(T).map(k=>`<button type="button" data-t="${k}"><i></i><span>${k}</span></button>`).join('');
-$('#wave').innerHTML=Array.from({length:72},(_,i)=>`<u style="--h:${Math.round(18+64*Math.abs(Math.sin(i*.9)*Math.cos(i*.23))+(i%8?0:14))}%"></u>`).join('');
-const shots=$('#shots'),titles=$('#titles');shots.innerHTML=titles.innerHTML='<b></b>'.repeat(5);
+const shots=$('#shots'),cap=$('#say'),LN=[];shots.innerHTML='<button type="button"><i></i><s><u></u></s></button>'.repeat(5);
 function draft(){
   const t=T[C.kind],own=C.name.trim(),look=C.look||t[7];
   $$('#kinds button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===C.kind));$$('#looks button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===look));
   const l=$$('#looks button').find(b=>b.dataset.l===look).textContent,n=own||t[6];
   $('#send').href=WA+encodeURIComponent(`היי, ${own?`העסק שלי: ${own} (${C.kind})`:`יש לי עסק בתחום: ${C.kind}`}.\nראיתי באתר הדגמה בסגנון ${l} ואני רוצה סרטון כזה לעסק שלי. כמה זה עולה?`);
-  [...titles.children].forEach((b,i)=>b.textContent=[t[1],t[2],t[3],t[4],n][i]);
-  if(near)[...shots.children].forEach((b,i)=>{const m=i>0&&i<4&&mine.length?mine[(i-1)%mine.length].url:'';b.style.backgroundImage=`url(${m||`media/t-${t[0]}.webp?r=4`})`;b.style.backgroundSize=m?'cover':'500% auto';b.style.backgroundPosition=m?'50% 50%':`${i*25}% 34%`});
+  [t[1],t[2],t[3],t[4],n].forEach((x,i)=>{LN[i]=x;shots.children[i].setAttribute('aria-label',`סצנה ${i+1} מתוך 5: ${x}`)});if(lit>=0)cap.textContent=LN[lit];
+  if(near)[...shots.children].forEach((q,i)=>{const b=q.firstChild;const m=i>0&&i<4&&mine.length?mine[(i-1)%mine.length].url:'';b.style.backgroundImage=`url(${m||`media/t-${t[0]}.webp?r=4`})`;b.style.backgroundSize=m?'cover':'500% auto';b.style.backgroundPosition=m?'50% 50%':`${i*25}% 34%`});
   AD.set({name:n,look,copy:{hook:t[1],words:[t[2],t[3]],tag:t[4],cta:t[5]}});if(near&&AD.state.kind!==t[0])AD.set({kind:t[0]});
 }
 $('#biz').oninput=e=>{touched=true;C.name=e.target.value;fx('tick',.45);draft();if(AD.time()<6.5)AD.seek(6.9)};
@@ -215,11 +214,12 @@ $('#looks').onclick=e=>{const b=e.target.closest('button');if(b){touched=true;C.
 $('#pics').onchange=async e=>{touched=true;const f=[...e.target.files].slice(0,3);if(!f.length)return;mine.splice(0).forEach(m=>URL.revokeObjectURL(m.url));
   for(const x of f){try{const im=new Image();const url=im.src=URL.createObjectURL(x);await im.decode();const k=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=im.naturalWidth*k;c.height=im.naturalHeight*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);mine.push({url,c})}catch(err){}}
   $('#upt').textContent=mine.length?(mine.length===1?'התמונה שלכם בסרטון':`${mine.length} תמונות שלכם בסרטון`):'לא הצלחנו לפתוח. נסו תמונה אחרת';AD.set({photos:mine.map(m=>m.c)});draft();if(mine.length)fx('done');AD.seek(2.2)};
-/* timeline: follows the picture, and a press jumps there */
-const tl=$('#tl'),ph=$('#ph'),spot=t=>{let i=0;while(i<4&&t>=AD.CUT[i+1])i++;const b=shots.children[i];return[i,b.offsetLeft+b.offsetWidth*(t-AD.CUT[i])/(AD.CUT[i+1]-AD.CUT[i])]};
-tl.addEventListener('click',e=>{touched=true;fx('tick');const x=e.clientX-tl.getBoundingClientRect().left;for(let i=4;i>=0;i--){const b=shots.children[i];if(x>=b.offsetLeft||!i){AD.seek(AD.CUT[i]+Math.max(0,Math.min(.97,(x-b.offsetLeft)/b.offsetWidth))*(AD.CUT[i+1]-AD.CUT[i]));break}}});
-let was=0,lit=-1;const big=$('#big'),solo=$('#solo');solo.width=AD.canvas.width;solo.height=AD.canvas.height;
-function reelLoop(now){if(!tryOn&&!big.open)return;requestAnimationFrame(reelLoop);const t=AD.time(),[i,x]=spot(t);ph.style.transform=`translateX(${(x-10).toFixed(1)}px)`;if(i!==lit){lit=i;[...titles.children].forEach((b,k)=>b.classList.toggle('on',k===i))}
+/* five scenes: a press shows that scene on the phone, the bar under it runs with the picture */
+const spot=t=>{let i=0;while(i<4&&t>=AD.CUT[i+1])i++;return[i,(t-AD.CUT[i])/(AD.CUT[i+1]-AD.CUT[i])]};
+shots.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;touched=true;AD.seek(AD.CUT[[...shots.children].indexOf(b)]+.02);
+  const g=$('#try .gap').getBoundingClientRect();if(innerWidth<761&&(g.top<60||g.bottom>innerHeight))scrollTo({top:scrollY+g.top-126,behavior:calm?'auto':'smooth'})});
+let was=0;const big=$('#big'),solo=$('#solo');solo.width=AD.canvas.width;solo.height=AD.canvas.height;
+function reelLoop(now){if(!tryOn&&!big.open)return;requestAnimationFrame(reelLoop);const t=AD.time(),[i,x]=spot(t);if(i!==lit){lit=i;[...shots.children].forEach((b,k)=>{b.classList.toggle('on',k===i);k===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current');b.querySelector('u').style.transform=`scaleX(${k<i?1:0})`});cap.textContent=LN[i]}shots.children[i].querySelector('u').style.transform=`scaleX(${x.toFixed(3)})`;
   if(document.body.classList.contains('no3d')||big.open){if(AD.draw(now)&&!big.open)solo.getContext('2d').drawImage(AD.canvas,0,0)}
   /* until someone takes over, every round shows another trade */
   if(t<was-4&&!touched&&!big.open){const k=Object.keys(T);C.kind=k[(k.indexOf(C.kind)+1)%k.length];draft()}was=t}
@@ -253,7 +253,7 @@ const veil=$('#veil');$$('a[href^="#"]').forEach(l=>l.addEventListener('click',e
  veil.classList.add('on');setTimeout(()=>{scrollTo({top:y,behavior:'instant'});setTimeout(()=>{scrollTo({top:'top' in l.dataset?0:landAt(t),behavior:'instant'});veil.classList.remove('on')},300)},230)}));
 
 /* section menu: follows the page, swipes by finger with a soft tick, and lights the place you are in */
-{const box=$('#tabs .tr'),A=[...box.querySelectorAll('a')],ink=box.querySelector('.ink'),secs=A.map(l=>$(l.getAttribute('href'))),top=$$('nav>a[href^="#"]');let on=-1,mid=-1,own=-1e9,q=0,lockTo=-1,lockT=0;
+{const box=$('#tabs .tk'),A=[...box.querySelectorAll('a')],ink=box.querySelector('.ink'),secs=A.map(l=>$(l.getAttribute('href'))),top=$$('nav>a[href^="#"]');let on=-1,mid=-1,own=-1e9,q=0,lockTo=-1,lockT=0;
  const flat=()=>calm||window.STILL||document.documentElement.classList.contains('still');
  const bend=()=>{q=0;if(!box.clientWidth)return;const c=box.scrollLeft+box.clientWidth/2;let b=0,bd=1e9;A.forEach((l,i)=>{const d=l.offsetLeft+l.offsetWidth/2-c,t=Math.max(-1,Math.min(1,d/(box.clientWidth*.56))),m=Math.abs(d);if(m<bd){bd=m;b=i}l._t=flat()?'':` rotateY(${(-t*34).toFixed(1)}deg) scale(${(1-Math.abs(t)*.1).toFixed(3)})`;l.style.transform=l._t});
   if(b!==mid){mid=b;if(performance.now()-own<1400)fx('tick',.4)}};
