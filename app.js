@@ -148,12 +148,12 @@ of.innerHTML=`<div class="cl" role="group" aria-label="סוגי הסרטונים
 <div class="ci" aria-live="polite"><h3></h3><p class="ln"></p><h4>מה מקבלים</h4><ul></ul><h4>מה צריך מכם</h4><p class="nd2"></p><a class="btn" href="#">רוצה הצעת מחיר</a></div>
 <div class="cv"><button class="cp" type="button"><video muted loop playsinline preload="none"></video><span class="pl"></span></button><p class="ct"></p><div class="ce"></div></div>`;
 const cvid=of.querySelector('video');let cOn=false;
-function serve(){const x=S[sv],id=x[4][ex],v=V.find(k=>k[0]===id),w=wide.test(id);
+function serve(){const x=S[sv],id=x[4][ex],v=V.find(k=>k[0]===id),w=wide.test(id)&&innerWidth>760,tall=wide.test(id)&&!w;
  of.querySelectorAll('.cl button').forEach((b,i)=>b.setAttribute('aria-pressed',i===sv));
  of.querySelector('h3').textContent=x[0];of.querySelector('.ln').textContent=x[1];of.querySelector('ul').innerHTML=x[2].map(t=>`<li>${t}</li>`).join('');of.querySelector('.nd2').textContent=x[3];
  of.querySelector('.ci .btn').href=WA+encodeURIComponent(`היי, ראיתי באתר את "${x[0]}" ואני רוצה הצעת מחיר לעסק שלי`);
  of.querySelector('.cp').classList.toggle('w',w);of.querySelector('.cp').setAttribute('aria-label',`צפייה עם סאונד: ${v[2]}`);of.querySelector('.ct').textContent=v[2];
- cvid.poster=w?`media/${id==='ad'?'ad-hd':id+'-w'}.webp`:`media/${id}.jpg`;cvid.src=`media/${id}-${w?(id==='ad'&&!small?'hd':'w'):'h'}.mp4?r=4`;if(id==='prodrive'||id==='mavrik'){cvid.poster=`media/${id}-s.webp`;cvid.src=`media/${id}-s.mp4`}if(cOn&&!calm)cvid.play().catch(()=>{});
+ cvid.poster=w?`media/${id==='ad'?'ad-hd':id+'-w'}.webp`:`media/${id}.jpg`;cvid.src=`media/${id}-${w?(id==='ad'&&!small?'hd':'w'):'h'}.mp4?r=4`;if(id==='prodrive'||id==='mavrik'){cvid.poster=`media/${id}-s.webp`;cvid.src=`media/${id}-s.mp4`}if(tall){cvid.poster=`media/${id}-c.webp?r=4`;cvid.src=`media/${id}-v.mp4?r=4`}if(cOn&&!calm)cvid.play().catch(()=>{});
  of.querySelector('.ce').innerHTML=x[4].map((k,i)=>`<button type="button" data-e="${i}" aria-pressed="${i===ex}" aria-label="דוגמה: ${V.find(q=>q[0]===k)[2]}"><img src="media/${k}-c.webp?r=4" alt="" loading="lazy"></button>`).join('')}
 of.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.i||b.dataset.e)fx('pick',.8);if(b.dataset.i){sv=+b.dataset.i;ex=0;serve();}else if(b.dataset.e){ex=+b.dataset.e;serve();of.querySelectorAll('.ce button')[ex].focus({preventScroll:true})}else play(S[sv][4][ex])};
 new IntersectionObserver(([e])=>{cOn=e.isIntersecting;cOn&&!calm?cvid.play().catch(()=>{}):cvid.pause()}).observe(of);serve();
