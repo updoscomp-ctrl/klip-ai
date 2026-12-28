@@ -10,6 +10,8 @@
 <meta property="og:image" content="https://klip.updos.co.il/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#06070d">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"KLIP AI Studio","url":"https://klip.updos.co.il/","image":"https://klip.updos.co.il/og.jpg","telephone":"+972504228878","address":{"@type":"PostalAddress","streetAddress":"הרב קוק 18","addressLocality":"מעלות־תרשיחא","addressCountry":"IL"}}</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/heebo-he.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -20,7 +22,7 @@
 html{background:var(--ink)}
 body{margin:0;color:var(--pt);font:400 17px/1.6 Heebo,Arial,sans-serif;overflow-x:clip}
 h1,h2,h3{font-weight:300;line-height:1.12;margin:0;text-wrap:balance}
-h1,.hero h2,.sec h2,.hd h2,.form h2,#faq h2,.fin h2{background:linear-gradient(178deg,#fffaf0 22%,#f3d9a4 62%,#d9a24e 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+h1,.hero h2,.sec h2,.hd h2,.form h2,.th h2,#faq h2,.fin h2{background:linear-gradient(178deg,#fffaf0 22%,#f3d9a4 62%,#d9a24e 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
 h2{font-size:clamp(36px,4.7vw,64px)}h3{font-size:24px;line-height:1.25;font-weight:400}p{margin:0;max-width:58ch}
 a{color:inherit}button,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--ice);outline-offset:3px}
@@ -36,29 +38,11 @@ section{position:relative;z-index:2}
 .num{direction:ltr;unicode-bidi:isolate;display:inline-block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
-<style>
-.scr,.film i,.tile,.ex button,.card.on i{filter:contrast(1.002)}
-#gl{pointer-events:none}
-.snd{display:flex;align-items:center;flex:none;height:44px;border-radius:22px;background:rgba(10,11,19,.7);box-shadow:inset 0 0 0 1px rgba(238,200,136,.42);padding-inline-end:14px}
-.snd #mus{background:none;box-shadow:none;padding:0 16px 0 10px}
-#vol{-webkit-appearance:none;appearance:none;direction:ltr;width:96px;height:44px;margin:0;background:none;cursor:pointer;touch-action:none}
-#vol::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,#e7b968 var(--v,70%),rgba(238,200,136,.24) var(--v,70%))}
-#vol::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,#e7b968 var(--v,70%),rgba(238,200,136,.24) var(--v,70%))}
-#vol::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-7px;border:0;border-radius:50%;background:#fbe6b9;box-shadow:0 0 12px rgba(231,185,104,.6)}
-#vol::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:#fbe6b9}
-@media(max-width:820px){.snd{padding-inline-end:10px}.snd #mus{padding:0 12px 0 6px}#vol{width:clamp(38px,15vw,84px)}nav .btn{padding:0 14px!important}nav .logo{font-size:21px;gap:6px}nav .logo svg{width:23px;height:23px}}
-nav a,nav button,.logo{white-space:nowrap;flex:none}@media(max-width:1180px){nav>a:not(.btn){display:none}}
-/* devices without 3D: the opening becomes two plain sections, one after the other */
-.no3d{background:radial-gradient(90vw 70vh at 20% 10%,rgba(150,98,32,.22),transparent 70%),radial-gradient(80vw 80vh at 90% 60%,rgba(24,44,96,.28),transparent 70%),var(--ink);background-attachment:fixed}
-body.no3d #stage{height:auto}body.no3d .pin{position:relative;height:auto;overflow:visible}
-body.no3d .hero{position:relative;min-height:100vh;min-height:100svh;background:none}
-body.no3d #flat{top:14vh;top:14svh;height:72vh;height:72svh;border:3px solid #a8824a;box-shadow:0 0 0 7px #050506,0 50px 100px rgba(0,0,0,.7)}
-body.no3d .apart{position:relative;inset:auto;background:none;padding-block:40px 60px;pointer-events:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px}
-body.no3d .apart .hd{grid-column:1/-1}.no3d .apart svg{display:none}body.no3d .lay{position:static;width:auto}
-@media(max-width:760px){body.no3d #flat{left:0;right:0;margin-inline:auto;top:150px;height:calc(100vh - 246px);height:calc(100svh - 246px);width:calc((100vh - 246px)*.5);width:calc((100svh - 246px)*.5);max-width:84vw}}
-</style>
+
+
+
 </head>
-<body>
+<body><script>document.body.classList.add("js")</script>
 <canvas id="gl" aria-hidden="true"></canvas>
 
 <style>
@@ -98,11 +82,11 @@ nav .btn{min-height:44px;padding:0 20px}
 .lay{width:52vw}.hd h2{font-size:34px}.hd .sub{font-size:17px;margin-top:8px}.apart svg{display:none}.apart{padding-top:90px;background:linear-gradient(270deg,rgba(6,7,13,.8),rgba(6,7,13,.5) 46%,transparent 66%)}.lay h3{font-size:21px}.lay p{font-size:16px;line-height:1.35}
 }
 </style>
-<nav id="nav"><b><a class="logo" href="#top" aria-label="KLIP AI Studio"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="kg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fbe3b0"/><stop offset="1" stop-color="#c98f3c"/></linearGradient></defs><path d="M4 4h7v32H4z" fill="#f6eee1"/><path d="M14 20 36 4v11.5L29.7 20 36 24.5V36z" fill="url(#kg)"/></svg><span>KLIP <em>AI</em></span></a></b><a href="#ad">הפרסומת</a><a href="#mats">מה שולחים</a><a href="#work">עבודות</a><a href="#edit">לפני ואחרי</a><a href="#offer">שירותים</a><a href="#try">נסו על העסק שלכם</a><div class="snd"><button id="mus" type="button" aria-pressed="false" aria-label="הפעלת מוזיקה"><i aria-hidden="true"><u></u><u></u><u></u><u></u></i><span>מוזיקה</span></button><input id="vol" type="range" min="0" max="100" value="70" aria-label="עוצמת המוזיקה"></div><a class="btn" data-wa href="https://wa.me/972504228878">וואטסאפ</a></nav>
+<nav id="nav"><b><a class="logo" href="#work" data-top aria-label="KLIP AI Studio"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="kg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fbe3b0"/><stop offset="1" stop-color="#c98f3c"/></linearGradient></defs><path d="M4 4h7v32H4z" fill="#f6eee1"/><path d="M14 20 36 4v11.5L29.7 20 36 24.5V36z" fill="url(#kg)"/></svg><span>KLIP <em>AI</em></span></a></b><a href="#try">מכונת היצירה</a><a href="#edit">לפני ואחרי</a><a href="#mats">איך זה עובד</a><a href="#ad">הפרסומת</a><a href="#offer">שירותים</a><div class="snd"><button id="mus" type="button" aria-pressed="false" aria-label="הפעלת מוזיקה"><i aria-hidden="true"><u></u><u></u><u></u><u></u></i><span>מוזיקה</span></button><input id="vol" type="range" min="0" max="100" value="70" aria-label="עוצמת המוזיקה"></div><a class="btn" data-wa href="https://wa.me/972504228878" aria-label="כתבו לנו בוואטסאפ"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M8.6 8.1c.3-.6 1-.6 1.3 0l.6 1.2c.2.4 0 .8-.3 1.1-.3.3-.4.6-.2.9.6 1 1.4 1.8 2.5 2.4.3.2.6.1.9-.2.3-.4.7-.5 1.1-.3l1.2.6c.6.3.6 1 .1 1.4-.8.8-1.9.9-3 .5a9.300 9.300 0 0 1-4.900-4.900c-.3-1-.1-2 .7-2.700z"/></svg>כתבו לנו</a></nav>
 
 <main>
+
 <style>
-#work{overflow:hidden;padding-bottom:80px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
 .chips button{min-height:44px;padding:0 20px;border-radius:22px;border:1px solid rgba(238,200,136,.36);background:rgba(12,14,20,.6);cursor:pointer;font-weight:500}
 .chips button[aria-pressed=true]{background:var(--pt);color:var(--ink);border-color:var(--pt)}
@@ -116,7 +100,7 @@ nav .btn{min-height:44px;padding:0 20px}
 .now h3{font-size:clamp(24px,2.8vw,38px)}.now p{color:#e2d9cb;font-size:18px;line-height:1.45}
 .arr{width:54px;height:54px;border-radius:50%;border:1px solid rgba(238,200,136,.4);background:rgba(12,14,20,.6);cursor:pointer;display:grid;place-items:center}
 @media(max-width:700px){.now{grid-template-columns:1fr auto auto}.now .txt{grid-column:1/-1;order:-1;min-height:112px}}
-#work{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;gap:0;padding:clamp(76px,10vh,120px) 0 clamp(14px,2.4vh,30px)!important;overflow:hidden}
+#work{padding:0!important;overflow:visible!important;height:185vh;height:185svh}.wpin{position:sticky;top:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(76px,10vh,120px) 0 clamp(14px,2.4vh,30px);overflow:hidden;overflow:clip}@media(max-height:599px),(prefers-reduced-motion:reduce){#work{height:auto}}
 #work .wrap{width:100%;margin-block:0}#work .top{text-align:center}#work h1{font-size:clamp(34px,min(5.4vw,8vh),84px)}#work .sub{margin:8px auto 0;max-width:none;font-size:clamp(16px,min(1.5vw,2.4vh),22px)}
 #work .chips{justify-content:center;margin-top:14px}@media(max-height:859px){#work .chips{display:none}}
 #rail{--w:clamp(170px,calc((100vh - 372px)*.5625),540px);--w:clamp(170px,calc((100svh - 372px)*.5625),540px);padding-block:110px 120px;margin-block:-84px -90px;perspective:1700px;pointer-events:none}.card{pointer-events:auto}#work .top,#work .bar{z-index:3}#work .top{position:relative}@media(min-height:860px){#rail{--w:clamp(170px,calc((100svh - 480px)*.5625),600px)}}
@@ -127,61 +111,27 @@ nav .btn{min-height:44px;padding:0 20px}
 .card em{position:absolute;z-index:3;inset:auto 0 0;padding:60px 14px 14px;font-style:normal;font-size:15px;line-height:1.25;color:#fff3dc;background:linear-gradient(0deg,rgba(6,7,13,.86),transparent);border-radius:0 0 22px 22px;opacity:0;transition:opacity .35s;text-align:center}@media(hover:hover){.card:not(.on):hover em{opacity:1}}
 #work .bar{max-width:900px;margin-inline:auto;padding:14px 18px;background:rgba(12,14,24,.86);position:relative;overflow:hidden}#work .now h3{font-size:clamp(20px,2.2vw,28px)}#work .now p{font-size:16px;line-height:1.35}
 #work .bar::after{content:"";position:absolute;bottom:0;right:0;height:2px;width:100%;background:linear-gradient(270deg,#fbe3b0,#c98f3c);transform-origin:right;transform:scaleX(var(--p,0))}
-@media(max-width:700px){#work{padding-top:74px!important}#work .sub{font-size:16px;line-height:1.35;max-width:32ch}#rail{--w:clamp(150px,calc((100vh - 372px)*.5625),270px);--w:clamp(150px,calc((100svh - 372px)*.5625),270px);padding-block:60px 70px;margin-block:-46px -50px}#work .bar{padding:12px 14px}#work .now{gap:10px}#work .now .txt{min-height:0}#work .now p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.arr{width:50px;height:50px}#work h1{font-size:clamp(28px,8.8vw,44px)}}
+@media(max-width:700px){.wpin{padding-top:74px}#work .sub{font-size:16px;line-height:1.35;max-width:32ch}#rail{--w:clamp(150px,calc((100vh - 372px)*.5625),270px);--w:clamp(150px,calc((100svh - 372px)*.5625),270px);padding-block:60px 70px;margin-block:-46px -50px}#work .bar{padding:12px 14px}#work .now{gap:10px}#work .now .txt{min-height:0}#work .now p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.arr{width:50px;height:50px}#work h1{font-size:clamp(28px,8.8vw,44px)}}
 </style>
-<section id="work"><span id="top"></span><div class="wrap top"><h1>כל צילום הופך לסרט.</h1><p class="sub">שולחים בוואטסאפ תמונות, סרטונים וכמה מילים. מקבלים פרסומת בהתאמה אישית.</p>
+<section id="work"><div class="wpin"><div class="wrap top"><h1>כל צילום הופך לסרט.</h1><p class="sub">שולחים בוואטסאפ תמונות, סרטונים וכמה מילים. מקבלים פרסומת בהתאמה אישית, במחיר מעולה.</p>
 <div class="chips" id="chips"></div></div>
 <div id="glow" aria-hidden="true"></div>
 <div id="rail" tabindex="0" aria-label="כל הסרטונים"></div>
-<div class="wrap"><div class="now bar"><button class="btn" id="watch" type="button"><svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z"/></svg>צפייה עם סאונד</button><div class="txt" aria-live="polite"><h3 id="nt"></h3><p id="nd"></p></div><button class="arr" id="prev" type="button" aria-label="הסרטון הקודם"><svg class="ic" viewBox="0 0 24 24"><path d="M8 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button class="arr" id="next" type="button" aria-label="הסרטון הבא"><svg class="ic" viewBox="0 0 24 24"><path d="M16 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div></div>
-</section>
-<section id="stage"><div class="pin">
-<div class="hero" id="hero">
-<h2>האווטאר שלכם מדבר.</h2>
-<p>מצטלמים פעם אחת, והוא ממשיך לבד.<span class="more"> מהרגע הזה כל סרטון מתחיל מטקסט, בפנים ובקול שלכם.</span></p>
-<div class="acts"><button class="btn" id="snd" type="button"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l6 5V4L8 9z"/><path d="M17 8a5 5 0 0 1 0 8M19.5 5a9 9 0 0 1 0 14" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>שמעו את האווטאר</span></button><a class="btn b2" href="#ad">לפרסומת</a></div>
-<video id="flat" muted loop playsinline autoplay preload="auto" poster="media/mix.jpg" src="media/mix.mp4"></video>
+<div class="wrap"><div class="now bar"><div class="two"><button class="btn b2" id="watch" type="button"><svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z"/></svg>צפייה</button><a class="btn" data-wa href="https://wa.me/972504228878"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M8.6 8.1c.3-.6 1-.6 1.3 0l.6 1.2c.2.4 0 .8-.3 1.1-.3.3-.4.6-.2.9.6 1 1.4 1.8 2.5 2.4.3.2.6.1.9-.2.3-.4.7-.5 1.1-.3l1.2.6c.6.3.6 1 .1 1.4-.8.8-1.9.9-3 .5a9.300 9.300 0 0 1-4.900-4.900c-.3-1-.1-2 .7-2.700z"/></svg>רוצה כזה לעסק</a></div><div class="txt" aria-live="polite"><h3 id="nt"></h3><p id="nd"></p></div><button class="arr" id="hold" type="button" aria-pressed="false" aria-label="עצירת התנועה"><svg class="ic" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3"/></svg></button><button class="arr" id="prev" type="button" aria-label="הסרטון הקודם"><svg class="ic" viewBox="0 0 24 24"><path d="M8 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button class="arr" id="next" type="button" aria-label="הסרטון הבא"><svg class="ic" viewBox="0 0 24 24"><path d="M16 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div></div>
+</div></section>
+<section id="try"><div class="wrap"><div class="th"><h2>מכונת היצירה.<br>עכשיו על העסק שלכם.</h2><p class="sub">בוחרים תחום, כותבים את השם, והפרסומת רצה על הטלפון.</p></div>
+<div class="ask">
+<label for="biz"><span class="vh">שם העסק</span><input id="biz" maxlength="24" autocomplete="organization" placeholder="כתבו כאן את שם העסק שלכם"></label>
+<div class="chips" id="kinds" role="group" aria-label="תחום העסק"></div>
+<div class="mix"><div class="seg" id="looks" role="group" aria-label="סגנון העריכה"><button type="button" data-l="luxe">יוקרתי</button><button type="button" data-l="film">טלוויזיוני</button><button type="button" data-l="punch">אנרגטי</button></div>
+<label class="up" for="pics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2.500h6L17 7h3v12H4z"/><circle cx="12" cy="13" r="3.500"/></svg><span id="upt">הוסיפו תמונות שלכם</span><input id="pics" type="file" accept="image/*" multiple></label></div>
 </div>
-<div class="apart" id="apart"><div class="hd"><h2>ממה בנוי סרטון טוב</h2><p class="sub">חמישה חלקים, וכולם נבנים אצלנו.</p></div><svg id="wires" aria-hidden="true"><defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="900" y2="0"><stop offset="0" stop-color="#e7b968"/><stop offset="1" stop-color="#e7b968"/></linearGradient></defs></svg>
-<div class="lay"><h3>הפתיחה</h3><p>השניות שבהן הצופה מחליט אם להישאר.</p></div>
-<div class="lay"><h3>הצילום</h3><p>חומרים שלכם, צילום איתנו או אווטאר.</p></div>
-<div class="lay"><h3>התסריט</h3><p>התשובות לשאלות של הלקוחות שלכם.</p></div>
-<div class="lay"><h3>הקול</h3><p>הקול שלכם או קריינות, בעברית ברורה.</p></div>
-<div class="lay"><h3>העריכה</h3><p>קצב, כתוביות, גרפיקה וסאונד.</p></div>
-</div>
-</div></section>
-
-<style>
-#ad{padding-block:clamp(70px,8vw,130px)}
-.scr{display:block;position:relative;width:100%;margin-top:44px;padding:0;border:0;background:#000;aspect-ratio:16/9;border-radius:22px;overflow:hidden;cursor:pointer;box-shadow:0 0 0 1px rgba(238,200,136,.42),0 0 120px rgba(214,150,62,.2),0 60px 120px rgba(0,0,0,.7)}
-.scr video{width:100%;height:100%;object-fit:cover;display:block}
-.adf{display:flex;align-items:center;justify-content:space-between;gap:18px 30px;flex-wrap:wrap;margin-top:28px}.adf p{font-size:18px;line-height:1.5;color:#e2d9cb;max-width:56ch}
-@media(max-width:760px){.scr{width:100vw;margin-inline:calc(50% - 50vw);margin-top:30px;border-radius:0}.adf .btn{width:100%}}
-</style>
-<section id="ad" class="sec"><div class="wrap"><h2>פרסומת ברמה של קולנוע</h2><p class="sub">״מכשיר לחיים״, הפרסומת שיצרנו לאפדוס.</p>
-<button class="scr" type="button" data-ad aria-label="צפייה בפרסומת מכשיר לחיים עם סאונד"><video src="media/ad-p.mp4" poster="media/ad.jpg" muted loop playsinline preload="none"></video></button>
-<div class="adf"><p>סיפור שלם ב־30 שניות: זיכרון משפחתי, רגע השבירה והתיקון. התאורה, הצבע וכל אפקט נבנו סביב הרגש.</p><button class="btn" type="button" data-ad><svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z"/></svg>צפייה עם סאונד</button></div>
-</div></section>
-
-<style>
-.mats{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
-.mats li{background:#0c0e18;border-radius:22px;padding:24px;box-shadow:inset 0 0 0 1px rgba(238,200,136,.14)}
-.mats svg{width:38px;height:38px;fill:none;stroke:var(--ice);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block;margin-bottom:22px}
-.mats h3{font-size:24px;line-height:1.25;margin-bottom:6px}.mats p{font-size:18px;line-height:1.45;color:#e2d9cb}
-.ex{margin:0;justify-self:center;width:min(100%,380px)}.ex button{display:block;width:100%;padding:0;border:0;background:#000;aspect-ratio:9/16;border-radius:30px;overflow:hidden;cursor:pointer;box-shadow:0 0 0 1px rgba(238,200,136,.34),0 60px 110px rgba(0,0,0,.7)}
-.ex video{width:100%;height:100%;object-fit:cover;display:block}.ex figcaption{margin-top:16px;font-size:18px;line-height:1.45;color:#e2d9cb;text-align:center}
-@media(max-width:820px){.ex{width:min(76vw,320px)}}
-@media(max-width:560px){.mats{grid-template-columns:minmax(0,1fr);gap:12px}.mats li{display:grid;grid-template-columns:38px minmax(0,1fr);gap:0 18px;padding:20px}.mats svg{margin:0;grid-row:span 2}.mats h3{font-size:22px;margin-bottom:4px}}
-</style>
-<section id="mats" class="sec"><div class="wrap ba"><div><h2>שולחים בוואטסאפ, מקבלים פרסומת</h2><p class="sub">בלי מאמץ מצדכם. שולחים תמונות, סרטונים וכמה מילים על העסק, ואנחנו בונים מהם פרסומת בהתאמה אישית, ברמה הגבוהה ביותר.</p>
-<ul class="mats">
-<li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 5h18a3 3 0 0 1 3 3v32a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM21 18l8 6-8 6z"/></svg><h3>סרטונים שצילמתם</h3><p>מה שיש בטלפון, גם אם צולם בפשטות.</p></li>
-<li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 10h36v28H6zM6 32l11-10 9 8 6-5 10 8M32 18h.1"/></svg><h3>תמונות</h3><p>תמונות של העסק או המוצר מקבלות תנועה ועומק.</p></li>
-<li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 10h32v22H22l-9 8v-8H8zM16 18h16M16 24h10"/></svg><h3>כמה מילים</h3><p>מה העסק עושה, מה המבצע ולמי הוא מיועד. גם הודעה קולית מספיקה.</p></li>
-<li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l4.5 13.5L42 24l-13.5 4.5L24 42l-4.5-13.5L6 24l13.5-4.5z"/></svg><h3>חסר משהו?</h3><p>אנחנו משלימים: צילום משותף, סצנות AI או אווטאר שלכם.</p></li>
-</ul><a class="btn" data-wa href="https://wa.me/972504228878" style="margin-top:28px">שליחת חומרים בוואטסאפ</a></div>
-<figure class="ex"><button type="button" data-play="mavrik" aria-label="צפייה בפרסומת של המבריק"><video id="exv" src="media/mavrik-p.mp4" poster="media/mavrik-c.jpg" muted loop playsinline preload="none"></video></button><figcaption>הפרסומת הזאת נערכה מתמונות של העסק.</figcaption></figure>
-</div></section>
+<div class="gap"><canvas id="solo" width="720" height="1455" aria-hidden="true"></canvas></div>
+<div class="line">
+<div class="tl" id="tl" role="group" aria-label="ציר הזמן של הפרסומת"><div class="tr shots" id="shots"></div><div class="tr words" id="titles"></div><div class="tr wave" id="wave" aria-hidden="true"></div><i id="ph" aria-hidden="true"></i></div>
+<div class="acts"><a class="btn" id="send" href="https://wa.me/972504228878"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>רוצה כזה לעסק שלי</a><button class="btn b2" id="bigb" type="button">מסך מלא</button></div>
+<small>הדגמה עם צילומים להמחשה. בסרטון שלכם יופיעו העסק, האנשים והמוצרים שלכם. תמונות שתוסיפו כאן נשארות במכשיר שלכם.</small>
+</div></div></section>
 
 
 
@@ -199,9 +149,58 @@ nav .btn{min-height:44px;padding:0 20px}
 .adds b{display:block;font-weight:600;font-size:22px;line-height:1.3;margin-bottom:4px}.adds span{color:#e2d9cb;font-size:18px;line-height:1.45}
 @media(max-width:820px){.ba{grid-template-columns:minmax(0,1fr)}#cmp{width:min(82vw,360px)}}
 </style>
-<section id="edit" class="sec"><div class="wrap ba"><div><h2>לפני ואחרי</h2><p class="sub">אותו סרטון, פריים מול פריים. מזיזים את הפס ורואים מה עריכה יכולה לעשות.</p>
-<ul class="adds"><li><b>אור ורקע</b><span>החנות הפכה לסט קולנועי, והתאורה על הפנים נבנתה מחדש.</span></li><li><b>עומק תלת־ממדי</b><span>כותרות זהב מאחורי הראש, וטבעת אור שמקיפה את הגוף.</span></li><li><b>אפקטים בקצב</b><span>זכוכית, ניצוצות וחלקיקי אור שנכנסים בדיוק ברגע המעבר.</span></li></ul></div>
-<div id="cmp"><canvas width="720" height="1280" aria-hidden="true"></canvas><div id="bar"></div><span style="left:18px">לפני</span><span style="right:18px">אחרי</span><input type="range" id="cut" min="0" max="100" value="50" aria-label="הזזה בין לפני לאחרי"><video id="cv" src="media/cmp.mp4" poster="media/cmp.jpg" muted loop playsinline preload="metadata" style="position:absolute;width:2px;height:2px;opacity:.01"></video></div>
+<section id="edit" class="sec"><div class="wrap ba"><div><h2>אותו צילום. סרט אחר.</h2><p class="sub">הזיזו את הפס וראו מה העריכה עשתה.</p>
+<ul class="adds"><li><b>אור ורקע</b><span>החנות הפכה לסט קולנועי, והתאורה מתאימה לסצנה.</span></li><li><b>עומק תלת־ממדי</b><span>כותרות זהב מאחורי הראש, וטבעת אור שמקיפה את הגוף.</span></li><li><b>אפקטים בקצב</b><span>זכוכית, ניצוצות וחלקיקי אור שנכנסים בדיוק ברגע המעבר.</span></li></ul></div>
+<div id="cmp"><canvas width="720" height="1280" aria-hidden="true"></canvas><div id="bar"></div><span style="left:18px">לפני</span><span style="right:18px">אחרי</span><input type="range" id="cut" min="0" max="100" value="50" aria-label="הזזה בין לפני לאחרי"><video id="cv" src="media/cmp.mp4" poster="media/cmp.jpg" muted loop playsinline preload="none" style="position:absolute;width:2px;height:2px;opacity:.01"></video></div>
+</div></section>
+
+<style>
+.mats{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.mats li{background:#0c0e18;border-radius:22px;padding:24px;box-shadow:inset 0 0 0 1px rgba(238,200,136,.14)}
+.mats svg{width:38px;height:38px;fill:none;stroke:var(--ice);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block;margin-bottom:22px}
+.mats h3{font-size:24px;line-height:1.25;margin-bottom:6px}.mats p{font-size:18px;line-height:1.45;color:#e2d9cb}
+.ex{margin:0;justify-self:center;width:min(100%,380px)}.ex button{display:block;width:100%;padding:0;border:0;background:#000;aspect-ratio:9/16;border-radius:30px;overflow:hidden;cursor:pointer;box-shadow:0 0 0 1px rgba(238,200,136,.34),0 60px 110px rgba(0,0,0,.7)}
+.ex video{width:100%;height:100%;object-fit:cover;display:block}.ex figcaption{margin-top:16px;font-size:18px;line-height:1.45;color:#e2d9cb;text-align:center}
+@media(max-width:820px){.ex{width:min(76vw,320px)}}
+@media(max-width:560px){.mats{grid-template-columns:minmax(0,1fr);gap:12px}.mats li{display:grid;grid-template-columns:38px minmax(0,1fr);gap:0 18px;padding:20px}.mats svg{margin:0;grid-row:span 2}.mats h3{font-size:22px;margin-bottom:4px}}
+</style>
+<section id="mats" class="sec"><div class="wrap"><div class="mid"><h2>שולחים בוואטסאפ, מקבלים פרסומת</h2><p class="sub">תמונות, סרטונים וכמה מילים. גם הודעה קולית מספיקה. את השאר עושים אנחנו.</p></div>
+<div class="flow" id="flow">
+<div class="chat" role="img" aria-label="הדמיה: בעל עסק שולח בוואטסאפ תמונות וכמה מילים"><header><i></i><span>KLIP AI<small>הדמיה</small></span></header>
+<div class="msgs"><div class="pics"><img src="media/pic1.jpg" alt="" loading="lazy"><img src="media/pic2.jpg" alt="" loading="lazy"><img src="media/pic3.jpg" alt="" loading="lazy"></div>
+<p>שטיפת רכב ידנית במעלות. אפשר לעשות מזה פרסומת?</p>
+<div class="voice"><b></b><span><u style="--h:30%"></u><u style="--h:55%"></u><u style="--h:80%"></u><u style="--h:45%"></u><u style="--h:95%"></u><u style="--h:60%"></u><u style="--h:35%"></u><u style="--h:70%"></u><u style="--h:100%"></u><u style="--h:50%"></u><u style="--h:75%"></u><u style="--h:40%"></u><u style="--h:60%"></u><u style="--h:30%"></u><u style="--h:85%"></u><u style="--h:55%"></u><u style="--h:35%"></u><u style="--h:65%"></u><u style="--h:45%"></u><u style="--h:25%"></u></span><small>0:12</small></div></div></div>
+<svg class="beam" viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="bg1" x1="1" x2="0"><stop stop-color="#fbe3b0"/><stop offset="1" stop-color="#c98f3c"/></linearGradient></defs><path pathLength="1" d="M300 60C210 -10 90 130 0 60"/></svg>
+<figure class="ex"><button type="button" data-play="mavrik" aria-label="צפייה בפרסומת של המבריק עם סאונד"><video id="exv" src="media/mavrik-h.mp4" poster="media/mavrik-c.jpg" muted loop playsinline preload="none"></video><span class="pl"></span></button><figcaption>הפרסומת של המבריק, שנערכה מהתמונות האלה.</figcaption></figure></div>
+<ol class="three"><li><b>1</b><div><h3>שולחים חומרים</h3><p>מה שיש בטלפון, גם אם צולם בפשטות.</p></div></li><li><b>2</b><div><h3>מאשרים מחיר</h3><p>מקבלים הצעה ברורה לפני שמתחילים.</p></div></li><li><b>3</b><div><h3>מקבלים סרטון</h3><p>מוכן לטיקטוק, לאינסטגרם ולוואטסאפ.</p></div></li></ol>
+<div class="deal"><div><h2>קל להתחיל. מחיר מעולה.</h2><p>מקבלים הצעת מחיר ברורה לפני שמתחילים, לפי מה שהעסק באמת צריך.</p></div>
+<ul><li>בלי יום צילום יקר. עובדים עם מה שיש לכם.</li><li>מתחילים מסרטון אחד, בלי התחייבות להמשך.</li><li>שום סרטון לא עולה לפני שאישרתם אותו.</li></ul>
+<a class="btn" data-wa href="https://wa.me/972504228878"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M8.6 8.1c.3-.6 1-.6 1.3 0l.6 1.2c.2.4 0 .8-.3 1.1-.3.3-.4.6-.2.9.6 1 1.4 1.8 2.5 2.4.3.2.6.1.9-.2.3-.4.7-.5 1.1-.3l1.2.6c.6.3.6 1 .1 1.4-.8.8-1.9.9-3 .5a9.300 9.300 0 0 1-4.900-4.900c-.3-1-.1-2 .7-2.700z"/></svg>קבלת הצעת מחיר בוואטסאפ</a></div>
+</div></section>
+
+<style>
+#ad{padding-block:clamp(70px,8vw,130px)}
+.scr{display:block;position:relative;width:100%;margin-top:44px;padding:0;border:0;background:#000;aspect-ratio:16/9;border-radius:22px;overflow:hidden;cursor:pointer;box-shadow:0 0 0 1px rgba(238,200,136,.42),0 0 120px rgba(214,150,62,.2),0 60px 120px rgba(0,0,0,.7)}
+.scr video{width:100%;height:100%;object-fit:cover;display:block}
+.adf{display:flex;align-items:center;justify-content:space-between;gap:18px 30px;flex-wrap:wrap;margin-top:28px}.adf p{font-size:18px;line-height:1.5;color:#e2d9cb;max-width:56ch}
+@media(max-width:760px){.scr{width:100vw;margin-inline:calc(50% - 50vw);margin-top:30px;border-radius:0}.adf .btn{width:100%}}
+</style>
+<section id="ad"><button class="scr" type="button" data-ad aria-label="צפייה בפרסומת מכשיר לחיים עם סאונד"><video src="media/ad-w.mp4" poster="media/ad.jpg" muted loop playsinline preload="none"></video></button>
+<div class="wrap over"><h2>30 שניות. סיפור שלם.</h2><p class="sub">״מכשיר לחיים״, פרסומת שיצרנו לאפדוס.</p><button class="btn" type="button" data-ad><svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z"/></svg>צפייה עם סאונד</button></div></section>
+<section id="stage"><div class="pin">
+<div class="hero" id="hero">
+<h2>האווטאר שלכם מדבר</h2>
+<p>מצטלמים פעם אחת.<span class="more"> מכאן כל סרטון מתחיל מטקסט, בפנים ובקול שלכם.</span></p>
+<div class="acts"><button class="btn" id="snd" type="button"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l6 5V4L8 9z"/><path d="M17 8a5 5 0 0 1 0 8M19.5 5a9 9 0 0 1 0 14" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>שמעו את האווטאר</span></button><a class="btn b2" data-wa href="https://wa.me/972504228878">אווטאר לעסק שלי</a></div>
+<video id="flat" muted loop playsinline preload="none" poster="media/mix.jpg" src="media/mix.mp4"></video>
+</div>
+<div class="apart" id="apart"><div class="hd"><h2>ממה בנוי סרטון טוב</h2><p class="sub">חמישה חלקים, וכולם נבנים אצלנו.</p></div><svg id="wires" aria-hidden="true"><defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="900" y2="0"><stop offset="0" stop-color="#e7b968"/><stop offset="1" stop-color="#e7b968"/></linearGradient></defs></svg>
+<div class="lay"><h3>הפתיחה</h3><p>השניות שבהן הצופה מחליט אם להישאר.</p></div>
+<div class="lay"><h3>הצילום</h3><p>חומרים שלכם, צילום איתנו או אווטאר.</p></div>
+<div class="lay"><h3>התסריט</h3><p>התשובות לשאלות של הלקוחות שלכם.</p></div>
+<div class="lay"><h3>הקול</h3><p>הקול שלכם או קריינות, בעברית ברורה.</p></div>
+<div class="lay"><h3>העריכה</h3><p>קצב, כתוביות, גרפיקה וסאונד.</p></div>
+</div>
 </div></section>
 
 <style>
@@ -213,10 +212,7 @@ nav .btn{min-height:44px;padding:0 20px}
 .film h3,.film .d{padding-inline:12px}.film h3{margin:20px 0 6px;font-size:clamp(22px,2.3vw,32px)}.film .d{color:#ddd3c4;font-size:18px;display:block;line-height:1.5}
 @media(max-width:760px){.film,.film+.film{grid-column:1/-1}}
 </style>
-<section id="cinema" class="sec"><div class="wrap"><h2>סרט שמספר סיפור</h2><p class="sub">סרט שביימנו וערכנו למערכת החינוך ב<span style="white-space:nowrap">מעלות־תרשיחא</span>.</p>
-<div class="films">
-<button class="film" type="button" data-play="eduday"><i><video src="media/eduday-p.mp4" poster="media/eduday.jpg" muted loop playsinline preload="none"></video></i><h3>יום בחיי מחנך</h3><span class="d">סרט אנימציה על יום אחד בכיתה. <span class="num">3:20</span> דקות.</span></button>
-</div></div></section>
+
 
 <style>
 .tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:54px;perspective:1500px}
@@ -243,14 +239,7 @@ nav .btn{min-height:44px;padding:0 20px}
 .form small{font-size:15px;color:#d0c5b4}
 @media(max-width:760px){#try .wrap{grid-template-columns:minmax(0,1fr)}#try .gap{height:68vh;order:-1}#try{padding-top:70px}}
 </style>
-<section id="try"><div class="wrap"><div class="form">
-<div><h2>נסו על העסק שלכם</h2><p class="sub">מקלידים שם, בוחרים תחום, ורואים על הטלפון איך הסרטון נפתח.</p></div>
-<label for="biz">שם העסק<input id="biz" maxlength="26" autocomplete="organization" placeholder="למשל: מוסך הגליל"></label>
-<div class="chips" id="kinds" role="group" aria-label="תחום העסק"></div>
-<ol class="beats" id="beats"></ol>
-<small>זו טיוטה לדוגמה. את התסריט האמיתי כותבים אחרי שיחה.</small>
-<a class="btn" id="send" href="https://wa.me/972504228878">שלחו לנו את הרעיון בוואטסאפ</a>
-</div><div class="gap" aria-hidden="true"></div></div></section>
+
 
 <style>
 #how{padding-bottom:clamp(60px,7vw,110px)}
@@ -285,13 +274,7 @@ dialog::backdrop{background:rgba(4,5,8,.95)}
 dialog video{display:block;max-width:96vw;max-height:92vh;max-height:92svh}
 #shut{position:absolute;top:12px;left:12px;width:48px;height:48px;border:0;border-radius:50%;background:rgba(0,0,0,.75);z-index:2;cursor:pointer;display:grid;place-items:center}
 </style>
-<section id="how" class="sec"><div class="wrap"><h2>אתם שולחים, אנחנו עושים</h2><p class="sub">מהודעת וואטסאפ אחת ועד פרסומת שמוכנה לעלות.</p>
-<ol class="steps">
-<li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 10h32v22H22l-9 8v-8H8zM16 18h16M16 24h10"/></svg><h3>שולחים</h3><p>תמונות, סרטונים וכמה מילים על העסק, ישר לוואטסאפ.</p></li>
-<li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 14h26v20H6zM32 21l10-6v18l-10-6zM13 20h6"/></svg><h3>מתכננים</h3><p>אנחנו בונים רעיון, תסריט וסגנון שמתאימים בדיוק לעסק שלכם.</p></li>
-<li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 12h36M6 24h36M6 36h36M14 8v8M30 20v8M20 32v8"/></svg><h3>יוצרים</h3><p>עורכים, מוסיפים אפקטים וסאונד, ומתקנים לפי ההערות שלכם.</p></li>
-<li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 32V8M15 17l9-9 9 9M8 30v10h32V30"/></svg><h3>מפרסמים</h3><p>מקבלים סרטון מוכן לטיקטוק, לאינסטגרם, ליוטיוב ולוואטסאפ.</p></li>
-</ol></div></section>
+
 
 <section id="faq"><div class="wrap"><div><h2>שאלות נפוצות</h2><p class="sub">לא מצאתם תשובה? כתבו לנו בוואטסאפ.</p></div><div>
 <details open><summary>כמה זה עולה?</summary><p>המחיר תלוי בסוג הסרטון, בכמות ובצילומים שצריך. שולחים לנו כמה פרטים ומקבלים הצעת מחיר לפני שמתחילים.</p></details>
@@ -301,14 +284,122 @@ dialog video{display:block;max-width:96vw;max-height:92vh;max-height:92svh}
 <details><summary>צריך להגיע אליכם?</summary><p>לא חייבים. אפשר לעשות הכול בוואטסאפ. מי שרוצה להצטלם או להקליט מוזמן למעלות־תרשיחא.</p></details>
 </div></div></section>
 
-<section id="end"><div class="wrap"><div class="fin"><div class="t"><h2>בואו נעשה לעסק שלכם סרטון</h2><p class="sub">שולחים תמונות, סרטונים וכמה מילים. את השאר תשאירו לנו.</p>
-<div class="acts"><a class="btn" data-wa href="https://wa.me/972504228878">כתבו לנו בוואטסאפ</a><a class="btn b2" href="tel:+972504228878">התקשרו אלינו</a></div>
+<section id="end"><div class="wrap"><div class="fin"><div class="t"><h2>בואו נעשה<br>לעסק שלכם סרטון</h2><p class="sub">שולחים חומרים בוואטסאפ, ואנחנו נדאג לשאר.</p>
+<div class="acts"><a class="btn" data-wa href="https://wa.me/972504228878"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M8.6 8.1c.3-.6 1-.6 1.3 0l.6 1.2c.2.4 0 .8-.3 1.1-.3.3-.4.6-.2.9.6 1 1.4 1.8 2.5 2.4.3.2.6.1.9-.2.3-.4.7-.5 1.1-.3l1.2.6c.6.3.6 1 .1 1.4-.8.8-1.9.9-3 .5a9.300 9.300 0 0 1-4.900-4.900c-.3-1-.1-2 .7-2.700z"/></svg>כתבו לנו בוואטסאפ</a><a class="btn b2" href="tel:+972504228878">התקשרו אלינו</a></div>
 <dl><dt>טלפון</dt><dd><span class="num">050-4228878</span></dd><dt>כתובת</dt><dd>הרב קוק 18, <span style="white-space:nowrap">מעלות־תרשיחא</span></dd><dt>במאי ועורך</dt><dd>לירן מזרחי</dd></dl></div>
-<img src="media/portrait.jpg" alt="לירן מזרחי, KLIP AI" loading="lazy"></div>
-<footer><span><bdi>KLIP AI Studio</bdi>. חלק מהסרטונים באתר נוצרו בעזרת AI.</span><a href="https://www.tiktok.com/@updos.phone">טיקטוק</a><a href="https://www.instagram.com/updos.comp/">אינסטגרם</a><a href="https://updos.co.il">אתר אפדוס</a></footer></div></section>
-</main>
-<dialog id="dlg" aria-label="נגן וידאו"><button id="shut" type="button" aria-label="סגירה"><svg class="ic" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.5"/></svg></button><video id="full" controls playsinline></video></dialog>
-<script src="app.js?v=7"></script>
-<script src="three.min.js"></script>
-<script src="scene.js?v=7"></script>
+<img src="media/portrait.jpg" alt="KLIP AI Studio" loading="lazy"></div>
+<footer><span><bdi>KLIP AI Studio</bdi>. חלק מהסרטונים באתר נוצרו בעזרת AI.</span><a href="https://www.tiktok.com/@updos.phone">טיקטוק</a><a href="https://www.instagram.com/updos.comp/">אינסטגרם</a><a href="https://updos.co.il">אתר אפדוס</a></footer></div></section></main>
+<div id="veil" aria-hidden="true"></div>
+<dialog id="dlg" aria-label="נגן וידאו"><button id="shut" type="button" aria-label="סגירה"><svg class="ic" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.5"/></svg></button><video id="full" controls playsinline></video><i id="load" aria-hidden="true"></i></dialog>
+<script src="ad.js?v=15" defer></script>
+<script src="app.js?v=15" defer></script>
+<dialog id="big" aria-label="ההדגמה במסך מלא"><button type="button" aria-label="סגירה"><svg class="ic" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.5"/></svg></button></dialog>
+<script src="three.min.js" defer></script>
+<script src="scene.js?v=15" defer></script>
+<style>
+.scr,.film i,.tile,.ex button,.card.on i{filter:contrast(1.002)}
+#gl{pointer-events:none}
+.snd{display:flex;align-items:center;flex:none;height:44px;border-radius:22px;background:rgba(10,11,19,.7);box-shadow:inset 0 0 0 1px rgba(238,200,136,.42);padding-inline-end:14px}
+.snd #mus{background:none;box-shadow:none;padding:0 16px 0 10px}
+#vol{-webkit-appearance:none;appearance:none;direction:ltr;width:96px;height:44px;margin:0;background:none;cursor:pointer;touch-action:none}
+#vol::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,#e7b968 var(--v,70%),rgba(238,200,136,.24) var(--v,70%))}
+#vol::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,#e7b968 var(--v,70%),rgba(238,200,136,.24) var(--v,70%))}
+#vol::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-7px;border:0;border-radius:50%;background:#fbe6b9;box-shadow:0 0 12px rgba(231,185,104,.6)}
+#vol::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:#fbe6b9}
+@media(max-width:820px){.snd{padding-inline-end:10px}.snd #mus{padding:0 12px 0 6px}#vol{width:clamp(38px,15vw,84px)}nav .btn{padding:0 14px!important}nav .logo{font-size:21px;gap:6px}nav .logo svg{width:23px;height:23px}}
+#rail{cursor:grab;user-select:none;-webkit-user-select:none}#rail.drag{cursor:grabbing}#rail.drag .card{pointer-events:none}.card img{-webkit-user-drag:none}
+#veil{position:fixed;inset:0;z-index:19;background:var(--ink);opacity:0;visibility:hidden;transition:opacity .22s,visibility .22s}#veil.on{opacity:1;visibility:visible}
+nav a,nav button,.logo{white-space:nowrap;flex:none}@media(max-width:1180px){nav>a:not(.btn){display:none}}
+/* devices without 3D: the opening becomes two plain sections, one after the other */
+.no3d{background:radial-gradient(90vw 70vh at 20% 10%,rgba(150,98,32,.22),transparent 70%),radial-gradient(80vw 80vh at 90% 60%,rgba(24,44,96,.28),transparent 70%),var(--ink);background-attachment:fixed}
+body.no3d #stage{height:auto}body.no3d .pin{position:relative;height:auto;overflow:visible}
+body.no3d .hero{position:relative;min-height:100vh;min-height:100svh;background:none}
+body.no3d #flat{top:14vh;top:14svh;height:72vh;height:72svh;border:3px solid #a8824a;box-shadow:0 0 0 7px #050506,0 50px 100px rgba(0,0,0,.7)}
+body.no3d .apart{position:relative;inset:auto;background:none;padding-block:40px 60px;pointer-events:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px}
+body.no3d .apart .hd{grid-column:1/-1}.no3d .apart svg{display:none}body.no3d .lay{position:static;width:auto}
+@media(max-width:760px){body.no3d #flat{left:0;right:0;margin-inline:auto;top:150px;height:calc(100vh - 246px);height:calc(100svh - 246px);width:calc((100vh - 246px)*.5);width:calc((100svh - 246px)*.5);max-width:84vw}}
+</style>
+<style>
+.sec{padding-block:clamp(64px,8vw,124px)}
+.deal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 50px;align-items:center;margin-top:22px;padding:clamp(26px,3.4vw,52px);border-radius:28px;background:radial-gradient(120% 160% at 100% 0,rgba(214,150,62,.26),transparent 58%),#0c0e18;box-shadow:inset 0 0 0 1px rgba(238,200,136,.42)}
+.deal h2{font-size:clamp(32px,3.6vw,54px)}.deal p{margin-top:12px;font-size:19px;line-height:1.5;color:#e2d9cb}
+.deal ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}.deal li{font-size:19px;line-height:1.4;padding-inline-start:34px;position:relative}
+.deal li::before{content:"";position:absolute;inset-inline-start:2px;top:.32em;width:16px;height:9px;border:solid var(--ice);border-width:0 0 2.5px 2.5px;transform:rotate(-48deg)}.deal .btn{grid-column:1/-1;justify-self:start}
+.film:only-child{grid-column:1/-1}
+@media(max-width:820px){.deal{grid-template-columns:minmax(0,1fr)}.deal .btn{width:100%}#edit .ba{display:flex;flex-direction:column;align-items:stretch}#edit .ba>div:first-child{display:contents}#edit h2{order:0}#edit .sub{order:1;margin-top:-14px}#cmp{order:2;align-self:center}#edit .adds{order:3;margin-top:0}}
+@media(max-width:900px){#of{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(50% - 50vw);padding-inline:18px;scroll-padding-inline:18px;gap:14px;scrollbar-width:none;margin-top:30px}#of::-webkit-scrollbar{display:none}#of .tile{flex:none;width:min(74vw,330px);height:min(118vw,520px)!important;scroll-snap-align:start}}
+</style>
+<style>
+.sub{text-wrap:balance}.wa{width:21px!important;height:21px!important}
+nav.on{background:rgba(6,7,13,.96)}
+.two{display:flex;gap:10px}#work .now{grid-template-columns:auto minmax(0,1fr) auto auto auto}#hold[aria-pressed=true]{background:var(--pt);color:var(--ink)}
+.card img,.card video{pointer-events:none}
+@media(min-width:1000px){#rail{--w:min(clamp(170px,calc((100svh - 392px)*.5625),540px),18.500vw)}.card.wide{width:calc(var(--w)*3.160);aspect-ratio:16/9;align-self:center}#work .chips{display:none}}
+.adds li{background:none!important;box-shadow:none!important;border-radius:0!important;padding:18px 0!important;border-top:1px solid rgba(238,200,136,.26)}.adds{gap:0!important}.ba{grid-template-columns:minmax(0,5fr) minmax(0,5fr)}
+#cmp{width:min(100%,470px)}#bar::after{background:#e7b968!important}
+.mid{text-align:center}.mid .sub{margin-inline:auto}
+.flow{display:grid;grid-template-columns:minmax(0,430px) minmax(60px,1fr) minmax(0,320px);align-items:center;margin-top:clamp(30px,4vw,60px)}
+.chat{border-radius:30px;overflow:hidden;background:#0b0d15;box-shadow:0 0 0 1px rgba(238,200,136,.34),0 50px 100px rgba(0,0,0,.6)}
+.chat header{display:flex;align-items:center;gap:12px;padding:16px 20px;background:#141620;font-size:18px;font-weight:600}.chat header i{width:40px;height:40px;border-radius:50%;background:linear-gradient(140deg,#fbe3b0,#c98f3c)}.chat header small{display:block;font-weight:400;font-size:14px;color:#b9ad9a}
+.msgs{padding:20px;display:grid;gap:10px;justify-items:start}.msgs>*{background:#2b2416;border-radius:18px 4px 18px 18px;max-width:92%}
+.pics{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:5px;width:92%}.pics img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:13px;display:block}
+.msgs p{padding:12px 16px;font-size:18px;line-height:1.4}.voice{display:flex;align-items:center;gap:12px;padding:12px 16px}.voice b{width:0;height:0;border:solid transparent;border-width:9px 0 9px 15px;border-left-color:#e7b968}.voice span{display:flex;align-items:center;gap:3px;height:28px;direction:ltr}.voice u{width:3px;height:var(--h);border-radius:2px;background:#e7b968}.voice small{font-size:14px;color:#cfc3ae}
+.beam{width:100%;height:120px;overflow:visible}.beam path{fill:none;stroke:url(#bg1);stroke-width:2.500;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 8px rgba(231,185,104,.8))}
+.ex{width:100%!important}.ex button{position:relative}.pl{position:absolute;inset:auto auto 16px 16px;width:48px;height:48px;border-radius:50%;background:linear-gradient(174deg,#fbe6b9,#e7b968 52%,#c78f3e)}.pl::after{content:"";position:absolute;left:19px;top:15px;border:solid transparent;border-width:9px 0 9px 15px;border-left-color:#1c1204}
+.js .flow:not(.go) .msgs>*,.js .flow:not(.go) .pics img,.js .flow:not(.go) .ex{opacity:0;transform:translateY(24px)}.flow .msgs>*,.flow .pics img,.flow .ex{transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.flow.go .pics img:nth-child(1){transition-delay:.1s}.flow.go .pics img:nth-child(2){transition-delay:.26s}.flow.go .pics img:nth-child(3){transition-delay:.42s}.flow.go .msgs p{transition-delay:.8s}.flow.go .voice{transition-delay:1.150s}.flow.go .ex{transition-delay:1.900s}
+.js .beam path{stroke-dasharray:1;stroke-dashoffset:1}.flow.go .beam path{stroke-dashoffset:0!important;transition:stroke-dashoffset .8s 1.350s ease-in-out}
+.three{list-style:none;margin:clamp(40px,5vw,70px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}.three li{display:flex;gap:18px;border-top:1px solid rgba(238,200,136,.3);padding-top:22px}.three b{font-size:52px;font-weight:200;line-height:.95;color:var(--ice)}.three p{color:#e2d9cb;font-size:18px;line-height:1.45;margin-top:4px}
+.deal{margin-top:clamp(40px,5vw,70px)}
+#ad{padding:0;margin-block:clamp(20px,4vw,60px)}#ad .scr{width:100%;margin:0;border-radius:0;aspect-ratio:21/9;max-height:92vh;box-shadow:0 -1px 0 rgba(238,200,136,.4),0 1px 0 rgba(238,200,136,.4)}#ad::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,7,13,.9),rgba(6,7,13,.2) 46%,transparent 64%);pointer-events:none}
+#ad .over{position:absolute;z-index:2;inset:auto 0 clamp(24px,4vw,64px);pointer-events:none}#ad .over .btn{pointer-events:auto;margin-top:22px}#ad h2{font-size:clamp(36px,5vw,76px);line-height:1.1;background:linear-gradient(178deg,#fffaf0 22%,#f3d9a4 62%,#d9a24e);-webkit-background-clip:text;background-clip:text;color:transparent}
+#stage{height:230vh}
+#of{grid-template-columns:repeat(4,minmax(0,1fr))}#of .tile{grid-column:span 1;display:block;width:100%;padding:0;border:0;text-align:start;cursor:pointer;color:inherit}#of .tile:nth-child(1){grid-column:span 2;grid-row:span 2;height:auto}#of .tile:nth-child(6){grid-column:1/-1}#of .tile .pl{inset:18px auto auto 18px}
+#try{min-height:100vh}#try .wrap{grid-template-areas:"t g" "f g";grid-template-rows:auto 1fr}.th{grid-area:t}.form{grid-area:f}#try .gap{grid-area:g}#try .chips button{padding:0 18px}.beats{background:#0c0e18}
+.fin h2{font-size:clamp(34px,4.400vw,62px)}
+@media(max-width:900px){#of .tile:nth-child(n){grid-column:auto;grid-row:auto}.flow{grid-template-columns:minmax(0,1fr);justify-items:center;gap:0}.chat{width:100%;max-width:430px}.beam{width:120px;height:70px;transform:rotate(-90deg);margin-block:-4px}.ex{width:min(66vw,280px)!important}.three{grid-template-columns:minmax(0,1fr);gap:18px}}
+@media(max-width:760px){#stage{height:200vh}#ad .scr{aspect-ratio:4/5;max-height:none}#ad .scr video{object-position:58% 50%}#ad .over .btn{width:100%}#try .wrap{grid-template-areas:"t" "g" "f";gap:14px}#try .gap{height:46vh;height:46svh;order:0}}
+@media(max-width:700px){#work .now{grid-template-columns:minmax(0,1fr)}#work .arr{display:none}.two .btn{flex:1;padding:0 12px;white-space:nowrap;font-size:16px}#work .now .txt{text-align:center}}
+
+/* the creation machine */
+#try{padding-block:clamp(90px,10vh,130px) 60px}#try .wrap{grid-template-areas:"t g" "a g" "l g";grid-template-rows:auto auto 1fr;gap:26px 50px;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}
+#try h2{font-size:clamp(34px,4vw,60px);line-height:1.08}#try .sub{margin-top:12px}
+.ask,.line{display:grid;gap:18px;align-content:start;min-width:0}.ask{grid-area:a}.line{grid-area:l}
+.ask>label{display:grid;gap:8px;font-weight:600;font-size:17px}#biz{height:62px}
+#try .chips{gap:8px}#try .chips button{padding:0 16px;background:rgba(12,14,20,.9)}#try .chips button[aria-pressed=true]{background:var(--pt)}
+.mix{display:flex;flex-wrap:wrap;gap:12px}
+.seg{display:flex;border-radius:24px;padding:3px;background:rgba(12,14,20,.86);box-shadow:inset 0 0 0 1px rgba(238,200,136,.36)}.seg button{border:0;background:none;min-height:44px;padding:0 20px;border-radius:22px;font-weight:500;cursor:pointer}.seg button[aria-pressed=true]{background:var(--pt);color:var(--ink)}
+.up{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 20px;border-radius:25px;border:1px dashed rgba(238,200,136,.7);background:rgba(12,14,20,.86);font-weight:500;cursor:pointer}.up svg{width:22px;height:22px;fill:none;stroke:var(--ice);stroke-width:1.700}.up input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer;font-size:0}.up:focus-within{outline:3px solid var(--ice);outline-offset:3px}
+.tl{position:relative;direction:ltr;display:grid;gap:4px;padding:10px;border-radius:18px;background:rgba(10,12,20,.94);box-shadow:inset 0 0 0 1px rgba(238,200,136,.3);touch-action:pan-y;cursor:pointer;overflow:hidden}
+.tr{display:grid;grid-template-columns:2.2fr 1.4fr 1.4fr 1.5fr 2.5fr;gap:3px}
+.shots b{height:74px;border-radius:8px;background-size:cover;background-position:50% 34%;box-shadow:inset 0 0 0 1px rgba(255,236,200,.16)}
+.words b{height:34px;border-radius:7px;background:#3a2a10;color:#fbe3ae;font-weight:500;font-size:14px;line-height:34px;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:rtl;text-align:center}.words b.on{background:var(--ice);color:#1c1204}
+.wave{display:flex!important;align-items:center;gap:2px;height:30px;border-radius:7px;background:#101a33;padding:0 6px}.wave u{flex:1;height:var(--h);border-radius:2px;background:#6f92d8}
+#ph{position:absolute;top:4px;bottom:4px;left:10px;width:2px;background:#fff;box-shadow:0 0 10px rgba(255,240,210,.9);pointer-events:none;will-change:transform}#ph::before{content:"";position:absolute;top:-2px;left:-5px;border:solid transparent;border-width:8px 6px 0;border-top-color:#fff}
+.line .acts{display:flex;flex-wrap:wrap;gap:12px}.line small{font-size:14px;line-height:1.5;color:#c9bda9;max-width:64ch}
+#solo{display:none}.no3d #solo{display:block;height:100%;max-width:100%;margin-inline:auto;border-radius:34px;border:3px solid #a8824a}
+.no3d #try .gap{display:grid;place-items:center;height:min(86vh,820px)}
+#big{padding:0;border:0;background:none;max-width:none;max-height:none;margin:auto}#big canvas{display:block;height:min(96vh,calc(96vw*2.02));height:min(96dvh,calc(96vw*2.02));width:auto;border-radius:26px;box-shadow:0 0 0 1px rgba(238,200,136,.4)}#big button{position:absolute;top:14px;left:14px;width:48px;height:48px;border-radius:50%;border:0;background:rgba(6,7,13,.8);cursor:pointer;display:grid;place-items:center}
+html:has(dialog[open]){overflow:hidden}
+.card s{position:absolute;z-index:2;inset:0;background:#000;opacity:0;pointer-events:none}.card.on i{filter:none!important}
+.scr,.film i,.tile,.ex button{filter:none}.scr video,.film video,.tile video,.ex video,.card video{filter:contrast(1.002)}
+.logo{min-height:44px}#mus{min-width:44px}
+#load{position:absolute;inset:0;margin:auto;width:58px;height:58px;border-radius:50%;border:4px solid rgba(238,200,136,.25);border-top-color:#efcb8b;animation:rot 1s linear infinite;pointer-events:none;opacity:0;transition:opacity .2s .25s}.wait #load{opacity:1}@keyframes rot{to{transform:rotate(1turn)}}
+@media(max-width:760px){#try .wrap{grid-template-areas:"t" "a" "g" "l";grid-template-columns:minmax(0,1fr);gap:16px}#try .gap{height:74vh;height:74svh;order:0}.no3d #try .gap{height:70svh}#kinds{flex-wrap:nowrap;overflow-x:auto;margin-inline:-18px!important;padding-inline:18px;scrollbar-width:none}#kinds::-webkit-scrollbar{display:none}#kinds button{flex:none}.seg{flex:1}.seg button{flex:1;padding:0 8px}.up{width:100%;justify-content:center}.shots b{height:58px}.words b{font-size:12px;padding:0 4px}.line .acts .btn{flex:1;padding:0 14px;white-space:nowrap}}
+@media(max-width:380px){.two .btn,.line .acts .btn{font-size:15px;padding:0 9px}}
+@media(max-height:500px) and (orientation:landscape){.apart{padding-top:78px}.apart .hd .sub,.lay p{display:none}.lay h3{font-size:20px}#rail{--w:110px!important}}
+
+#try #kinds{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+#try #kinds button{position:relative;display:block;height:70px;padding:0;border:0;border-radius:12px;overflow:hidden;background:#141620;box-shadow:inset 0 0 0 1px rgba(238,200,136,.3);transition:transform .2s}
+#kinds i{position:absolute;inset:0;background:#141620 0 30%/500% auto no-repeat;transition:transform .5s}#kinds button::after{content:"";position:absolute;inset:0;border-radius:12px;background:linear-gradient(0deg,rgba(6,7,13,.94),rgba(6,7,13,.12) 78%);box-shadow:inset 0 0 0 1px rgba(238,200,136,.3)}
+#kinds span{position:absolute;z-index:1;inset:auto 2px 6px;font-size:14px;font-weight:600;line-height:1.1;color:#fff;text-align:center;white-space:nowrap}
+#kinds button[aria-pressed=true]{transform:translateY(-3px)}#kinds button[aria-pressed=true]::after{box-shadow:inset 0 0 0 2.5px #f3d08f;background:linear-gradient(0deg,rgba(120,76,18,.92),rgba(6,7,13,0) 74%)}@media(hover:hover){#kinds button:hover i{transform:scale(1.12)}}
+@media(max-width:760px){#try #kinds{display:grid;grid-template-columns:none;grid-template-rows:88px 88px;grid-auto-flow:column;grid-auto-columns:98px;gap:8px;scroll-snap-type:x proximity}#try #kinds button{height:88px}#kinds span{font-size:15px}.line .acts .btn{flex:1 1 100%}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ask>label{gap:0}
+@media(min-width:761px){#try .wrap{gap:18px 50px}.ask,.line{gap:14px}#try h2{font-size:clamp(32px,min(3.6vw,6.2vh),60px)}#try .sub{margin-top:6px}#try{padding-top:92px}#try #kinds button{height:clamp(54px,7.200vh,86px)}.shots b{height:clamp(54px,7.400vh,90px)}#biz{height:56px}}
+@media(max-width:1000px){#try #kinds{display:grid!important;flex-wrap:nowrap;grid-template-columns:none;grid-template-rows:auto auto;grid-auto-flow:column;grid-auto-columns:98px;gap:8px;overflow-x:auto;scrollbar-width:none;padding-block:4px}#try #kinds::-webkit-scrollbar{display:none}}
+@media(max-width:820px){.flow.go .pics img:nth-child(n){transition-delay:.05s}.flow.go .msgs p{transition-delay:.25s}.flow.go .voice{transition-delay:.4s}.flow.go .ex{transition-delay:.5s}.flow.go .beam path{transition-delay:.4s!important}}
+@media(max-width:380px){#vol{width:30px}nav .btn{padding:0 11px!important;font-size:15px}.deal .btn{font-size:15px;padding:0 10px;white-space:nowrap}}
+@media(min-width:1700px){#try .wrap{max-width:min(86vw,1840px)}}
+</style>
 </body></html>
