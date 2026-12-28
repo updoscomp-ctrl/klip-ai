@@ -1,0 +1,3 @@
+/* Light version of the legal page */
+html[data-theme=light]:not(.a-hc) body {background: #fbfcfd;color: #333947}html[data-theme=light]:not(.a-hc) a {color: #7c5410}html[data-theme=light]:not(.a-hc) :focus-visible {outline: 3px solid #7c5410}html[data-theme=light]:not(.a-hc) nav {border-bottom: 1px solid rgba(158,110,26,.345)}html[data-theme=light]:not(.a-hc) h1 {color: #7c5410}html[data-theme=light]:not(.a-hc) h2 {color: #11141b}html[data-theme=light]:not(.a-hc) .d {color: #545a66}html[data-theme=light]:not(.a-hc).a-links a {outline: 2px solid #7c5410}html[data-theme=light]:not(.a-hc) .skip:focus {background: #fbfcfd}
+html[data-theme=light]:not(.a-hc){color-scheme:light;background:#eef0f4}

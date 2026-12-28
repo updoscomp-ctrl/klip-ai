@@ -25,19 +25,24 @@ const WH=2*Z*Math.tan(FOV*Math.PI/360);
 const sun=new T.DirectionalLight(0xffffff,1.1); sun.position.set(-6,8,12); scene.add(sun,new T.AmbientLight(0xffe2bd,.25));
 
 /* silk */
-const silkU={t:{value:0},a:{value:new T.Color('#1f3a78')},b:{value:new T.Color('#e2a552')},m:{value:new T.Vector2()},s:{value:0},k:{value:1}};
+const silkU={t:{value:0},a:{value:new T.Color('#1f3a78')},b:{value:new T.Color('#e2a552')},m:{value:new T.Vector2()},s:{value:0},k:{value:1},l:{value:document.documentElement.dataset.theme==='light'?1:0}};
 const silk=new T.Mesh(new T.PlaneGeometry(96,64,lite?110:200,lite?80:140),new T.ShaderMaterial({uniforms:silkU,depthWrite:false,vertexShader:`
 uniform float t,s;uniform vec2 m;varying vec3 vN,vP;varying vec2 vU;
 float h(vec2 p){p.y+=s;float w=1.6*sin(.085*p.x+.17*t+m.x)+.7*sin(.19*p.x-.13*t);return 1.7*sin(.3*p.y+w+.1*t)+.75*sin(.62*p.y-.16*p.x+1.3*w-.16*t+m.y)+.2*sin(1.25*p.y+.3*p.x+2.*w+.2*t);}
 void main(){vU=uv;vec3 p=position;float e=.12,z=h(p.xy);p.z+=z;vec3 n=normalize(vec3(z-h(position.xy+vec2(e,0.)),z-h(position.xy+vec2(0.,e)),e));vN=normalize(normalMatrix*n);vec4 q=modelViewMatrix*vec4(p,1.);vP=q.xyz;gl_Position=projectionMatrix*q;}`,fragmentShader:`
-uniform vec3 a,b;uniform float k;varying vec3 vN,vP;varying vec2 vU;
+uniform vec3 a,b;uniform float k,l;varying vec3 vN,vP;varying vec2 vU;
 void main(){vec3 n=normalize(vN),v=normalize(-vP);
 vec3 l1=normalize(vec3(-.35,.95,-.1)),l2=normalize(vec3(.5,.1,.9));
 vec3 h1=normalize(l1+v),h2=normalize(l2+v);float s1=pow(max(dot(h1,n),0.),26.),s2=pow(max(dot(h2,n),0.),22.);
 float f=pow(1.-max(dot(n,v),0.),2.4),d=max(dot(n,l1),0.);
 vec3 c=vec3(.022,.025,.042)+(a*(.06*d+.6*s1)+b*(.42*s2)+a*f*.16+vec3(1.,.86,.62)*pow(s1,5.)*.38)*k;
 float e=smoothstep(0.,.2,vU.x)*smoothstep(1.,.8,vU.x)*smoothstep(0.,.12,vU.y)*smoothstep(1.,.62,vU.y);
-gl_FragColor=vec4(mix(vec3(.0235,.0275,.051),c,e),1.);}`}));
+c=mix(vec3(.0235,.0275,.051),c,e);
+/* the light version: pearl silk, folds in shadow blue, gold where the light runs along them */
+vec3 pearl=vec3(.933,.941,.957);float sh=smoothstep(.2,.95,d);
+vec3 w=mix(vec3(.800,.826,.880),vec3(.965,.968,.975),sh);w=mix(w,vec3(.890,.742,.455),clamp(s2*.62+pow(f,1.2)*.16,0.,.74));w=mix(w,vec3(1.),pow(s1,3.)*.85);
+w=mix(pearl,w,e*mix(.34,.78,k));
+gl_FragColor=vec4(mix(c,w,l),1.);}`}));
 silk.position.set(0,-6,-20);silk.rotation.x=-.82;silk.renderOrder=-5;
 /* the soft background is drawn at half size into a texture; the device gets the pixels */
 const sScene=new T.Scene();sScene.add(silk);
@@ -119,6 +124,9 @@ add(g5,slab(W-.12,H-.12,.06,.5,.025),std('#15171c',{roughness:.3,metalness:.4,en
 /* soft dark halo that lifts the device off the background */
 const [hc,hx]=canvas(256,256);{const q=hx.createRadialGradient(128,128,20,128,128,128);q.addColorStop(0,'rgba(4,5,8,.95)');q.addColorStop(.55,'rgba(4,5,8,.62)');q.addColorStop(1,'rgba(4,5,8,0)');hx.fillStyle=q;hx.fillRect(0,0,256,256)}
 const halo=new T.Mesh(new T.PlaneGeometry(7.4,10.4),new T.MeshBasicMaterial({map:texOf(hc),transparent:true,depthWrite:false,toneMapped:false}));halo.position.set(.35,-.35,-1.2);halo.renderOrder=2;root.add(halo);
+let day=silkU.l.value;const dayHalo=(()=>{const [q,x]=canvas(256,256),y=x.createRadialGradient(128,128,20,128,128,128);y.addColorStop(0,'rgba(74,84,112,.5)');y.addColorStop(.5,'rgba(96,106,134,.24)');y.addColorStop(1,'rgba(120,130,156,0)');x.fillStyle=y;x.fillRect(0,0,256,256);return texOf(q)})(),nightHalo=halo.material.map;
+const paint=()=>{const L=document.documentElement.dataset.theme==='light'&&!document.documentElement.classList.contains('a-hc');day=L?1:0;halo.material.map=L?dayHalo:nightHalo;dust.material.blending=L?T.NormalBlending:T.AdditiveBlending;dust.material.color.set(L?0xb07d1e:0xffcf8a);dust.material.opacity=L?.5:.7;dust.material.needsUpdate=true;scene.background.set(L?'#eef0f4':'#06070d');R.toneMappingExposure=L?1.22:1.1};
+paint();silkU.l.value=day;addEventListener('klip-theme',()=>{paint();silkU.l.value=day});new MutationObserver(()=>{const w=day;paint();if(w!==day)silkU.l.value=day}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 [1,2,3,4].forEach(i=>L[i].scale.x=.93);
 const base=[.185,-.15,-.07,-.07,-.07,0];
 
