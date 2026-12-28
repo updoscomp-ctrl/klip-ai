@@ -25,7 +25,7 @@ const V=[
  ['notme','shop','זה לא באמת אני','האווטאר מציג את עצמו ואת המעבדה.']
 ];
 const K=[['','הכול'],['client','לקוחות'],['shop','אפדוס']];
-const rail=$('#rail');
+const rail=$('#rail'),dlg=$('#dlg');
 rail.innerHTML=V.map(v=>`<button class="card${/^(ad|eduday)$/.test(v[0])?" wide":""}" type="button" data-k="${v[1]}" data-play="${v[0]}" aria-label="${v[2]}"><i><picture>${/^(ad|eduday)$/.test(v[0])?`<source media="(min-width:1000px)" srcset="media/${v[0]}-w.webp">`:""}<img src="media/${v[0]}-c.webp" alt="" decoding="async"></picture><s></s></i><em>${v[2]}</em></button>`).join('');
 $('#chips').innerHTML=K.map((k,i)=>`<button type="button" data-f="${k[0]}" aria-pressed="${!i}">${k[1]}</button>`).join('');
 const cards=$$('.card'); let cur=null, seen=false, tick=0;
@@ -68,6 +68,16 @@ const up=e=>{if(e.pointerId!==id)return;id=null;rail.classList.remove('drag');if
  if(e.timeStamp-pt>90)vx=0;let v=-vx*1.25,t=performance.now();const fling=n=>{const dt=Math.min(32,n-t);t=n;rail.scrollLeft+=v*dt;v*=Math.pow(.9955,dt);if(id===null&&Math.abs(v)>.25)requestAnimationFrame(fling);else if(id===null)settle(0)};requestAnimationFrame(fling);
  const stop=c=>{c.stopPropagation();c.preventDefault()};addEventListener('click',stop,true);setTimeout(()=>removeEventListener('click',stop,true),60)};
 addEventListener('pointerup',up);addEventListener('pointercancel',up);rail.addEventListener('dragstart',e=>e.preventDefault())}
+/* mouse: no press needed. The further from the middle, the faster the row glides that way; the middle rests */
+{let aim=0,v=0,on=false,t=0,skip=null,L=0;const clear=()=>{aim=0};
+const glide=n=>{const dt=Math.min(40,n-t);t=n;v+=(aim-v)*(1-Math.exp(-dt/130));if(Math.abs(v)<.02&&!aim){on=false;v=0;settle(0);return}
+ L+=v*dt;const m=rail.scrollWidth-rail.clientWidth,rtl=getComputedStyle(rail).direction==='rtl';L=Math.max(rtl?-m:0,Math.min(rtl?0:m,L));rail.scrollLeft=L;requestAnimationFrame(glide)};
+rail.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.buttons||calm||dlg.open)return clear();
+ if(skip!==null){if(Math.abs(e.clientX-skip)<60)return;skip=null}
+ const r=rail.getBoundingClientRect(),p=((e.clientX-r.left)/r.width-.5)*2,q=Math.max(0,(Math.abs(p)-.2)/.8);aim=Math.sign(p)*q**1.25*cards[0].offsetWidth*.005;
+ if(aim&&!on){on=true;t=performance.now();free();L=rail.scrollLeft;requestAnimationFrame(glide)}else if(on)free()});
+rail.addEventListener('pointerleave',clear);rail.addEventListener('wheel',()=>{clear();v=0},{passive:true});
+rail.addEventListener('pointerdown',e=>{clear();v=0;skip=e.clientX});rail.addEventListener('pointerup',e=>{skip=e.clientX});document.addEventListener('visibilitychange',clear)}
 $('#next').onclick=()=>step(1);$('#prev').onclick=()=>step(-1);
 rail.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();step(1)}if(e.key==='ArrowRight'){e.preventDefault();step(-1)}});
 $('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));cards.forEach(c=>c.hidden=!!b.dataset.f&&c.dataset.k!==b.dataset.f);cur=null;home()};
@@ -83,7 +93,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{const
  if(left<=0){const l=vis(),i=l.indexOf(cur);if(!l[i+dir])dir=-dir;if(l[i+dir]){say.setAttribute('aria-live','off');go(l[i+dir])}left=STEP}},100)}
 
 /* player */
-const dlg=$('#dlg'),full=$('#full');
+const full=$('#full');
 const reel=on=>{const f=on?'media/hero.mp4':'media/mix.mp4?r=2';if(!hv.src.endsWith(f)){hv.src=f;hv.load()}};
 const quiet=()=>{if(!hv.muted){hv.muted=true;reel(false);hv.play().catch(()=>{})}$('#snd span').textContent='שמעו את האווטאר'};
 function play(id){quiet();full.poster=`media/${id}.jpg`;dlg.classList.add('wait');full.src=`media/${id}${id==='ad'&&small?'-m':''}.mp4?r=2`;dlg.showModal();$$('video').forEach(v=>v!==full&&v!==cv&&v!==hv&&v.pause());full.play().catch(()=>{})}
