@@ -231,8 +231,8 @@ big.querySelector('button').onclick=()=>big.close();big.onclick=e=>{if(e.target=
 draft();
 const nav=$('#nav'),bar=()=>nav.classList.toggle('on',scrollY>innerHeight*.5);addEventListener('scroll',bar,{passive:true});bar();
 
-/* background music: starts on the first touch (browsers block it earlier), steps aside for any clip with sound */
-const mb=$('#mus');const LOOP=79.9400,vs=$('#vol');let ac,mg,fxB=null,fxG=null,fxAt=0,mOn=true,loud=false;try{mOn=localStorage.getItem('klip-music')!=='off';const q=localStorage.getItem('klip-vol');if(q!==null&&+q>=0&&+q<=100)vs.value=q}catch(e){}
+/* background music: on by default at every visit, muting lasts for that visit. Starts at once where the browser allows, else on the first click or tap, steps aside for any clip with sound */
+const mb=$('#mus');const LOOP=79.9400,vs=$('#vol');let ac,mg,fxB=null,fxG=null,fxAt=0,mOn=true,loud=false;try{localStorage.removeItem('klip-music');mOn=sessionStorage.getItem('klip-music')!=='off';const q=localStorage.getItem('klip-vol');if(q!==null&&+q>=5&&+q<=100)vs.value=q}catch(e){}
 const FX={tick:[0,.37,.5],whoosh:[.49,1.02,.42],pick:[1.63,1.16,.5],boom:[2.91,3.4,.8],close:[6.43,.84,.5],pop:[7.39,.48,.45],sweep:[7.99,2.6,.34],done:[10.71,3.1,.42],air:[13.93,2,.3]};
 fx=(k,v=1)=>{if(!fxB||!mOn||ac.state!=='running'||document.hidden||(full&&!full.paused&&k!=='boom'))return;const n=performance.now();if(n-fxAt<70)return;fxAt=n;const q=FX[k],s=ac.createBufferSource(),g=ac.createGain();s.buffer=fxB;g.gain.value=q[2]*v*Math.pow(vs.value/100,1.2);s.connect(g);g.connect(fxG);s.start(0,q[0],q[1])};
 const mShow=()=>{const p=!!mOn;const live=p&&!!ac&&ac.state==='running';mb.setAttribute('aria-pressed',live);mb.setAttribute('aria-label',live?'השתקת המוזיקה':'הפעלת מוזיקה')};
@@ -242,9 +242,9 @@ function mStart(){if(ac)return;const X=window.AudioContext||window.webkitAudioCo
   fetch('media/klip-music.mp3').then(r=>r.arrayBuffer()).then(b=>new Promise((y,n)=>ac.decodeAudioData(b,y,n))).then(b=>{const s=ac.createBufferSource();s.buffer=b;s.loop=true;s.loopEnd=Math.min(b.duration,LOOP);s.connect(mg);s.start();mSet()}).catch(()=>{});mShow()}
 const first=e=>{if(!mOn||mb.parentNode.contains(e.target))return;mStart();if(!ac)return;if(ac.state==='running'||e.type!=='pointerdown')EV.forEach(x=>removeEventListener(x,first,true));ac.resume().catch(()=>{});setTimeout(mSet,60)},EV=['pointerdown','pointerup','touchend','click','keydown'];
 EV.forEach(x=>addEventListener(x,first,true));
-const early=()=>{if(!mOn||ac)return;mStart();ac&&ac.resume().catch(()=>{})};document.readyState==='complete'?setTimeout(early,300):addEventListener('load',()=>setTimeout(early,300));
-mb.onclick=()=>{if(!ac||ac.state!=='running'){mOn=true;mStart();ac&&ac.resume().catch(()=>{})}else mOn=!mOn;try{localStorage.setItem('klip-music',mOn?'on':'off')}catch(e){}if(mOn&&+vs.value<5)vs.value=60;paint();mShow();mSet()};
-vs.oninput=()=>{mOn=+vs.value>0;if(mOn){mStart();ac&&ac.resume().catch(()=>{})}try{localStorage.setItem('klip-vol',vs.value);localStorage.setItem('klip-music',mOn?'on':'off')}catch(e){}paint();mShow();mSet()};
+const early=()=>{if(!mOn||ac)return;mStart();ac&&ac.resume().catch(()=>{})};document.readyState==='complete'?early():addEventListener('load',early);
+mb.onclick=()=>{if(!ac||ac.state!=='running'){mOn=true;mStart();ac&&ac.resume().catch(()=>{})}else mOn=!mOn;try{sessionStorage.setItem('klip-music',mOn?'on':'off')}catch(e){}if(mOn&&+vs.value<5)vs.value=60;paint();mShow();mSet()};
+vs.oninput=()=>{mOn=+vs.value>0;if(mOn){mStart();ac&&ac.resume().catch(()=>{})}try{localStorage.setItem('klip-vol',vs.value);sessionStorage.setItem('klip-music',mOn?'on':'off')}catch(e){}paint();mShow();mSet()};
 document.addEventListener('visibilitychange',mSet);dlg.addEventListener('close',mSet);hv.addEventListener('volumechange',mSet);full.addEventListener('play',mSet);mShow();
 const veil=$('#veil');$$('a[href^="#"]').forEach(l=>l.addEventListener('click',e=>{const t=$(l.getAttribute('href'));if(!t)return;e.preventDefault();
  const y='top' in l.dataset?0:Math.round(t.getBoundingClientRect().top+scrollY),far=Math.abs(y-scrollY)>innerHeight*1.4;
