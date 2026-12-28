@@ -30,14 +30,14 @@ const V=[
 const CR={ad:['מכשיר לחיים','אפדוס מחשבים וסלולר'],edu70:['70 שנות חינוך וצמיחה','מחלקת החינוך<br>עיריית מעלות־תרשיחא'],eduday:['יום בחיי מחנך','מחלקת החינוך<br>עיריית מעלות־תרשיחא']};
 const K=[['','הכול'],['client','לקוחות'],['shop','אפדוס']];
 const rail=$('#rail'),dlg=$('#dlg');
-rail.innerHTML=V.map(v=>`<button class="card${/^(ad|eduday|edu70)$/.test(v[0])?" wide":""}" type="button" data-k="${v[1]}" data-play="${v[0]}" aria-label="${v[2]}"><i><picture>${/^(ad|eduday|edu70)$/.test(v[0])?`<source media="(min-width:1000px)" srcset="media/${v[0]}-w.webp">`:""}<img src="media/${v[0]}-c.webp?r=4" alt="" decoding="async"></picture><s></s>${CR[v[0]]?`<span class="cr"><small>${CR[v[0]][0]}</small><b>${CR[v[0]][1]}</b></span>`:''}</i><em>${v[2]}</em></button>`).join('');
+rail.innerHTML=V.map(v=>`<button class="card${/^(ad|eduday|edu70)$/.test(v[0])?" wide":""}" type="button" data-k="${v[1]}" data-play="${v[0]}" aria-label="${v[2]}${CR[v[0]]?`, ${CR[v[0]].join(" ")}`:""}"><i><picture>${/^(ad|eduday|edu70)$/.test(v[0])?`<source media="(min-width:1000px)" srcset="media/${v[0]}-w.webp">`:""}<img src="media/${v[0]}-c.webp?r=4" alt="" decoding="async"></picture><s></s>${CR[v[0]]?`<span class="cr"><small>${CR[v[0]][0]}</small><b>${CR[v[0]][1]}</b></span>`:''}</i><em>${v[2]}</em></button>`).join('');
 $('#chips').innerHTML=K.map((k,i)=>`<button type="button" data-f="${k[0]}" aria-pressed="${!i}">${k[1]}</button>`).join('');
 const cards=$$('.card'); let cur=null, seen=false, tick=0;
 const vis=()=>cards.filter(c=>!c.hidden);
 let fan=calm?1:0;
 function preview(c){
   cards.forEach(o=>{const v=o.querySelector('video'); if(v&&o!==c){v.pause();v.remove()}});
-  if(calm||!c||!seen||c.querySelector('video'))return;
+  if(calm||!c||!seen||c.querySelector('video')||navigator.connection&&navigator.connection.saveData)return;
   const v=document.createElement('video');
   v.muted=true;v.loop=true;v.playsInline=true;v.style.opacity=0;const n=c.dataset.play;v.src=`media/${n}-${wide.test(n)?(c.offsetWidth>c.offsetHeight?(n==='ad'&&c.offsetWidth*devicePixelRatio>1000?'hd':'w'):'v'):c.offsetWidth*devicePixelRatio>330?'h':'p'}.mp4?r=4`;
   v.onplaying=()=>v.style.opacity=1; c.firstChild.insertBefore(v,c.querySelector('s')); v.play().catch(()=>{});
@@ -90,21 +90,21 @@ function home(){const l=vis(),c=l.find(x=>x.dataset.play==='ad')||l[l.length>>1]
 home();
 /* opening: the cards fan out, then the row moves on by itself until someone takes over */
 if(fan<1){const t0=performance.now()+250,f=n=>{const k=Math.min(1,Math.max(0,(n-t0)/1500));fan=1-(1-k)**4;lay();k<1&&requestAnimationFrame(f)};requestAnimationFrame(f)}
-{const bar=$('#work .bar'),STEP=5200;let left=STEP+1500,last=performance.now(),dir=1,held=false;
-const hold=()=>{left=14000};['pointerdown','keydown'].forEach(x=>$('#work').addEventListener(x,hold,{passive:true}));
+{const bar=$('#work .bar'),STEP=5200;let left=STEP+1500,last=performance.now(),dir=1,held=false,trips=0;
+const hold=()=>{left=14000;trips=0};['pointerdown','keydown'].forEach(x=>$('#work').addEventListener(x,hold,{passive:true}));
 rail.addEventListener('pointerenter',e=>{held=e.pointerType==='mouse'});rail.addEventListener('pointerleave',()=>held=false);
-if(!calm)setInterval(()=>{const n=performance.now(),dt=Math.min(300,n-last);last=n;if(stop||!seen||held||document.hidden||$('#dlg').open)return;left-=dt;bar.style.setProperty('--p',Math.max(0,Math.min(1,1-left/STEP)).toFixed(3));
- if(left<=0){const l=vis(),i=l.indexOf(cur);if(!l[i+dir])dir=-dir;if(l[i+dir]){say.setAttribute('aria-live','off');go(l[i+dir])}left=STEP}},100)}
+if(!calm)setInterval(()=>{const n=performance.now(),dt=Math.min(300,n-last);last=n;if(stop||!seen||held||small&&trips>=6||document.hidden||$('#dlg').open)return;left-=dt;bar.style.setProperty('--p',Math.max(0,Math.min(1,1-left/STEP)).toFixed(3));
+ if(left<=0){const l=vis(),i=l.indexOf(cur);if(!l[i+dir])dir=-dir;if(l[i+dir]){say.setAttribute('aria-live','off');go(l[i+dir]);trips++}left=STEP}},100)}
 
 /* player */
 const full=$('#full');
 const reel=on=>{const f='media/'+(on?'hero':'mix')+(small?'':'-hd')+'.mp4?r=4';if(!hv.src.endsWith(f)){hv.src=f;hv.load()}};
 const quiet=()=>{if(!hv.muted){hv.muted=true;reel(false);hv.play().catch(()=>{})}$('#snd span').textContent='שמעו את האווטאר'};
-function play(id){fx('boom');quiet();full.poster=`media/${id}.jpg`;dlg.classList.add('wait');full.src=`media/${id}${id==='ad'&&small?'-m':''}.mp4?r=4`;dlg.showModal();$$('video').forEach(v=>v!==full&&v!==cv&&v!==hv&&v.pause());full.play().catch(()=>{})}
+function play(id){$('#ferr').hidden=true;fx('boom');quiet();full.poster=`media/${id}.jpg`;dlg.classList.add('wait');full.src=`media/${id}${id==='ad'&&small?'-m':''}.mp4?r=4`;dlg.showModal();$$('video').forEach(v=>v!==full&&v!==cv&&v!==hv&&v.pause());full.play().catch(()=>{})}
 dlg.addEventListener('close',()=>{const seenNow=v=>{const r=v.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight};$$('.cp video,.card video,.scr video,.of video,#exv').forEach(v=>!calm&&seenNow(v)&&v.play().catch(()=>{}));full.pause();full.removeAttribute('src');full.load()});
-full.addEventListener('playing',()=>dlg.classList.remove('wait'));full.addEventListener('waiting',()=>dlg.classList.add('wait'));full.addEventListener('error',()=>dlg.classList.remove('wait'));
+full.addEventListener('playing',()=>dlg.classList.remove('wait'));full.addEventListener('waiting',()=>dlg.classList.add('wait'));full.addEventListener('error',()=>{dlg.classList.remove('wait');if(full.hasAttribute('src'))$('#ferr').hidden=false});
 $('#shut').onclick=()=>dlg.close();dlg.addEventListener('close',()=>setTimeout(()=>fx('close'),40));dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
-rail.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;c===cur?play(c.dataset.play):go(c)});
+rail.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;c===cur||e.detail===0?play(c.dataset.play):go(c)});
 $('#watch').onclick=()=>cur&&play(cur.dataset.play);
 $$('[data-film]').forEach(b=>b.onclick=()=>play(b.dataset.film));$$('[data-ad]').forEach(b=>b.onclick=()=>play('ad'));
 $('[data-mv]').onclick=()=>play('mavrik');
@@ -115,7 +115,7 @@ $$('.film').forEach(f=>{f.onclick=()=>play(f.dataset.play);const i=f.querySelect
 const filmer=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&!calm?e.target.play().catch(()=>{}):e.target.pause()));$$('.film video').forEach(v=>filmer.observe(v));
 
 /* hero voice */
-if(!small)hv.src='media/mix-hd.mp4?r=4';hv.muted=true;new IntersectionObserver(([e])=>{if(e.isIntersecting)hv.play().catch(()=>{});else{quiet();hv.pause()}},{rootMargin:'-2px'}).observe($('#stage'));document.addEventListener('visibilitychange',()=>document.hidden&&quiet());
+if(!small)hv.src='media/mix-hd.mp4?r=4';hv.muted=true;new IntersectionObserver(([e])=>{if(e.isIntersecting){if(!calm)hv.play().catch(()=>{})}else{quiet();hv.pause()}},{rootMargin:'-2px'}).observe($('#stage'));document.addEventListener('visibilitychange',()=>document.hidden&&quiet());
 $('#snd').onclick=()=>{if(hv.muted){reel(true);hv.currentTime=0;hv.muted=false}else{hv.muted=true;reel(false)}hv.play().catch(()=>{});$('#snd span').textContent=hv.muted?'שמעו את האווטאר':'השתקה'};
 
 /* before and after: one file holds both halves, so they can never drift apart */
@@ -130,7 +130,7 @@ wipe.t=0;function wipe(now){
   const x=at/100;g.drawImage(s,w,0,w,h,0,0,720,1280);g.save();g.beginPath();g.rect(0,0,720*x,1280);g.clip();g.drawImage(s,0,0,w,h,0,0,720,1280);g.restore();
   bar2.style.left=at+'%';
 }
-const cmpSee=new IntersectionObserver(es=>es.forEach(e=>{const was=cmpOn;cmpOn=e.isIntersecting;if(cmpOn){cv.play().catch(()=>{});if(!was)requestAnimationFrame(wipe)}else cv.pause()}));cmpSee.observe(cmp);
+const cmpSee=new IntersectionObserver(es=>es.forEach(e=>{const was=cmpOn;cmpOn=e.isIntersecting;if(cmpOn){if(!calm)cv.play().catch(()=>{});if(!was)requestAnimationFrame(wipe)}else cv.pause()}));cmpSee.observe(cmp);
 
 /* what can be ordered: a service, exactly what comes with it, and real examples */
 const S=[
@@ -169,7 +169,7 @@ filmer.observe($('.scr video'));$$('.of video').forEach(v=>filmer.observe(v));
   p(made&&!inA?1:0);if(!inA||small)await(inA?chat(id):0);else await chat(id);if(id!==run)return;if(!small||inB){await wait(250);if(id!==run)return;if(!(made&&small))await wipe2(1900,id);made=true}if(id!==run)return;show(5);await wait(9000);if(id===run&&(inA||inB)&&!dlg.open)story()}
  const wake=()=>{const on=inA||inB;if(on){if(!calm)vd.play().catch(()=>{});}else{vd.pause();run++}};
  new IntersectionObserver(([e])=>{const o=e.isIntersecting,was=inA||inB;inA=o;if(!was&&o)wake();if(o)story();else if(!inB)wake()},{threshold:.3}).observe(ph2);
- new IntersectionObserver(([e])=>{const o=e.isIntersecting,was=inA||inB;inB=o;if(!was&&o)wake();if(o&&small&&!made){made=true;p(0);const id=run;wipe2(1900,id).then(()=>p(1))}else if(!o&&!inA)wake()},{threshold:.35}).observe(outs);p(0)}
+ new IntersectionObserver(([e])=>{const o=e.isIntersecting,was=inA||inB;inB=o;if(!was&&o)wake();if(o&&small&&!made&&!calm){made=true;p(0);const id=run;wipe2(1900,id).then(()=>p(1))}else if(!o&&!inA)wake()},{threshold:.35}).observe(outs);p(0)}
 
 /* the creation machine: trade, name, look and photos drive one live edit (drawn by ad.js) */
 const T={
@@ -214,21 +214,21 @@ $('#kinds').addEventListener('pointerover',e=>{const b=e.target.closest('button'
 $('#looks').onclick=e=>{const b=e.target.closest('button');if(b){touched=true;C.look=b.dataset.l;fx('whoosh');draft();AD.seek(0)}};
 $('#pics').onchange=async e=>{touched=true;const f=[...e.target.files].slice(0,3);if(!f.length)return;mine.splice(0).forEach(m=>URL.revokeObjectURL(m.url));
   for(const x of f){try{const im=new Image();const url=im.src=URL.createObjectURL(x);await im.decode();const k=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=im.naturalWidth*k;c.height=im.naturalHeight*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);mine.push({url,c})}catch(err){}}
-  $('#upt').textContent=mine.length?(mine.length===1?'התמונה שלכם בסרטון':`${mine.length} תמונות שלכם בסרטון`):'לא הצלחנו לפתוח. נסו תמונה אחרת';AD.set({photos:mine.map(m=>m.c)});draft();if(mine.length)fx('done');AD.seek(2.2)};
+  $('#upt').textContent=mine.length?(mine.length===1?'התמונה שלכם בסרטון':`${mine.length} תמונות שלכם בסרטון`):'התמונה לא נפתחה, נסו תמונה אחרת';$('#ups').textContent=mine.length?'לחצו כדי להחליף תמונות':'מתאימות תמונות רגילות מהגלריה';$('#upp').innerHTML=mine.map(m=>`<img src="${m.url}" alt="">`).join('');$('.up').classList.toggle('has',!!mine.length);if(mine.length)setTimeout(()=>{const g=$('#try .gap').getBoundingClientRect();if(innerWidth<761)scrollTo({top:scrollY+g.top-126,behavior:calm?'auto':'smooth'});AD.run(true);AD.seek(2.2);if(calm)rest()},900);AD.set({photos:mine.map(m=>m.c)});draft();if(mine.length)fx('done');AD.seek(2.2)};
 /* five scenes: a press shows that scene on the phone, the bar under it runs with the picture */
 const spot=t=>{let i=0;while(i<4&&t>=AD.CUT[i+1])i++;return[i,(t-AD.CUT[i])/(AD.CUT[i+1]-AD.CUT[i])]};
-shots.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;touched=true;AD.seek(AD.CUT[[...shots.children].indexOf(b)]+.02);
+shots.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;touched=true;AD.run(true);AD.seek(AD.CUT[[...shots.children].indexOf(b)]+.02);if(calm)rest();
   const g=$('#try .gap').getBoundingClientRect();if(innerWidth<761&&(g.top<60||g.bottom>innerHeight))scrollTo({top:scrollY+g.top-126,behavior:calm?'auto':'smooth'})});
-let was=0;const big=$('#big'),solo=$('#solo');solo.width=AD.canvas.width;solo.height=AD.canvas.height;
+let was=0,rt=0,rounds=0;/* with motion switched off the demo shows a still scene, and moves only on request */const rest=()=>{clearTimeout(rt);rt=setTimeout(()=>big.open||AD.run(false),1600)};const big=$('#big'),solo=$('#solo');solo.width=AD.canvas.width;solo.height=AD.canvas.height;
 function reelLoop(now){if(!tryOn&&!big.open)return;requestAnimationFrame(reelLoop);const t=AD.time(),[i,x]=spot(t);if(i!==lit){lit=i;[...shots.children].forEach((b,k)=>{b.classList.toggle('on',k===i);k===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current');b.querySelector('u').style.transform=`scaleX(${k<i?1:0})`});cap.textContent=LN[i]}shots.children[i].querySelector('u').style.transform=`scaleX(${x.toFixed(3)})`;
   if(document.body.classList.contains('no3d')||big.open){if(AD.draw(now)&&!big.open)solo.getContext('2d').drawImage(AD.canvas,0,0)}
   /* until someone takes over, every round shows another trade */
-  if(t<was-4&&!touched&&!big.open){const k=Object.keys(T);C.kind=k[(k.indexOf(C.kind)+1)%k.length];draft()}was=t}
+  if(t<was-4&&!touched&&!big.open&&rounds<3){rounds++;const k=Object.keys(T);C.kind=k[(k.indexOf(C.kind)+1)%k.length];draft()}was=t}
 new IntersectionObserver(([e])=>{if(e.isIntersecting&&!near){near=true;$$('#kinds i').forEach((x,i)=>x.style.backgroundImage=`url(media/t-${Object.values(T)[i][0]}.webp?r=4)`);draft()}},{rootMargin:'450px'}).observe($('#try'));
-new IntersectionObserver(([e])=>{const o=e.isIntersecting;if(o&&!tryOn){tryOn=true;requestAnimationFrame(reelLoop)}tryOn=o;AD.run(o||big.open)}).observe($('#try'));
+new IntersectionObserver(([e])=>{const o=e.isIntersecting;if(o&&!tryOn){tryOn=true;requestAnimationFrame(reelLoop)}tryOn=o;AD.run(o||big.open);if(calm&&o)rest()}).observe($('#try'));
 AD.state.onswap=()=>{was=0;const k=Object.keys(T);if(!(navigator.connection&&navigator.connection.saveData))AD.warm(T[k[(k.indexOf(C.kind)+1)%k.length]][0])};
 $('#bigb').onclick=()=>{fx('boom',.7);big.prepend(AD.canvas);big.showModal();AD.seek(0);AD.run(true);if(!tryOn)requestAnimationFrame(reelLoop)};
-big.querySelector('button').onclick=()=>big.close();big.onclick=e=>{if(e.target===big||e.target===AD.canvas)big.close()};big.addEventListener('close',()=>{AD.canvas.remove();AD.run(tryOn)});
+big.querySelector('button').onclick=()=>big.close();big.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();big.querySelector('button').focus()}});big.onclick=e=>{if(e.target===big||e.target===AD.canvas)big.close()};big.addEventListener('close',()=>{AD.canvas.remove();AD.run(tryOn)});
 draft();
 const nav=$('#nav'),bar=()=>nav.classList.toggle('on',scrollY>innerHeight*.5);addEventListener('scroll',bar,{passive:true});bar();
 
@@ -236,11 +236,12 @@ const nav=$('#nav'),bar=()=>nav.classList.toggle('on',scrollY>innerHeight*.5);ad
 const mb=$('#mus');const LOOP=79.9400,vs=$('#vol');let ac,mg,fxB=null,fxG=null,fxAt=0,mOn=true,loud=false;try{localStorage.removeItem('klip-music');mOn=sessionStorage.getItem('klip-music')!=='off';const q=localStorage.getItem('klip-vol');if(q!==null&&+q>=5&&+q<=100)vs.value=q}catch(e){}
 const FX={tick:[0,.37,.5],whoosh:[.49,1.02,.42],pick:[1.63,1.16,.5],boom:[2.91,3.4,.8],close:[6.43,.84,.5],pop:[7.39,.48,.45],sweep:[7.99,2.6,.34],done:[10.71,3.1,.42],air:[13.93,2,.3]};
 fx=(k,v=1)=>{if(!fxB||!mOn||ac.state!=='running'||document.hidden||(full&&!full.paused&&k!=='boom'))return;const n=performance.now();if(n-fxAt<70)return;fxAt=n;const q=FX[k],s=ac.createBufferSource(),g=ac.createGain();s.buffer=fxB;g.gain.value=q[2]*v*Math.pow(vs.value/100,1.2);s.connect(g);g.connect(fxG);s.start(0,q[0],q[1])};
-const mShow=()=>{const p=!!mOn;const live=p&&!!ac&&ac.state==='running';mb.classList.toggle('live',live);mb.setAttribute('aria-label',live?'השתקת המוזיקה':'הפעלת מוזיקה');mb.title=live?'לחצו להשתקה':'לחצו להפעלה';mb.querySelector('.lb').innerHTML=live?'<em>השתקת מוזיקה</em><s>השתקה</s>':'<em>הפעלת מוזיקה</em><s>הפעלה</s>'};
+const mShow=()=>{const p=!!mOn;const live=p&&!!ac&&ac.state==='running';mb.classList.toggle('live',live);mb.setAttribute('aria-label',live?'השתקה, מוזיקת רקע':'הפעלה, מוזיקת רקע');mb.title=live?'לחצו להשתקה':'לחצו להפעלה';mb.querySelector('.lb').innerHTML=live?'<s>השתקה</s>':'<s>הפעלה</s>'};
 const paint=()=>vs.style.setProperty('--v',(mOn?vs.value:0)+'%'),lvl=()=>.95*Math.pow(vs.value/100,1.6);paint();
-const mSet=()=>{if(!ac)return;const go=mOn&&!dlg.open&&hv.muted&&!document.hidden,n=ac.currentTime;mg.gain.cancelScheduledValues(n);mg.gain.setTargetAtTime(go?lvl():0,n,go?(loud?.05:.7):.12);loud=true;if(go)ac.resume()};
+const mSet=()=>{if(!ac)return;const go=mOn&&!dlg.open&&hv.muted&&!document.hidden,n=ac.currentTime;mg.gain.cancelScheduledValues(n);mg.gain.setTargetAtTime(go?lvl():0,n,go?(loud?.05:.7):.12);loud=true;if(go){mLoad();ac.resume()}};
+let mGot=0;function mLoad(){if(mGot||!ac)return;mGot=1;fetch('media/klip-music.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((y,n)=>ac.decodeAudioData(b,y,n))).then(b=>{const s=ac.createBufferSource();s.buffer=b;s.loop=true;s.loopEnd=Math.min(b.duration,LOOP);s.connect(mg);s.start();mSet()}).catch(()=>{mGot=0});}
 function mStart(){if(ac)return;const X=window.AudioContext||window.webkitAudioContext;if(!X)return;ac=new X();ac.addEventListener('statechange',()=>{mShow();mSet()});mg=ac.createGain();mg.gain.value=0;mg.connect(ac.destination);fxG=ac.createGain();fxG.connect(ac.destination);fetch('media/fx.mp3').then(r=>r.arrayBuffer()).then(b=>new Promise((y,n)=>ac.decodeAudioData(b,y,n))).then(b=>fxB=b).catch(()=>{});
-  fetch('media/klip-music.mp3').then(r=>r.arrayBuffer()).then(b=>new Promise((y,n)=>ac.decodeAudioData(b,y,n))).then(b=>{const s=ac.createBufferSource();s.buffer=b;s.loop=true;s.loopEnd=Math.min(b.duration,LOOP);s.connect(mg);s.start();mSet()}).catch(()=>{});mShow()}
+mLoad();mShow()}
 const first=e=>{if(!mOn||mb.parentNode.contains(e.target))return;mStart();if(!ac)return;if(ac.state==='running'||e.type!=='pointerdown')EV.forEach(x=>removeEventListener(x,first,true));ac.resume().catch(()=>{});setTimeout(mSet,60)},EV=['pointerdown','pointerup','touchend','click','keydown'];
 EV.forEach(x=>addEventListener(x,first,true));
 const early=()=>{if(!mOn||ac)return;mStart();ac&&ac.resume().catch(()=>{})};document.readyState==='complete'?early():addEventListener('load',early);

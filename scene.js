@@ -10,15 +10,15 @@ const canvas=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height
 const texOf=c=>{const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=8;return t};
 
 /* coloured studio lights: these are what the metal reflects */
-const env=(()=>{const s=new T.Scene();s.background=C('#05060a');
+const mkEnv=()=>{const s=new T.Scene();s.background=C('#05060a');
   const p=(x,y,z,w,h,c,i)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:C(c).multiplyScalar(i),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);s.add(m)};
   p(-7,4,6,.7,9,'#ffffff',12);p(8,3,5,.8,9,'#ffbf73',14);p(0,9,1,12,.7,'#ffffff',9);p(5,-7,4,7,1,'#e2a552',11);p(-9,-3,1,1.4,7,'#24408a',10);p(1,2,-9,9,.8,'#ffd9a0',8);p(3,5,8,.35,6,'#ffffff',8);
-  const g=new T.PMREMGenerator(R);return g.fromScene(s,0).texture})();
+  const g=new T.PMREMGenerator(R);return g.fromScene(s,0).texture},env=mkEnv();
 
-const envP=(()=>{const s=new T.Scene();s.background=C('#0b0c0f');
+const mkEnvP=()=>{const s=new T.Scene();s.background=C('#0b0c0f');
   const p=(x,y,z,w,h,i,c)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:C(c||'#ffffff').multiplyScalar(i),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);s.add(m)};
   p(-9,1,3,2.2,14,5);p(9,2,2,1.1,14,7);p(0,10,3,13,1.6,5);p(0,-9,4,10,1,1.6,'#ffcf94');p(-5,5,9,1.2,6,2.2);p(6,-4,8,.7,6,1.2,'#ffc98a');
-  const g=new T.PMREMGenerator(R);return g.fromScene(s,.015).texture})();
+  const g=new T.PMREMGenerator(R);return g.fromScene(s,.015).texture},envP=mkEnvP();
 const scene=new T.Scene(); scene.environment=env; scene.background=new T.Color('#06070d');
 const FOV=30, Z=20, cam=new T.PerspectiveCamera(FOV,1,4,90); cam.position.z=Z;
 const WH=2*Z*Math.tan(FOV*Math.PI/360);
@@ -159,8 +159,9 @@ const X=f=>(f-.5)*WH*VW/VH, Y=f=>(.5-f)*WH, on=r=>r.bottom>0&&r.top<VH;
 let ready=false;vid.addEventListener('playing',()=>{ready=true});
 const pal=[['#e0a044','#22407f'],['#c98a36','#1b3468'],['#a98350','#b9792e'],['#e6ad5c','#2a4684']].map(p=>p.map(c=>new T.Color(c)));
 let last=0,slow=0,sy=scrollY,spin=0;
+const film=$('#dlg');
 function frame(now){
-  requestAnimationFrame(frame); if(document.hidden||now-last<(root.visible?6.7:12.9))return;
+  requestAnimationFrame(frame);if(film.open){live.forEach(v=>run(v,false));run(vid,false);return} if(document.hidden||now-last<(root.visible?6.7:12.9))return;
   const dt=Math.min(60,now-last);last=now;
   if(dt>26&&!keep){if(++slow>70&&lvl<3){lvl++;q=lvl<3?1:.85;slow=0;size()}}else slow=Math.max(0,slow-1);
   const a=st.getBoundingClientRect(),c=tr.getBoundingClientRect(),z=en.getBoundingClientRect(),small=VW<760,tt=calm?4:now*.001;
@@ -218,6 +219,7 @@ function device(){
   const u=lay.material.uniforms;u.r.value.set(l/BW,b/BH,w/BW,h/BH);u.k.value.set(W2/rw,H2/rh);
   R.autoClear=false;R.render(lScene,cam);R.autoClear=true;
 }
+cv.addEventListener('webglcontextrestored',()=>{const a=mkEnv(),b=mkEnvP();scene.environment=pScene.environment=a;scene.traverse(o=>{const m=o.material;if(m&&m.envMap){m.envMap=b;m.needsUpdate=true}})});
 requestAnimationFrame(frame);
 document.fonts&&document.fonts.load('700 60px Heebo','שלום').catch(()=>{});
 })();
