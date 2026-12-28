@@ -1,7 +1,7 @@
 /* One WebGL canvas behind the whole page: dark silk, a chrome ribbon, orbiting videos and the phone */
 (()=>{
 const $=s=>document.querySelector(s), cv=$('#gl'), T=window.THREE;
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches, lite=innerWidth<760;
+const calm=!!window.STILL, lite=innerWidth<760;
 let R; try{ if(!T)throw 0; R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'}) }catch(e){ document.body.classList.add('no3d'); cv.remove(); [...document.querySelectorAll('.lay')].forEach((l,i)=>l.style.top=28+i*14+'%'); return }
 R.outputEncoding=T.sRGBEncoding; R.toneMapping=T.ACESFilmicToneMapping; R.toneMappingExposure=1.1;
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), ease=x=>x*x*(3-2*x), mix=(a,b,t)=>a+(b-a)*t;
@@ -38,7 +38,13 @@ float f=pow(1.-max(dot(n,v),0.),2.4),d=max(dot(n,l1),0.);
 vec3 c=vec3(.022,.025,.042)+(a*(.06*d+.6*s1)+b*(.42*s2)+a*f*.16+vec3(1.,.86,.62)*pow(s1,5.)*.38)*k;
 float e=smoothstep(0.,.2,vU.x)*smoothstep(1.,.8,vU.x)*smoothstep(0.,.12,vU.y)*smoothstep(1.,.62,vU.y);
 gl_FragColor=vec4(mix(vec3(.0235,.0275,.051),c,e),1.);}`}));
-silk.position.set(0,-6,-20);silk.rotation.x=-.82;silk.renderOrder=-5;scene.add(silk);
+silk.position.set(0,-6,-20);silk.rotation.x=-.82;silk.renderOrder=-5;
+/* the soft background is drawn at half size into a texture; the device gets the pixels */
+const sScene=new T.Scene();sScene.add(silk);
+const plain={minFilter:T.LinearFilter,magFilter:T.LinearFilter,format:T.RGBAFormat,stencilBuffer:false};
+const silkRT=new T.WebGLRenderTarget(4,4,{...plain,depthBuffer:false});
+const quad=(tex,blend)=>{const m=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({uniforms:{t:{value:tex},r:{value:new T.Vector4(0,0,1,1)},k:{value:new T.Vector2(1,1)}},depthTest:false,depthWrite:false,transparent:!!blend,premultipliedAlpha:true,toneMapped:false,vertexShader:'uniform vec4 r;uniform vec2 k;varying vec2 v;void main(){v=uv*k;gl_Position=vec4(r.xy*2.-1.+uv*r.zw*2.,0.,1.);}',fragmentShader:'uniform sampler2D t;varying vec2 v;void main(){gl_FragColor=texture2D(t,v);}'}));m.frustumCulled=false;return m};
+const back=quad(silkRT.texture);back.renderOrder=-9;scene.add(back);
 
 /* fine dust */
 const dn=lite?160:380,dp=new Float32Array(dn*3);for(let i=0;i<dn;i++){dp[i*3]=(Math.random()-.5)*44;dp[i*3+1]=(Math.random()-.5)*26;dp[i*3+2]=-14+Math.random()*22}
@@ -48,13 +54,13 @@ const dust=new T.Points(dg,new T.PointsMaterial({size:lite?.13:.15,map:texOf(oc)
 
 const root=new T.Group(); scene.add(root);
 /* phone */
-const W=3.3,H=6.3;
+const W=3.1,H=6.3;
 const round=(w,h,r,S=T.Shape)=>{const s=new S(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.absarc(x+w-r,y+r,r,-Math.PI/2,0);s.lineTo(x+w,y+h-r);s.absarc(x+w-r,y+h-r,r,0,Math.PI/2);s.lineTo(x+r,y+h);s.absarc(x+r,y+h-r,r,Math.PI/2,Math.PI);s.lineTo(x,y+r);s.absarc(x+r,y+r,r,Math.PI,Math.PI*1.5);return s};
-const flat=(w,h,r)=>{const g=new T.ShapeGeometry(round(w,h,r),18),p=g.attributes.position,u=g.attributes.uv;for(let i=0;i<p.count;i++)u.setXY(i,p.getX(i)/w+.5,p.getY(i)/h+.5);return g};
+const flat=(w,h,r)=>{const g=new T.ShapeGeometry(round(w,h,r),48),p=g.attributes.position,u=g.attributes.uv;for(let i=0;i<p.count;i++)u.setXY(i,p.getX(i)/w+.5,p.getY(i)/h+.5);return g};
 const smooth=g=>{const p=g.attributes.position,n=g.attributes.normal,m=new Map(),k=i=>Math.round(p.getX(i)*2e3)+'_'+Math.round(p.getY(i)*2e3)+'_'+Math.round(p.getZ(i)*2e3),N=[];
   for(let i=0;i<p.count;i++){const v=new T.Vector3().fromBufferAttribute(n,i);N.push(v);const q=k(i);m.has(q)?m.get(q).push(i):m.set(q,[i])}
   const o=new T.Vector3();for(const l of m.values())for(const i of l){o.set(0,0,0);for(const j of l)if(N[i].dot(N[j])>.55)o.add(N[j]);o.normalize();n.setXYZ(i,o.x,o.y,o.z)}return g};
-const slab=(w,h,d,r,b=.02,hole)=>{const s=round(w,h,r);if(hole)s.holes.push(round(...hole,T.Path));const g=new T.ExtrudeGeometry(s,{depth:d-2*b,bevelEnabled:true,bevelSize:b,bevelThickness:b,bevelSegments:4,curveSegments:16});g.translate(0,0,-d/2+b);return g};
+const slab=(w,h,d,r,b=.02,hole)=>{const s=round(w,h,r);if(hole)s.holes.push(round(...hole,T.Path));const g=new T.ExtrudeGeometry(s,{depth:d-2*b,bevelEnabled:true,bevelSize:b,bevelThickness:b,bevelSegments:4,curveSegments:40});g.translate(0,0,-d/2+b);return g};
 const std=(c,o={})=>new T.MeshStandardMaterial({color:C(c),roughness:.4,metalness:.1,...o});
 const phone=new T.Group();root.add(phone);
 const L=[]; const layer=()=>{const g=new T.Group();phone.add(g);L.push(g);return g};
@@ -63,16 +69,16 @@ const steel=std('#b2925f',{metalness:1,roughness:.3,envMapIntensity:.95}), gold=
 
 /* 0 screen */
 const g0=layer();
-add(g0,slab(3.2,6.2,.07,.5,.025),std('#030304',{roughness:.08,metalness:.2,envMap:envP,envMapIntensity:.8}));
+add(g0,slab(W-.09,H-.09,.07,.47,.025),std('#030304',{roughness:.08,metalness:.2,envMap:envP,envMapIntensity:.8}));
 const vid=$('#flat'), vt=new T.VideoTexture(vid);vt.encoding=T.sRGBEncoding;if(R.capabilities.isWebGL2){vt.minFilter=T.LinearMipmapLinearFilter;vt.generateMipmaps=true}else vt.minFilter=T.LinearFilter;vt.anisotropy=8;
-const SW=3.03,SH=6.03,cut=(16/9)/(SH/SW);vt.repeat.set(cut<1?cut:1,1);vt.offset.set((1-vt.repeat.x)/2,0);
-const poster=new T.TextureLoader().load('media/mix.jpg?r=2');poster.encoding=T.sRGBEncoding;poster.repeat.copy(vt.repeat);poster.offset.copy(vt.offset);
+const SW=2.925,SH=6.07,cut=(16/9)/(SH/SW);vt.repeat.set(cut<1?cut:1,1);vt.offset.set((1-vt.repeat.x)/2,0);
+const poster=new T.TextureLoader().load('media/mix.jpg?r=4');poster.encoding=T.sRGBEncoding;poster.repeat.copy(vt.repeat);poster.offset.copy(vt.offset);
 const scrM=new T.MeshBasicMaterial({map:poster,toneMapped:false});
-const scr=add(g0,flat(SW,SH,.425),scrM,0,0,.062);
-const eye=add(g0,new T.CircleGeometry(.085,40),new T.MeshBasicMaterial({color:0x020204}),0,SH/2-.2,.085);
-const eye2=add(g0,new T.CircleGeometry(.034,24),new T.MeshBasicMaterial({color:0x2a2214}),.012,SH/2-.19,.1);
+const scr=add(g0,flat(SW,SH,.41),scrM,0,0,.062);
+const eye=add(g0,new T.CircleGeometry(.074,64),new T.MeshBasicMaterial({color:0x020204}),0,SH/2-.2,.085);
+const eye2=add(g0,new T.CircleGeometry(.03,40),new T.MeshBasicMaterial({color:0x1b2740}),.01,SH/2-.192,.1);
 add(g0,slab(.5,.022,.02,.01,.002),new T.MeshBasicMaterial({color:0x1a1b1f}),0,SH/2+.043,.03);
-const glass=add(g0,flat(3.2,6.2,.5),new T.MeshStandardMaterial({color:0x000000,roughness:.06,metalness:0,envMap:envP,envMapIntensity:.55,transparent:true,blending:T.AdditiveBlending,depthWrite:false}),0,0,.12);
+const glass=add(g0,flat(W-.09,H-.09,.47),new T.MeshStandardMaterial({color:0x000000,roughness:.06,metalness:0,envMap:envP,envMapIntensity:.55,transparent:true,blending:T.AdditiveBlending,depthWrite:false}),0,0,.12);
 
 /* 1 cameras */
 const g1=layer();
@@ -106,13 +112,14 @@ add(g4,flat(1.44,4.24,.12),std('#ffffff',{map:texOf(ac),roughness:.6}),-.76,-.32
 /* 5 body */
 const g5=layer();
 const ti=std('#b69a72',{metalness:1,roughness:.24,envMap:envP,envMapIntensity:1.15}),tiD=std('#6e5a3c',{metalness:.6,roughness:.5,envMap:envP});
-{const s=round(W-.2,H-.2,.46);s.holes.push(round(W-.34,H-.34,.4,T.Path));const g=new T.ExtrudeGeometry(s,{depth:.2,bevelEnabled:true,bevelSize:.1,bevelThickness:.1,bevelSegments:10,curveSegments:30});g.translate(0,0,-.1);add(g5,smooth(g),ti)}
+{const s=round(W-.2,H-.2,.46);s.holes.push(round(W-.34,H-.34,.4,T.Path));const g=new T.ExtrudeGeometry(s,{depth:.2,bevelEnabled:true,bevelSize:.1,bevelThickness:.1,bevelSegments:14,curveSegments:60});g.translate(0,0,-.1);add(g5,smooth(g),ti)}
 add(g5,slab(W-.12,H-.12,.06,.5,.025),std('#15171c',{roughness:.3,metalness:.4,envMap:envP}),0,0,-.17);
 [[-1,1.62,.34],[-1,.98,.56],[-1,.28,.56],[1,.92,.92]].forEach(([d,y,h])=>add(g5,smooth(slab(.085,h,.15,.04,.03)),ti,d*(W/2-.004),y,0));
 [[-1,2.35],[1,2.35],[-1,-2.35],[1,-2.35]].forEach(([d,y])=>add(g5,new T.BoxGeometry(.012,.055,.3),tiD,d*(W/2+.0015),y,0));
 /* soft dark halo that lifts the device off the background */
 const [hc,hx]=canvas(256,256);{const q=hx.createRadialGradient(128,128,20,128,128,128);q.addColorStop(0,'rgba(4,5,8,.95)');q.addColorStop(.55,'rgba(4,5,8,.62)');q.addColorStop(1,'rgba(4,5,8,0)');hx.fillStyle=q;hx.fillRect(0,0,256,256)}
 const halo=new T.Mesh(new T.PlaneGeometry(7.4,10.4),new T.MeshBasicMaterial({map:texOf(hc),transparent:true,depthWrite:false,toneMapped:false}));halo.position.set(.35,-.35,-1.2);halo.renderOrder=2;root.add(halo);
+[1,2,3,4].forEach(i=>L[i].scale.x=.93);
 const base=[.185,-.15,-.07,-.07,-.07,0];
 
 
@@ -137,12 +144,12 @@ const live=[];if(!lite&&!calm)[0,1,8].forEach(i=>{const v=document.createElement
 const run=(v,on)=>{if(on!==v.paused)return;if(!on)return v.pause();if(v.no>performance.now())return;v.play().catch(()=>{v.no=performance.now()+2000})};
 
 /* visitor's screen: ad.js draws it, this only uploads new pictures */
-const ut=texOf(window.AD.canvas);ut.minFilter=T.LinearFilter;ut.generateMipmaps=false;
+const ut=texOf(window.AD.canvas);if(R.capabilities.isWebGL2){ut.minFilter=T.LinearMipmapLinearFilter;ut.generateMipmaps=true}else ut.minFilter=T.LinearFilter;ut.anisotropy=16;
 const drawUser=now=>{if(window.AD.draw(now))ut.needsUpdate=true};
 
 /* layout */
-let q=1,VW=0,VH=0,dpr=Math.min(devicePixelRatio,lite?1.8:1.9);
-const size=()=>{VW=cv.clientWidth;VH=cv.clientHeight;R.setPixelRatio(q*Math.min(dpr,Math.sqrt((lite?2.6e6:4.2e6)/(VW*VH))));R.setSize(VW,VH,false);cam.aspect=VW/VH;cam.updateProjectionMatrix()};
+const keep=/[?&]hq/.test(location.search);let q=1,lvl=0,VW=0,VH=0,dpr=Math.min(devicePixelRatio,lite?2.6:2);
+const size=()=>{VW=cv.clientWidth;VH=cv.clientHeight;R.setPixelRatio(q*Math.min(dpr,Math.sqrt((lite?3.2e6:8.4e6)/(VW*VH))));R.setSize(VW,VH,false);{const k=R.getPixelRatio()*[.55,.42,.32,.3][lvl];silkRT.setSize(Math.max(2,VW*k|0),Math.max(2,VH*k|0))}cam.aspect=VW/VH;cam.updateProjectionMatrix()};
 let lw=innerWidth,lh=innerHeight;addEventListener('resize',()=>{if(innerWidth!==lw||Math.abs(innerHeight-lh)>140){lw=innerWidth;lh=innerHeight;size()}});size();
 const ptr={x:0,y:0,X:0,Y:0};addEventListener('pointermove',e=>{ptr.x=e.clientX/innerWidth-.5;ptr.y=e.clientY/innerHeight-.5},{passive:true});
 const st=$('#stage'),tr=$('#try'),en=$('#end'),hero=$('#hero'),ap=$('#apart'),gap=$('#try .gap'),lays=[...document.querySelectorAll('.lay')],wires=$('#wires');
@@ -155,7 +162,7 @@ let last=0,slow=0,sy=scrollY,spin=0;
 function frame(now){
   requestAnimationFrame(frame); if(document.hidden||now-last<(root.visible?6.7:12.9))return;
   const dt=Math.min(60,now-last);last=now;
-  if(dt>24){if(++slow>45&&q>.5){q*=.8;slow=0;size()}}else slow=Math.max(0,slow-1);
+  if(dt>26&&!keep){if(++slow>70&&lvl<3){lvl++;q=lvl<3?1:.85;slow=0;size()}}else slow=Math.max(0,slow-1);
   const a=st.getBoundingClientRect(),c=tr.getBoundingClientRect(),z=en.getBoundingClientRect(),small=VW<760,tt=calm?4:now*.001;
   ptr.X+=(ptr.x-ptr.X)*.05;ptr.Y+=(ptr.y-ptr.Y)*.05;
   const v=scrollY-sy;sy=scrollY;spin+=calm?0:dt*.00012+v*.0006;
@@ -166,23 +173,17 @@ function frame(now){
 
   const A=on(a),K=on(c),E=on(z);let lim=9,low=-9,ox=0,oy=0,oS=0,oR=5.4,fade=1;root.visible=A||K;rib.visible=A||K&&c.bottom>VH*.55;
   if(A){
-    const p=clamp(-a.top/(a.height-VH)),e=ease(clamp((p-.12)/.42)),inn=ease(clamp((p-.32)/.16)),dn=clamp(a.top/VH,0,1.2),lift=clamp((VH-a.bottom)/VH,0,1.2)-dn;
-    hero.style.opacity=1-clamp((p-.07)/.09);hero.style.visibility=p>.17?'hidden':'visible';ap.style.opacity=clamp((p-.2)/.12);ap.style.visibility=p<.19?'hidden':'visible';
-    scrM.map=ready?vt:poster;
+    const p=clamp(-a.top/VH),e=0,dn=clamp(a.top/VH,0,1.2),lift=clamp((VH-a.bottom)/VH,0,1.2)-dn;
+    scrM.map=ready?vt:poster;glass.material.envMapIntensity=.42;
     const pr0=hero.querySelector('p').getBoundingClientRect(),ac=hero.querySelector('.acts').getBoundingClientRect(),tp=pr0.bottom-Math.min(0,a.bottom-innerHeight)-Math.max(0,a.top)+14,bt=ac.top-Math.min(0,a.bottom-innerHeight)-Math.max(0,a.top)-14,fitS=Math.min((bt-tp)/VH*WH/6.62,.84*WH*VW/VH/3.5);
-    const S=small?mix(fitS,.42,e):mix(clamp(VW/VH*.84,.9,1.36),clamp(VW/VH*.5,.6,.8),e),px=X(small?mix(.5,.225,e):mix(.27,.29,e)),py=Y((small?mix((tp+bt)/2/VH,.72,e):mix(.535,.83,e))-lift);
+    const S=small?mix(fitS,.42,e):clamp(VW/VH*.86,.9,1.42),px=X(small?.5:.5-Math.min(.23,560/VW)),py=Y((small?mix((tp+bt)/2/VH,.72,e):mix(.535,.83,e))-lift);
     root.position.set(px,py+(calm?0:Math.sin(tt*.7)*.06*(1-e)),0);root.scale.setScalar(S);
     root.rotation.set(mix(-.03,-1.02,e)+ptr.Y*.14,mix(small?.3:.36,0,e)+ptr.X*.35+(calm?0:Math.sin(tt*.5)*.16*(1-e)),mix(.015,.5,e));
     halo.material.opacity=1-e;halo.visible=e<.98;L.forEach((g,i)=>g.position.z=base[i]+e*(5-i)*1.24+(calm?0:e*Math.sin(tt+i)*.035));
     rib.position.set(px,mix(small?py-1.1:py,py+1.4,e),mix(-3.4,-4.5,e));rib.rotation.set(mix(.5,1.35,e)+ptr.Y*.3,tt*.16+p*3.2,tt*.1);rib.scale.setScalar(S*mix(small?.8:.98,1.1,e)*(1-ease(clamp((e-.35)/.45))));rib.visible=e<.79;
-    lim=Y(tp/VH);low=Y((bt+6)/VH);ox=px;oy=py;oS=mix(small?.62:1.05,S*1.5,e);oR=mix(5.6,8,e);fade=1-clamp((p-.16)/.2);
-    scene.updateMatrixWorld();cam.updateMatrixWorld();
-    if(e>.3){const pr=lays.map((l,i)=>{v3.set(anc[i][0],anc[i][1],.05);L[i].localToWorld(v3);v3.project(cam);return[(v3.x*.5+.5)*VW,(-v3.y*.5+.5)*VH]});
-      const hd=ap.firstChild.getBoundingClientRect().bottom-ap.getBoundingClientRect().top,y0=hd+(small?24:30),mg=Math.min(small?96:100,(VH-y0-26)/5),y1=clamp(pr[0][1]-34,y0,VH-26-5*mg);
-      lays.forEach((l,i)=>{const [x,y]=pr[i],Yy=y1+mg*i;l.style.transform=`translateY(${Yy.toFixed(1)}px)`;const o=clamp(inn*5-i*.7);l.style.opacity=o;
-        const ex=l.offsetLeft-(small?6:14),g=ln[i];g.style.opacity=o*(1-clamp(Math.abs(lift)*4));const li=g.firstChild;li.setAttribute('x1',x);li.setAttribute('y1',y);li.setAttribute('x2',ex);li.setAttribute('y2',Yy+17);g.lastChild.setAttribute('cx',x);g.lastChild.setAttribute('cy',y)})}
+    lim=Y(tp/VH);low=Y((bt+6)/VH);ox=px;oy=py;oS=mix(small?.62:1.05,S*1.5,e);oR=mix(5.6,8,e);fade=1;
   }else if(K){
-    drawUser(now);scrM.map=ut;halo.visible=true;halo.material.opacity=1;
+    drawUser(now);scrM.map=ut;glass.material.envMapIntensity=.3;halo.visible=true;halo.material.opacity=1;
     const g=gap.getBoundingClientRect(),q=clamp((VH-c.top)/(VH+c.height)),px=X(small?.5:(g.left+g.width*.46)/VW),py=small?Y((g.top+g.height*.53)/VH):Y(clamp(.54+Math.max(0,c.top)/VH-Math.max(0,VH-c.bottom)/VH,-1,2)),S=small?clamp(VH/VW*.54,.7,1.06):clamp(VW/VH*.72,.8,1.22);
     L.forEach((g,i)=>g.position.z=base[i]);root.scale.setScalar(S);root.position.set(px,py+(calm?0:Math.sin(tt)*.1),0);
     root.rotation.set(-.08+ptr.Y*.25,mix(-.95,.55,q)+ptr.X*.5,.05+(calm?0:Math.sin(tt*.6)*.03));
@@ -191,7 +192,29 @@ function frame(now){
   orbit.visible=oS>0&&fade>.05;live.forEach(v=>run(v,orbit.visible));if(vid.muted)run(vid,A);
   if(orbit.visible){orbit.position.set(ox,oy,-6.5);orbit.scale.setScalar(oS);orbit.rotation.z=.14;
     const N=cards.length;cards.forEach((m,i)=>{const f=((i/N+spin*.35)%1+1)%1,th=f*Math.PI*6,h=(f-.5)*17;m.position.set(Math.sin(th)*oR,h,Math.cos(th)*oR*.8);m.rotation.y=Math.sin(th)*.75;const dz=(Math.cos(th)+1)/2,ed=Math.min(1,f*9,(1-f)*9);const wy=oy+h*oS,hi=small?(A?clamp((lim-wy-1.6*oS)/.7)*clamp((wy-1.6*oS-low)/.5):1):clamp((X(.485)-ox-m.position.x*oS)/1.5);m.material.opacity=fade*ed*hi*mix(.35,1,dz);m.material.color.setScalar(mix(.32,.95,dz))})}
-  R.render(scene,cam);
+  R.setRenderTarget(silkRT);R.render(sScene,cam);R.setRenderTarget(null);
+  phone.visible=false;R.render(scene,cam);phone.visible=true;
+  if(root.visible)device();
+}
+/* the phone is drawn in its own picture, twice the size of its place on the page, then laid down: clean edges, sharp screen */
+const pScene=new T.Scene();pScene.environment=env;pScene.add(new T.DirectionalLight(0xffffff,1.1),new T.AmbientLight(0xffe2bd,.25));pScene.children[0].position.copy(sun.position);
+const lay=quad(null,1),lScene=new T.Scene();lScene.add(lay);const holder=new T.Group();pScene.add(holder);
+let pRT=null,rw=0,rh=0;const box=new T.Box3(),c8=new T.Vector3(),maxT=R.capabilities.maxTextureSize;
+function device(){
+  scene.updateMatrixWorld();box.setFromObject(phone);let x0=9,x1=-9,y0=9,y1=-9;
+  for(let i=0;i<8;i++){c8.set(i&1?box.max.x:box.min.x,i&2?box.max.y:box.min.y,i&4?box.max.z:box.min.z).project(cam);x0=Math.min(x0,c8.x);x1=Math.max(x1,c8.x);y0=Math.min(y0,c8.y);y1=Math.max(y1,c8.y)}
+  const pr=R.getPixelRatio(),BW=VW*pr,BH=VH*pr,px=n=>(n*.5+.5);
+  let l=Math.max(0,Math.floor(px(x0)*BW)-3),r=Math.min(BW,Math.ceil(px(x1)*BW)+3),b=Math.max(0,Math.floor(px(y0)*BH)-3),t=Math.min(BH,Math.ceil(px(y1)*BH)+3);const w=r-l,h=t-b;if(w<4||h<4)return;
+  const ss=lite?(pr>=1.7?1.25:1.6):Math.min([2,1.6,1.3,1][lvl],Math.sqrt(9e6/(w*h))),W2=Math.min(maxT,Math.round(w*ss)),H2=Math.min(maxT,Math.round(h*ss));
+  /* storage only grows, the used corner changes each frame */
+  if(!pRT||W2>rw||H2>rh){rw=Math.max(rw,Math.ceil(W2/128)*128);rh=Math.max(rh,Math.ceil(H2/128)*128);pRT&&pRT.dispose();pRT=R.capabilities.isWebGL2?new T.WebGLMultisampleRenderTarget(rw,rh,plain):new T.WebGLRenderTarget(rw,rh,plain);pRT.texture.encoding=T.sRGBEncoding;lay.material.uniforms.t.value=pRT.texture}
+  pRT.viewport.set(0,0,W2,H2);pRT.scissor.set(0,0,W2,H2);
+  cam.setViewOffset(BW,BH,l,BH-t,w,h);
+  holder.matrixAutoUpdate=false;holder.matrix.copy(root.matrixWorld);holder.matrixWorldNeedsUpdate=true;holder.add(phone);
+  const ca=R.getClearAlpha();R.setClearColor(0x000000,0);R.setRenderTarget(pRT);R.clear();R.render(pScene,cam);R.setRenderTarget(null);
+  cam.clearViewOffset();root.add(phone);
+  const u=lay.material.uniforms;u.r.value.set(l/BW,b/BH,w/BW,h/BH);u.k.value.set(W2/rw,H2/rh);
+  R.autoClear=false;R.render(lScene,cam);R.autoClear=true;
 }
 requestAnimationFrame(frame);
 document.fonts&&document.fonts.load('700 60px Heebo','שלום').catch(()=>{});

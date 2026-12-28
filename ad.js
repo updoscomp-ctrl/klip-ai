@@ -1,17 +1,17 @@
 /* The creation machine: cuts, titles and brands a short ad for the visitor's own business, live on a canvas.
    scene.js puts this canvas on the 3D phone; app.js shows it full screen, or alone where 3D is unavailable. */
 (()=>{
-const W=720,H=1455,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
+const W=720,H=1494,cv=document.createElement('canvas'),HD=innerWidth>900&&!(navigator.connection&&navigator.connection.saveData),K=HD?1.5:Math.min(1.25,Math.max(1,devicePixelRatio/2.4));cv.width=W*K;cv.height=Math.round(H*K);const g=cv.getContext('2d',{alpha:false});g.imageSmoothingQuality='high';
 const CUT=[0,2.2,3.6,5,6.5,9],clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),out=x=>1-(1-clamp(x))**4,F='Heebo,Arial,sans-serif';
 const S={kind:'',name:'',copy:null,look:'film',photos:[],on:false};
 let cur=null,next=null,drawn=0,stamp=0;
 const make=k=>{const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.k=k;return v},
 /* the whole clip is held in memory, so it loops and jumps without ever waiting for the network */
-files={},file=k=>files[k]||(files[k]=fetch(`media/t-${k}.mp4?r=2`).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(b)).catch(()=>{delete files[k];return`media/t-${k}.mp4?r=2`}));
+files={},file=k=>files[k]||(files[k]=fetch(`media/${HD?'h':'t'}-${k}.mp4?r=4`).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(b)).catch(()=>{delete files[k];return`media/t-${k}.mp4?r=4`}));
 function load(k){if(cur&&cur.k===k){if(next){next.removeAttribute('src');next.load();next=null}return}if(next&&next.k===k)return;const v=next=make(k);
   const go=()=>{if(next!==v)return;cur&&cur.pause();const old=cur;cur=v;next=null;stamp=performance.now();if(old){old.removeAttribute('src');old.load()}if(S.on)v.play().catch(()=>{});S.onswap&&S.onswap()};
   v.addEventListener('loadeddata',go,{once:true});file(k).then(u=>{if(next===v){v.src=u;v.load()}})}
-const strip={},cells=k=>{if(!strip[k]){strip[k]=new Image();strip[k].src=`media/t-${k}.webp?r=2`}return strip[k]};
+const strip={},cells=k=>{if(!strip[k]){strip[k]=new Image();strip[k].src=`media/t-${k}.webp?r=4`}return strip[k]};
 const set=o=>{const re='look'in o&&o.look!==S.look||'photos'in o;Object.assign(S,o);if(o.kind)load(o.kind);if(re&&cur)cur.currentTime=0;drawn=0};
 const run=on=>{S.on=on;if(cur&&cur.paused===on)on?cur.play().catch(()=>{}):cur.pause()};
 const time=()=>cur?cur.currentTime%9:0,seek=t=>{if(cur){cur.currentTime=t;drawn=0}};
@@ -56,7 +56,7 @@ function sweep(k){if(k<=0||k>=1)return;g.save();g.globalCompositeOperation='over
 
 function draw(now){
   if(now-drawn<31)return false;drawn=now;
-  g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.shadowBlur=0;g.shadowOffsetX=g.shadowOffsetY=0;g.direction='rtl';g.textAlign='center';g.textBaseline='middle';
+  g.setTransform(K,0,0,K,0,0);g.globalAlpha=1;g.shadowBlur=0;g.shadowOffsetX=g.shadowOffsetY=0;g.direction='rtl';g.textAlign='center';g.textBaseline='middle';
   if(!cur||cur.readyState<2||!S.copy){g.fillStyle='#090b14';g.fillRect(0,0,W,H);soft(W/2,700,520,'rgba(214,150,62,.34)');const r=now*.004;g.strokeStyle='#efcb8b';g.lineWidth=5;g.beginPath();g.arc(W/2,727,44,r,r+4.2);g.stroke();return true}
   if(next){const c=cells(next.k);if(c.naturalWidth){const w=c.naturalWidth/5,h=c.naturalHeight,k=Math.max(W/w,H/h);g.filter='blur(9px)';g.drawImage(c,0,0,w,h,(W-w*k)/2,(H-h*k)/2,w*k,h*k);g.filter='none'}else{g.fillStyle='#090b14';g.fillRect(0,0,W,H)}g.fillStyle='rgba(6,7,13,.42)';g.fillRect(0,0,W,H);const r=now*.006;g.strokeStyle='#efcb8b';g.lineWidth=5;g.beginPath();g.arc(W/2,727,44,r,r+4.2);g.stroke();return true}
   const t=time();let s=0;while(s<4&&t>=CUT[s+1])s++;const u=t-CUT[s],d=CUT[s+1]-CUT[s],left=clamp((d-u)/.12),L=LOOK[S.look],fast=S.look==='punch';
@@ -67,7 +67,7 @@ function draw(now){
   if(p){const r=p.width/p.height;if(r>.95){g.filter='blur(26px) brightness(.5)';cover(p,p.width,p.height,1.25);g.filter='none';const w=W*(1+.05*u),h=w/r,q=Math.max(1,860/h);g.save();g.beginPath();g.rect(0,727-430,W,860);g.clip();g.drawImage(p,(W-w*q)/2+(s%2?-1:1)*(u-.7)*26,727-h*q/2,w*q,h*q);g.restore()}else cover(p,p.width,p.height,z,(s%2?-.4:.4)*(u-.7),0);
     g.fillStyle='rgba(255,170,80,.07)';g.fillRect(0,0,W,H);sweep(u/1.1)}
   else cover(cur,cur.videoWidth,cur.videoHeight,z);
-  g.fillStyle=`rgba(6,7,13,${s<3?.3:.1})`;g.fillRect(0,0,W,H);
+  g.fillStyle=`rgba(6,7,13,${s<3?.2:.06})`;g.fillRect(0,0,W,H);
   if(s===0){g.font=`700 120px ${F}`;L.hook(wrap(S.copy.hook,fast?500:580),u,left)}
   else if(s<3)L.word(S.copy.words[s-1],u,left);
   else if(s===3){g.font=`500 72px ${F}`;L.tag(wrap(S.copy.tag,580),u,left)}
