@@ -189,6 +189,8 @@ function frame(now){
     root.rotation.set(-.08+ptr.Y*.25,mix(-.95,.55,q)+ptr.X*.5,.05+(calm?0:Math.sin(tt*.6)*.03));
     rib.position.set(px,py,-3.4);rib.rotation.set(.55,tt*.2+q*2,tt*.12);rib.scale.setScalar(S*1.12);
   }
+  /* the ring of clips belongs to its own screen and leaves before the next text arrives */
+  if(A&&!K){const cv=ease(clamp(((Math.min(a.bottom,VH)-Math.max(a.top,0))/VH-.62)/.3));oS*=cv;rib.scale.multiplyScalar(cv);if(cv<.02)rib.visible=false;if(!cv)oS=0}
   orbit.visible=oS>0&&fade>.05;live.forEach(v=>run(v,orbit.visible));if(vid.muted)run(vid,A);
   if(orbit.visible){orbit.position.set(ox,oy,-6.5);orbit.scale.setScalar(oS);orbit.rotation.z=.14;
     const N=cards.length;cards.forEach((m,i)=>{const f=((i/N+spin*.35)%1+1)%1,th=f*Math.PI*6,h=(f-.5)*17;m.position.set(Math.sin(th)*oR,h,Math.cos(th)*oR*.8);m.rotation.y=Math.sin(th)*.75;const dz=(Math.cos(th)+1)/2,ed=Math.min(1,f*9,(1-f)*9);const wy=oy+h*oS,hi=small?(A?clamp((lim-wy-1.6*oS)/.7)*clamp((wy-1.6*oS-low)/.5):1):clamp((X(.485)-ox-m.position.x*oS)/1.5);m.material.opacity=fade*ed*hi*mix(.35,1,dz);m.material.color.setScalar(mix(.32,.95,dz))})}

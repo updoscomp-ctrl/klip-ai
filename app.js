@@ -153,23 +153,21 @@ function serve(){const x=S[sv],id=x[4][ex],v=V.find(k=>k[0]===id),w=wide.test(id
  of.querySelector('h3').textContent=x[0];of.querySelector('.ln').textContent=x[1];of.querySelector('ul').innerHTML=x[2].map(t=>`<li>${t}</li>`).join('');of.querySelector('.nd2').textContent=x[3];
  of.querySelector('.ci .btn').href=WA+encodeURIComponent(`היי, ראיתי באתר את "${x[0]}" ואני רוצה הצעת מחיר לעסק שלי`);
  of.querySelector('.cp').classList.toggle('w',w);of.querySelector('.cp').setAttribute('aria-label',`צפייה עם סאונד: ${v[2]}`);of.querySelector('.ct').textContent=v[2];
- cvid.poster=w?`media/${id==='ad'?'ad-hd':id+'-w'}.webp`:`media/${id}.jpg`;cvid.src=`media/${id}-${w?(id==='ad'&&!small?'hd':'w'):'h'}.mp4?r=4`;if(cOn&&!calm)cvid.play().catch(()=>{});
+ cvid.poster=w?`media/${id==='ad'?'ad-hd':id+'-w'}.webp`:`media/${id}.jpg`;cvid.src=`media/${id}-${w?(id==='ad'&&!small?'hd':'w'):'h'}.mp4?r=4`;if(id==='prodrive'||id==='mavrik'){cvid.poster=`media/${id}-s.webp`;cvid.src=`media/${id}-s.mp4`}if(cOn&&!calm)cvid.play().catch(()=>{});
  of.querySelector('.ce').innerHTML=x[4].map((k,i)=>`<button type="button" data-e="${i}" aria-pressed="${i===ex}" aria-label="דוגמה: ${V.find(q=>q[0]===k)[2]}"><img src="media/${k}-c.webp?r=4" alt="" loading="lazy"></button>`).join('')}
 of.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.i||b.dataset.e)fx('pick',.8);if(b.dataset.i){sv=+b.dataset.i;ex=0;serve();if(innerWidth<900)b.scrollIntoView({inline:'center',block:'nearest',behavior:calm?'auto':'smooth'})}else if(b.dataset.e){ex=+b.dataset.e;serve();of.querySelectorAll('.ce button')[ex].focus({preventScroll:true})}else play(S[sv][4][ex])};
 new IntersectionObserver(([e])=>{cOn=e.isIntersecting;cOn&&!calm?cvid.play().catch(()=>{}):cvid.pause()}).observe(of);serve();
 filmer.observe($('.scr video'));$$('.of video').forEach(v=>filmer.observe(v));
 /* whatsapp in, finished ad out: one short story that keeps replaying while it is on screen */
 {const F=$('#flow'),ph2=$('.wphone'),outs=$('.outs'),vd=$('#exv'),M=n=>F.querySelector('.k'+n),st=F.querySelector('[data-st]'),ty=F.querySelector('[data-type]'),pc=F.querySelector('[data-pc]'),
- cs=[...F.querySelectorAll('canvas')],TXT='שטיפת רכב ידנית במעלות. אפשר לעשות מזה פרסומת?';let heard=0,run=0,inA=false,inB=false,last=0,made=false;
+ TXT='שטיפת רכב ידנית במעלות. אפשר לעשות מזה פרסומת?';let heard=0,run=0,inA=false,inB=false,last=0,made=false;
  const wait=ms=>new Promise(r=>setTimeout(r,ms)),show=n=>{M(n).classList.add('v');if(heard<1&&n<5)fx('pop')},p=v=>{outs.style.setProperty('--p',v);pc.textContent=Math.round(v*100)+'%'};
- const wipe2=(ms,id)=>new Promise(r=>{const t0=performance.now();F.classList.add('cook');if(heard<1)fx('sweep');const f=n=>{if(id!==run)return r();const k=Math.min(1,(n-t0)/ms);p(k<.5?2*k*k:1-2*(1-k)**2);k<1?requestAnimationFrame(f):(F.classList.remove('cook'),heard++<1&&id===run&&fx('done'),r())};requestAnimationFrame(f)});
- const paint2=n=>{if(!(inA||inB))return;requestAnimationFrame(paint2);if(n-last<32||vd.readyState<2)return;last=n;const w=vd.videoWidth,h=vd.videoHeight;for(const c of cs){if(c.closest('.m')&&!c.closest('.v'))continue;const x=c.getContext('2d'),W=c.width,H=c.height,k=Math.max(W/w,H/h);
-   if(W>H){x.filter='blur(14px) brightness(.55)';x.drawImage(vd,(W-w*k)/2,(H-h*k)/2,w*k,h*k);x.filter='none';const z=H/h;x.drawImage(vd,(W-w*z)/2,0,w*z,H)}else x.drawImage(vd,(W-w*k)/2,(H-h*k)*.4,w*k,h*k)}};
+ const wipe2=(ms,id)=>new Promise(r=>{const t0=performance.now();F.classList.add('cook');if(heard<1)fx('sweep');try{vd.currentTime=0}catch(e){}const f=n=>{if(id!==run)return r();const k=Math.min(1,(n-t0)/ms);p(k<.5?2*k*k:1-2*(1-k)**2);k<1?requestAnimationFrame(f):(F.classList.remove('cook'),heard++<1&&id===run&&fx('done'),r())};requestAnimationFrame(f)});
  async function chat(id){const ok=()=>id===run;F.querySelectorAll('.m').forEach(m=>m.classList.remove('v'));ph2.classList.remove('seen');F.classList.remove('fly');st.textContent='מחוברים';ty.textContent='';
   await wait(350);if(!ok())return;show(1);await wait(650);if(!ok())return;for(let i=0;i<=TXT.length;i+=2){ty.textContent=TXT.slice(Math.max(0,i-30),i);await wait(24);if(!ok())return}ty.textContent='';show(2);await wait(500);if(!ok())return;show(3);await wait(500);if(!ok())return;ph2.classList.add('seen');st.textContent='מקלידים…';await wait(650);if(!ok())return;show(4);st.textContent='מחוברים';F.classList.add('fly')}
  async function story(){const id=++run;if(calm){F.querySelectorAll('.m').forEach(m=>m.classList.add('v'));F.classList.add('fly');p(1);return}
   p(made&&!inA?1:0);if(!inA||small)await(inA?chat(id):0);else await chat(id);if(id!==run)return;if(!small||inB){await wait(250);if(id!==run)return;if(!(made&&small))await wipe2(1900,id);made=true}if(id!==run)return;show(5);await wait(9000);if(id===run&&(inA||inB)&&!dlg.open)story()}
- const wake=()=>{const on=inA||inB;if(on){if(!calm)vd.play().catch(()=>{});requestAnimationFrame(paint2)}else{vd.pause();run++}};
+ const wake=()=>{const on=inA||inB;if(on){if(!calm)vd.play().catch(()=>{});}else{vd.pause();run++}};
  new IntersectionObserver(([e])=>{const o=e.isIntersecting,was=inA||inB;inA=o;if(!was&&o)wake();if(o)story();else if(!inB)wake()},{threshold:.3}).observe(ph2);
  new IntersectionObserver(([e])=>{const o=e.isIntersecting,was=inA||inB;inB=o;if(!was&&o)wake();if(o&&small&&!made){made=true;p(0);const id=run;wipe2(1900,id).then(()=>p(1))}else if(!o&&!inA)wake()},{threshold:.35}).observe(outs);p(0)}
 
@@ -253,6 +251,8 @@ const veil=$('#veil');$$('a[href^="#"]').forEach(l=>l.addEventListener('click',e
  if(!far||calm)return scrollTo({top:y,behavior:calm?'auto':'smooth'});
  veil.classList.add('on');setTimeout(()=>{scrollTo({top:y,behavior:'instant'});setTimeout(()=>{scrollTo({top:'top' in l.dataset?0:Math.round(t.getBoundingClientRect().top+scrollY),behavior:'instant'});veil.classList.remove('on')},300)},230)}));
 
+/* questions: subject on one side, answers beside it */
+{const G=$$('.qp .fg'),N=$('.qn');N.innerHTML=G.map((g,i)=>`<button type="button" data-g="${i}">${g.querySelector('h3').textContent}</button>`).join('');const pick=i=>{G.forEach((g,x)=>g.classList.toggle('on',x===i));N.querySelectorAll('button').forEach((b,x)=>b.setAttribute('aria-pressed',x===i))};pick(0);N.onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.g)}}
 /* accessibility menu, remembered on this device */
 {const d=$('#ad2'),c=document.documentElement.classList,o=window.A11Y||{},save=()=>{try{localStorage.setItem('klip-a11y',JSON.stringify(o))}catch(e){}},
 show=()=>d.querySelectorAll('[data-s]').forEach(b=>{const k=b.dataset.s;if(k==='reset')return;b.setAttribute('aria-pressed',!!o[k]);if(k==='size')b.textContent=o.size?`הגדלת טקסט ${o.size}`:'הגדלת טקסט'});
