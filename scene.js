@@ -173,7 +173,7 @@ function frame(now){
   const a=st.getBoundingClientRect(),c=tr.getBoundingClientRect(),z=en.getBoundingClientRect(),small=VW<760,tt=calm?4:now*.001;
   ptr.X+=(ptr.x-ptr.X)*.05;ptr.Y+=(ptr.y-ptr.Y)*.05;
   const v=scrollY-sy;sy=scrollY;spin+=calm?0:dt*.00012+v*.0006;
-  silkU.t.value=tt*.9;silkU.s.value=scrollY*.0035;silkU.k.value+=((on(a)?(a.top<-VH*.45?.45:.9):on(c)?.6:c.bottom<VH?.34:.5)-silkU.k.value)*.04;silkU.m.value.set(ptr.X*1.6,ptr.Y*1.6);
+  silkU.t.value=tt*.9;silkU.s.value=scrollY*.0035;silkU.k.value+=((on(a)?(a.top<-VH*.45?.45:.9):on(c)?.6:scrollY<VH*.7?.95:c.bottom<VH?.34:.5)-silkU.k.value)*.04;silkU.m.value.set(ptr.X*1.6,ptr.Y*1.6);
   const pi=on(c)&&c.top<VH*.5?3:on(z)&&z.top<VH*.5?0:on(a)?0:(scrollY/VH|0)%2+1;silkU.a.value.lerp(pal[pi][0],.025);silkU.b.value.lerp(pal[pi][1],.025);
   dust.rotation.y=tt*.012+ptr.X*.12;dust.position.y=((scrollY*.0016)%4)-2;
   cam.position.x=ptr.X*.7;cam.position.y=-ptr.Y*.5;cam.lookAt(0,0,0);
