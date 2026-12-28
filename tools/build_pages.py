@@ -52,7 +52,7 @@ def page(p):
 <section><div class="w"><h2>אולי יעניין אתכם גם</h2><div class="rel">{''.join(f'<a href="{s}.html">{E(BY[s]["nav"])}</a>' for s in p['related'])}</div></div></section>
 <section class="cta"><div class="w"><h2>בואו נעשה לעסק שלכם סרטון</h2><p class="lead">כתבו לנו כמה מילים על העסק ונחזור עם רעיון והצעת מחיר</p><div class="acts"><a class="btn" href="{wa}">כתבו לנו בוואטסאפ</a><a class="btn b2" href="tel:+972504228878">התקשרו אלינו</a></div></div></section></main>
 <footer><div class="w"><div class="fl">{foot}</div><div class="fl"><a href="https://updos.co.il">אתר אפדוס</a><a href="info.html#access">הצהרת נגישות</a><a href="info.html#privacy">מדיניות פרטיות</a><a href="info.html#terms">תנאי שימוש</a></div><p>KLIP AI מבית אפדוס, הרב קוק 18, <span class="nw">מעלות־תרשיחא</span> · <a href="tel:+972504228878"><bdi dir="ltr">050-4228878</bdi></a></p><p>חלק מהסרטונים באתר נוצרו בעזרת AI</p></div></footer>
-<script>document.addEventListener("play",e=>document.querySelectorAll("video").forEach(v=>v!==e.target&&v.pause()),true)</script></body></html>
+<script>document.addEventListener("play",e=>document.querySelectorAll("video").forEach(v=>v!==e.target&&v.pause()),true)</script><script src="hit.js?v=2" defer></script></body></html>
 '''
 for p in P:
     assert len(p['title'])<=62 and len(p['desc'])<=165,(p['slug'],len(p['title']),len(p['desc']))
