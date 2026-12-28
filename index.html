@@ -285,11 +285,11 @@ dialog video{display:block;max-width:96vw;max-height:92vh;max-height:92svh}
 <button id="ab" type="button" aria-haspopup="dialog" aria-label="תפריט נגישות"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.200" r="2"/><path d="M4 8.500l8 1.500 8-1.500M12 10v5M12 15l-4 6M12 15l4 6"/></svg></button>
 <dialog id="ad2" aria-labelledby="ah"><h2 id="ah">נגישות</h2><div class="ag"><button type="button" data-s="size">הגדלת טקסט</button><button type="button" data-s="hc">ניגודיות גבוהה</button><button type="button" data-s="links">הדגשת קישורים</button><button type="button" data-s="space">ריווח טקסט</button><button type="button" data-s="still">עצירת תנועה</button><button type="button" data-s="reset">איפוס</button></div><a href="info.html#access">הצהרת נגישות</a><button type="button" class="btn b2" data-close>סגירה</button></dialog>
 <dialog id="dlg" aria-label="נגן וידאו"><button id="shut" type="button" aria-label="סגירה"><svg class="ic" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.5"/></svg></button><video id="full" controls playsinline></video><i id="load" aria-hidden="true"></i></dialog>
-<script src="ad.js?v=31" defer></script>
-<script src="app.js?v=31" defer></script>
+<script src="ad.js?v=32" defer></script>
+<script src="app.js?v=32" defer></script>
 <dialog id="big" aria-label="ההדגמה במסך מלא"><button type="button" aria-label="סגירה"><svg class="ic" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.5"/></svg></button></dialog>
 <script src="three.min.js" defer></script>
-<script src="scene.js?v=31" defer></script>
+<script src="scene.js?v=32" defer></script>
 <style>
 .scr,.film i,.tile,.ex button,.card.on i{filter:contrast(1.002)}
 #gl{pointer-events:none}
@@ -576,5 +576,16 @@ nav>a:not(.btn){position:relative}nav>a:not(.btn)::after{content:"";position:abs
 @media(max-width:700px) and (max-height:700px){#stage .hero h2{font-size:clamp(26px,7.600vw,34px)}#stage .hero{gap:4px}}
 @media(max-height:500px) and (orientation:landscape){#ad,main>section:not(#work):not(#stage){scroll-margin-top:0!important}#stage .hero{padding-top:78px!important}}
 @media(min-width:701px) and (max-width:1180px) and (min-height:501px){#rail{--w:clamp(120px,calc((100svh - 560px)*.5625),540px)!important}}
+
+/* every label sits exactly in the middle of its button */
+.btn{text-align:center;line-height:1.200}.btn svg{margin-inline-start:-2.500px}#mus svg{margin-inline-start:-1px}
+.tr a{padding:0 16px}
+@media(max-width:760px){
+.btn:has(>svg):not(#nav .btn):not(.two .btn):not(.hero .btn)::after{content:"";width:17.500px;flex:none}
+.two .btn:not(#watch) svg{display:none}#watch::after{content:"";width:17.500px;flex:none}#watch{flex:.8!important}.two .btn:not(#watch){flex:1.200!important}
+.two .btn{padding:0 10px!important;font-size:16.500px!important}
+.hero .acts .btn{padding:0 10px!important}
+}
+@media(max-width:700px){.snd #mus{padding:0 13px}}
 </style>
 </body></html>
