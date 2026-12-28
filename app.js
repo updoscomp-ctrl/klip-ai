@@ -155,7 +155,7 @@ function serve(){const x=S[sv],id=x[4][ex],v=V.find(k=>k[0]===id),w=wide.test(id
  of.querySelector('.cp').classList.toggle('w',w);of.querySelector('.cp').setAttribute('aria-label',`צפייה עם סאונד: ${v[2]}`);of.querySelector('.ct').textContent=v[2];
  cvid.poster=w?`media/${id==='ad'?'ad-hd':id+'-w'}.webp`:`media/${id}.jpg`;cvid.src=`media/${id}-${w?(id==='ad'&&!small?'hd':'w'):'h'}.mp4?r=4`;if(id==='prodrive'||id==='mavrik'){cvid.poster=`media/${id}-s.webp`;cvid.src=`media/${id}-s.mp4`}if(cOn&&!calm)cvid.play().catch(()=>{});
  of.querySelector('.ce').innerHTML=x[4].map((k,i)=>`<button type="button" data-e="${i}" aria-pressed="${i===ex}" aria-label="דוגמה: ${V.find(q=>q[0]===k)[2]}"><img src="media/${k}-c.webp?r=4" alt="" loading="lazy"></button>`).join('')}
-of.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.i||b.dataset.e)fx('pick',.8);if(b.dataset.i){sv=+b.dataset.i;ex=0;serve();if(innerWidth<900)b.scrollIntoView({inline:'center',block:'nearest',behavior:calm?'auto':'smooth'})}else if(b.dataset.e){ex=+b.dataset.e;serve();of.querySelectorAll('.ce button')[ex].focus({preventScroll:true})}else play(S[sv][4][ex])};
+of.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.i||b.dataset.e)fx('pick',.8);if(b.dataset.i){sv=+b.dataset.i;ex=0;serve();}else if(b.dataset.e){ex=+b.dataset.e;serve();of.querySelectorAll('.ce button')[ex].focus({preventScroll:true})}else play(S[sv][4][ex])};
 new IntersectionObserver(([e])=>{cOn=e.isIntersecting;cOn&&!calm?cvid.play().catch(()=>{}):cvid.pause()}).observe(of);serve();
 filmer.observe($('.scr video'));$$('.of video').forEach(v=>filmer.observe(v));
 /* whatsapp in, finished ad out: one short story that keeps replaying while it is on screen */
@@ -208,7 +208,8 @@ function draft(){
   AD.set({name:n,look,copy:{hook:t[1],words:[t[2],t[3]],tag:t[4],cta:t[5]}});if(near&&AD.state.kind!==t[0])AD.set({kind:t[0]});
 }
 $('#biz').oninput=e=>{touched=true;C.name=e.target.value;fx('tick',.45);draft();if(AD.time()<6.5)AD.seek(6.9)};
-$('#kinds').onclick=e=>{const b=e.target.closest('button');if(b){touched=true;C.kind=b.dataset.t;fx('pick');draft();if(small)b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}};
+$('#kinds').onclick=e=>{const b=e.target.closest('button');if(b){touched=true;C.kind=b.dataset.t;fx('pick');draft();}};
+{const K=$('#kinds'),D=$('#kd'),n=Math.ceil(K.children.length/6);D.innerHTML='<b></b>'.repeat(n);let q=0;const f=()=>{q=0;const m=K.scrollWidth-K.clientWidth;const i=m>4?Math.round(Math.abs(K.scrollLeft)/m*(n-1)):0;[...D.children].forEach((b,x)=>b.classList.toggle('on',x===i))};K.addEventListener('scroll',()=>q||(q=requestAnimationFrame(f)),{passive:true});f()}
 $('#kinds').addEventListener('pointerover',e=>{const b=e.target.closest('button');b&&e.pointerType==='mouse'&&AD.warm(T[b.dataset.t][0])});
 $('#looks').onclick=e=>{const b=e.target.closest('button');if(b){touched=true;C.look=b.dataset.l;fx('whoosh');draft();AD.seek(0)}};
 $('#pics').onchange=async e=>{touched=true;const f=[...e.target.files].slice(0,3);if(!f.length)return;mine.splice(0).forEach(m=>URL.revokeObjectURL(m.url));
