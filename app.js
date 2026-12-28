@@ -35,7 +35,7 @@ function preview(c){
   cards.forEach(o=>{const v=o.querySelector('video'); if(v&&o!==c){v.pause();v.remove()}});
   if(calm||!c||!seen||c.querySelector('video'))return;
   const v=document.createElement('video');
-  v.muted=true;v.loop=true;v.playsInline=true;v.style.opacity=0;const n=c.dataset.play;v.src=`media/${n}-${wide.test(n)?(c.offsetWidth>c.offsetHeight?'w':'v'):c.offsetWidth>330?'h':'p'}.mp4`;
+  v.muted=true;v.loop=true;v.playsInline=true;v.style.opacity=0;const n=c.dataset.play;v.src=`media/${n}-${wide.test(n)?(c.offsetWidth>c.offsetHeight?'w':'v'):c.offsetWidth>330?'h':'p'}.mp4?r=2`;
   v.onplaying=()=>v.style.opacity=1; c.firstChild.insertBefore(v,c.querySelector('s')); v.play().catch(()=>{});
 }
 const ask=()=>tick||(tick=requestAnimationFrame(lay));
@@ -84,9 +84,9 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{const
 
 /* player */
 const dlg=$('#dlg'),full=$('#full');
-const reel=on=>{const f=on?'media/hero.mp4':'media/mix.mp4';if(!hv.src.endsWith(f)){hv.src=f;hv.load()}};
+const reel=on=>{const f=on?'media/hero.mp4':'media/mix.mp4?r=2';if(!hv.src.endsWith(f)){hv.src=f;hv.load()}};
 const quiet=()=>{if(!hv.muted){hv.muted=true;reel(false);hv.play().catch(()=>{})}$('#snd span').textContent='שמעו את האווטאר'};
-function play(id){quiet();full.poster=`media/${id}.jpg`;dlg.classList.add('wait');full.src=`media/${id}${id==='ad'&&small?'-m':''}.mp4`;dlg.showModal();$$('video').forEach(v=>v!==full&&v!==cv&&v!==hv&&v.pause());full.play().catch(()=>{})}
+function play(id){quiet();full.poster=`media/${id}.jpg`;dlg.classList.add('wait');full.src=`media/${id}${id==='ad'&&small?'-m':''}.mp4?r=2`;dlg.showModal();$$('video').forEach(v=>v!==full&&v!==cv&&v!==hv&&v.pause());full.play().catch(()=>{})}
 dlg.addEventListener('close',()=>{const seenNow=v=>{const r=v.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight};$$('.film video,.tile video,.card video,.scr video,#exv').forEach(v=>!calm&&seenNow(v)&&v.play().catch(()=>{}));full.pause();full.removeAttribute('src');full.load()});
 full.addEventListener('playing',()=>dlg.classList.remove('wait'));full.addEventListener('waiting',()=>dlg.classList.add('wait'));full.addEventListener('error',()=>dlg.classList.remove('wait'));
 $('#shut').onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
@@ -104,7 +104,7 @@ hv.muted=true;new IntersectionObserver(([e])=>{if(e.isIntersecting)hv.play().cat
 $('#snd').onclick=()=>{if(hv.muted){reel(true);hv.currentTime=0;hv.muted=false}else{hv.muted=true;reel(false)}hv.play().catch(()=>{});$('#snd span').textContent=hv.muted?'שמעו את האווטאר':'השתקה'};
 
 /* before and after: one file holds both halves, so they can never drift apart */
-const cmp=$('#cmp'),cv=$('#cv'),cut=$('#cut'),bar2=$('#bar'),g=cmp.querySelector('canvas').getContext('2d'),still=new Image();still.src='media/cmp.jpg';
+const cmp=$('#cmp'),cv=$('#cv'),cut=$('#cut'),bar2=$('#bar'),g=cmp.querySelector('canvas').getContext('2d'),still=new Image();still.src='media/cmp.jpg?r=2';
 let cmpOn=false,at=38,auto=true;
 cut.oninput=()=>{auto=false;at=+cut.value};
 {let x=0,y=0,on=0;cut.addEventListener('pointerdown',e=>{x=e.clientX;y=e.clientY;on=e.pointerType==='mouse'?2:1;if(on===1)e.preventDefault()});const mv=e=>{if(!on)return;const dx=e.clientX-x,dy=e.clientY-y;if(on===1){if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(dy))return;on=2;cut.setPointerCapture(e.pointerId)}const r=cmp.getBoundingClientRect();auto=false;at=Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100));cut.value=at};cut.addEventListener('pointermove',mv);['pointerup','pointercancel'].forEach(n=>cut.addEventListener(n,()=>on=0))}
@@ -125,7 +125,7 @@ $('#of').innerHTML=[
  ['city','city','סצנות AI','עולמות שאי אפשר לצלם.'],
  ['theft','notme','אווטאר בקול שלכם','מצטלמים פעם אחת, וממשיכים מטקסט.'],
  ['eduday','eduday','סרטי אנימציה ואירועים','סיפור שלם, מהרעיון ועד העריכה.']
-].map(o=>`<button class="tile" type="button" data-open="${o[1]}"><video src="media/${o[0]}-${o[0]==='eduday'?(small?'v':'w'):'h'}.mp4" poster="media/${o[0]}-${o[0]==='eduday'&&!small?'w':'c'}.webp" muted loop playsinline preload="none"></video><span class="pl"></span><div><h3>${o[2]}</h3><p>${o[3]}</p></div></button>`).join('');
+].map(o=>`<button class="tile" type="button" data-open="${o[1]}"><video src="media/${o[0]}-${o[0]==='eduday'?(small?'v':'w'):'h'}.mp4?r=2" poster="media/${o[0]}-${o[0]==='eduday'&&!small?'w':'c'}.webp" muted loop playsinline preload="none"></video><span class="pl"></span><div><h3>${o[2]}</h3><p>${o[3]}</p></div></button>`).join('');
 $$('.tile').forEach(t=>{t.onclick=()=>play(t.dataset.open);t.onpointermove=e=>{if(e.pointerType==='touch')return;const r=t.getBoundingClientRect();t.style.transform=`rotateY(${((e.clientX-r.left)/r.width-.5)*10}deg) rotateX(${-((e.clientY-r.top)/r.height-.5)*8}deg)`};t.onpointerleave=()=>t.style.transform='';filmer.observe(t.querySelector('video'))});filmer.observe($('#exv'));filmer.observe($('.scr video'));
 new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){$('#flow').classList.add('go');o.disconnect()}}),{rootMargin:'0px 0px -12% 0px'}).observe($('#flow .chat'));
 
@@ -163,7 +163,7 @@ function draft(){
   const l=$$('#looks button').find(b=>b.dataset.l===look).textContent,n=own||t[6];
   $('#send').href=WA+encodeURIComponent(`היי, ${own?`העסק שלי: ${own} (${C.kind})`:`יש לי עסק בתחום: ${C.kind}`}.\nראיתי באתר הדגמה בסגנון ${l} ואני רוצה סרטון כזה לעסק שלי. כמה זה עולה?`);
   [...titles.children].forEach((b,i)=>b.textContent=[t[1],t[2],t[3],t[4],n][i]);
-  if(near)[...shots.children].forEach((b,i)=>{const m=i>0&&i<4&&mine.length?mine[(i-1)%mine.length].url:'';b.style.backgroundImage=`url(${m||`media/t-${t[0]}.webp`})`;b.style.backgroundSize=m?'cover':'500% auto';b.style.backgroundPosition=m?'50% 50%':`${i*25}% 34%`});
+  if(near)[...shots.children].forEach((b,i)=>{const m=i>0&&i<4&&mine.length?mine[(i-1)%mine.length].url:'';b.style.backgroundImage=`url(${m||`media/t-${t[0]}.webp?r=2`})`;b.style.backgroundSize=m?'cover':'500% auto';b.style.backgroundPosition=m?'50% 50%':`${i*25}% 34%`});
   AD.set({name:n,look,copy:{hook:t[1],words:[t[2],t[3]],tag:t[4],cta:t[5]}});if(near&&AD.state.kind!==t[0])AD.set({kind:t[0]});
 }
 $('#biz').oninput=e=>{touched=true;C.name=e.target.value;draft();if(AD.time()<6.5)AD.seek(6.9)};
@@ -181,7 +181,7 @@ function reelLoop(now){if(!tryOn&&!big.open)return;requestAnimationFrame(reelLoo
   if(document.body.classList.contains('no3d')||big.open){if(AD.draw(now)&&!big.open)solo.getContext('2d').drawImage(AD.canvas,0,0)}
   /* until someone takes over, every round shows another trade */
   if(t<was-4&&!touched&&!big.open){const k=Object.keys(T);C.kind=k[(k.indexOf(C.kind)+1)%k.length];draft()}was=t}
-new IntersectionObserver(([e])=>{if(e.isIntersecting&&!near){near=true;$$('#kinds i').forEach((x,i)=>x.style.backgroundImage=`url(media/t-${Object.values(T)[i][0]}.webp)`);draft()}},{rootMargin:'450px'}).observe($('#try'));
+new IntersectionObserver(([e])=>{if(e.isIntersecting&&!near){near=true;$$('#kinds i').forEach((x,i)=>x.style.backgroundImage=`url(media/t-${Object.values(T)[i][0]}.webp?r=2)`);draft()}},{rootMargin:'450px'}).observe($('#try'));
 new IntersectionObserver(([e])=>{const o=e.isIntersecting;if(o&&!tryOn){tryOn=true;requestAnimationFrame(reelLoop)}tryOn=o;AD.run(o||big.open)}).observe($('#try'));
 AD.state.onswap=()=>{was=0;const k=Object.keys(T);if(!(navigator.connection&&navigator.connection.saveData))AD.warm(T[k[(k.indexOf(C.kind)+1)%k.length]][0])};
 $('#bigb').onclick=()=>{big.prepend(AD.canvas);big.showModal();AD.seek(0);AD.run(true);if(!tryOn)requestAnimationFrame(reelLoop)};

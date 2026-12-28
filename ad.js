@@ -7,11 +7,11 @@ const S={kind:'',name:'',copy:null,look:'film',photos:[],on:false};
 let cur=null,next=null,drawn=0,stamp=0;
 const make=k=>{const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.k=k;return v},
 /* the whole clip is held in memory, so it loops and jumps without ever waiting for the network */
-files={},file=k=>files[k]||(files[k]=fetch(`media/t-${k}.mp4`).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(b)).catch(()=>{delete files[k];return`media/t-${k}.mp4`}));
+files={},file=k=>files[k]||(files[k]=fetch(`media/t-${k}.mp4?r=2`).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(b)).catch(()=>{delete files[k];return`media/t-${k}.mp4?r=2`}));
 function load(k){if(cur&&cur.k===k){if(next){next.removeAttribute('src');next.load();next=null}return}if(next&&next.k===k)return;const v=next=make(k);
   const go=()=>{if(next!==v)return;cur&&cur.pause();const old=cur;cur=v;next=null;stamp=performance.now();if(old){old.removeAttribute('src');old.load()}if(S.on)v.play().catch(()=>{});S.onswap&&S.onswap()};
   v.addEventListener('loadeddata',go,{once:true});file(k).then(u=>{if(next===v){v.src=u;v.load()}})}
-const strip={},cells=k=>{if(!strip[k]){strip[k]=new Image();strip[k].src=`media/t-${k}.webp`}return strip[k]};
+const strip={},cells=k=>{if(!strip[k]){strip[k]=new Image();strip[k].src=`media/t-${k}.webp?r=2`}return strip[k]};
 const set=o=>{const re='look'in o&&o.look!==S.look||'photos'in o;Object.assign(S,o);if(o.kind)load(o.kind);if(re&&cur)cur.currentTime=0;drawn=0};
 const run=on=>{S.on=on;if(cur&&cur.paused===on)on?cur.play().catch(()=>{}):cur.pause()};
 const time=()=>cur?cur.currentTime%9:0,seek=t=>{if(cur){cur.currentTime=t;drawn=0}};

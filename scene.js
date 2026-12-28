@@ -66,7 +66,7 @@ const g0=layer();
 add(g0,slab(3.2,6.2,.07,.5,.025),std('#030304',{roughness:.08,metalness:.2,envMap:envP,envMapIntensity:.8}));
 const vid=$('#flat'), vt=new T.VideoTexture(vid);vt.encoding=T.sRGBEncoding;if(R.capabilities.isWebGL2){vt.minFilter=T.LinearMipmapLinearFilter;vt.generateMipmaps=true}else vt.minFilter=T.LinearFilter;vt.anisotropy=8;
 const SW=3.03,SH=6.03,cut=(16/9)/(SH/SW);vt.repeat.set(cut<1?cut:1,1);vt.offset.set((1-vt.repeat.x)/2,0);
-const poster=new T.TextureLoader().load('media/mix.jpg');poster.encoding=T.sRGBEncoding;poster.repeat.copy(vt.repeat);poster.offset.copy(vt.offset);
+const poster=new T.TextureLoader().load('media/mix.jpg?r=2');poster.encoding=T.sRGBEncoding;poster.repeat.copy(vt.repeat);poster.offset.copy(vt.offset);
 const scrM=new T.MeshBasicMaterial({map:poster,toneMapped:false});
 const scr=add(g0,flat(SW,SH,.425),scrM,0,0,.062);
 const eye=add(g0,new T.CircleGeometry(.085,40),new T.MeshBasicMaterial({color:0x020204}),0,SH/2-.2,.085);
