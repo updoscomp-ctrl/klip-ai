@@ -288,11 +288,11 @@ dialog video{display:block;max-width:96vw;max-height:92vh;max-height:92svh}
 <button id="ab" type="button" aria-haspopup="dialog" aria-label="תפריט נגישות"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.200" r="2"/><path d="M4 8.500l8 1.500 8-1.500M12 10v5M12 15l-4 6M12 15l4 6"/></svg></button>
 <dialog id="ad2" aria-labelledby="ah"><h2 id="ah">נגישות</h2><div class="ag"><button type="button" data-s="size">הגדלת טקסט</button><button type="button" data-s="hc">ניגודיות גבוהה</button><button type="button" data-s="links">הדגשת קישורים</button><button type="button" data-s="space">ריווח טקסט</button><button type="button" data-s="still">עצירת תנועה</button><button type="button" data-s="reset">איפוס</button></div><a href="info.html#access">הצהרת נגישות</a><button type="button" class="btn b2" data-close>סגירה</button></dialog>
 <dialog id="dlg" aria-label="נגן וידאו"><button id="shut" type="button" aria-label="סגירה"><svg class="ic" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.5"/></svg></button><video id="full" controls playsinline></video><i id="load" aria-hidden="true"></i><p id="ferr" role="alert" hidden>הסרטון לא נטען. בדקו את החיבור ונסו שוב</p></dialog>
-<script src="ad.js?v=43" defer></script>
-<script src="app.js?v=43" defer></script>
+<script src="ad.js?v=44" defer></script>
+<script src="app.js?v=44" defer></script>
 <dialog id="big" aria-label="ההדגמה במסך מלא"><button type="button" aria-label="סגירה"><svg class="ic" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.5"/></svg></button></dialog>
 <script src="three.min.js" defer></script>
-<script src="scene.js?v=43" defer></script>
+<script src="scene.js?v=44" defer></script>
 <style>
 .scr,.film i,.tile,.ex button,.card.on i{filter:contrast(1.002)}
 #gl{pointer-events:none}
@@ -764,5 +764,19 @@ nav#nav{display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0
 @media(min-width:1181px) and (max-width:1499px){#nav .btn svg{display:none}#nav .btn::after{display:none!important}#nav .btn{padding-inline:20px!important}}
 @media(min-width:1181px) and (max-width:1240px){nav#nav{padding-inline:40px}.lk a{padding:0 8px}}
 @media(min-width:1900px) and (max-width:2200px){.lk a{padding:0 16px}}
+
+/* menu buttons: a clear gold answer under the mouse or the finger */
+.lk a{position:relative;overflow:hidden;transition:background .22s,color .22s,box-shadow .22s,transform .28s cubic-bezier(.2,1.500,.4,1)}
+.lk a::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 32%,rgba(255,244,214,.75) 50%,transparent 68%);transform:translateX(120%)}
+@media(hover:hover){
+.lk a:not(.on):hover{color:#fff3d6;background:linear-gradient(170deg,rgba(251,227,176,.42),rgba(201,143,60,.46));box-shadow:inset 0 0 0 2px #f0c983,0 6px 22px rgba(226,174,92,.45);transform:translateY(-2px)}
+.lk a.on:hover{box-shadow:0 6px 28px rgba(240,201,131,.6);transform:translateY(-2px)}
+.lk a:hover::after{animation:shine .7s ease-out}
+}
+.lk a:focus-visible{box-shadow:inset 0 0 0 2px #fff3d6}
+.lk a:active{transform:scale(.96)}
+.menurow a:not(.on):active{color:#fff3d6;background:rgba(238,200,136,.34);box-shadow:inset 0 0 0 2px #f0c983}
+.a-still .lk a,.a-still .lk a::after,.still .lk a,.still .lk a::after{animation:none!important;transition:none!important;transform:none}.a-still .lk a::after,.still .lk a::after{opacity:0}
+@media(prefers-reduced-motion:reduce){.lk a,.lk a::after{animation:none!important;transition:none!important}.lk a:hover{transform:none!important}}
 </style>
 </body></html>
