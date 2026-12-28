@@ -288,11 +288,11 @@ dialog video{display:block;max-width:96vw;max-height:92vh;max-height:92svh}
 <button id="ab" type="button" aria-haspopup="dialog" aria-label="תפריט נגישות"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.200" r="2"/><path d="M4 8.500l8 1.500 8-1.500M12 10v5M12 15l-4 6M12 15l4 6"/></svg></button>
 <dialog id="ad2" aria-labelledby="ah"><h2 id="ah">נגישות</h2><div class="ag"><button type="button" data-s="size">הגדלת טקסט</button><button type="button" data-s="hc">ניגודיות גבוהה</button><button type="button" data-s="links">הדגשת קישורים</button><button type="button" data-s="space">ריווח טקסט</button><button type="button" data-s="still">עצירת תנועה</button><button type="button" data-s="reset">איפוס</button></div><a href="info.html#access">הצהרת נגישות</a><button type="button" class="btn b2" data-close>סגירה</button></dialog>
 <dialog id="dlg" aria-label="נגן וידאו"><button id="shut" type="button" aria-label="סגירה"><svg class="ic" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.5"/></svg></button><video id="full" controls playsinline></video><i id="load" aria-hidden="true"></i><p id="ferr" role="alert" hidden>הסרטון לא נטען. בדקו את החיבור ונסו שוב</p></dialog>
-<script src="ad.js?v=40" defer></script>
-<script src="app.js?v=40" defer></script>
+<script src="ad.js?v=41" defer></script>
+<script src="app.js?v=41" defer></script>
 <dialog id="big" aria-label="ההדגמה במסך מלא"><button type="button" aria-label="סגירה"><svg class="ic" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.5"/></svg></button></dialog>
 <script src="three.min.js" defer></script>
-<script src="scene.js?v=40" defer></script>
+<script src="scene.js?v=41" defer></script>
 <style>
 .scr,.film i,.tile,.ex button,.card.on i{filter:contrast(1.002)}
 #gl{pointer-events:none}
@@ -713,6 +713,22 @@ body.no3d #flat{top:222px;height:calc(100svh - 318px);width:calc((100svh - 318px
 .more2{font-size:15.500px!important;white-space:nowrap}
 #end{min-height:calc(100svh - 56px)!important}.fin2{padding:14px 14px 8px!important}.fin2 .acts{margin-top:10px!important}.fin2 .xl{min-height:50px!important}.fin2 .info{margin-top:10px!important;padding-top:10px!important;row-gap:8px!important}
 #end .ft{margin-top:4px!important}#end .ft a{min-height:40px!important}#end .ft p{margin-top:4px!important;font-size:13.500px!important;line-height:1.400!important}#end{padding-bottom:4px!important}
+}
+
+/* computers: the same rule as on the phone, titles on the centre line and every section whole on one screen */
+@media(min-width:1000px){
+#try .th,#edit .ba>div:first-child,#edit .adds,.two2 .tx{text-align:center}#try .sub,#edit .sub,.two2 .tx p{margin-inline:auto!important}
+#try .mix,#try .line .acts,.two2 .tx .acts{justify-content:center}#try .mix{display:flex}#try .line small{display:block;text-align:center;margin-inline:auto}#biz{text-align:center}
+#stage .hero{align-items:flex-start}#stage .hero>h2,#stage .hero>p,#stage .hero>.acts{width:min(600px,42vw);text-align:center;margin-inline:0}#stage .hero>.acts{justify-content:center}
+#deal{min-height:100svh!important;padding:72px 0 0!important}#deal .deal{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;max-width:980px;margin-inline:auto;gap:28px;padding:clamp(34px,5.500vh,64px)}#deal .deal h2{font-size:clamp(38px,4vw,64px)}#deal .deal p{max-width:none;margin-inline:auto}#deal .deal ul{width:fit-content;text-align:start;display:grid;gap:14px}#deal .deal .btn{grid-column:auto;justify-self:center}
+#ad{min-height:100svh;display:grid;align-content:center;padding:84px 0 24px!important}#ad .scr{width:min(84vw,calc((100svh - 118px)*16/9))!important;max-width:none!important;height:auto!important;aspect-ratio:16/9!important;max-height:none!important;margin-inline:auto!important}#ad .over{text-align:center}#ad .over .sub,#ad .over p{margin-inline:auto}
+.two2 .sc{max-height:calc(100svh - 480px)}.two2 .sc video{object-position:50% 18%}
+.ci{text-align:center}.ci .ln,.ci .nd2{margin-inline:auto}.ci ul{width:fit-content;margin-inline:auto!important;text-align:start}
+.got{text-align:center;justify-items:center!important}
+}
+@media(min-width:1000px) and (max-height:960px){
+.ci{padding-block:10px!important}.ci h3{font-size:clamp(26px,2.200vw,34px)!important;white-space:nowrap}.ci .ln{margin-top:6px!important;font-size:18px!important;line-height:1.400}.ci h4{margin:14px 0 5px!important}.ci ul{gap:5px!important}.ci li,.ci .nd2{font-size:17px!important;line-height:1.400}.ci .btn{margin-top:16px!important}
+.cv{padding-block:10px!important;gap:8px!important}.cp{height:clamp(250px,calc(100svh - 430px),600px)!important}.cp.w{height:auto!important}.ce button{width:44px!important;height:58px!important}.ct{font-size:16px}
 }
 </style>
 </body></html>
