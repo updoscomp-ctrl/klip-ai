@@ -36,6 +36,17 @@ section{position:relative;z-index:2}
 .num{direction:ltr;unicode-bidi:isolate;display:inline-block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+<style>
+nav a,nav button,.logo{white-space:nowrap;flex:none}@media(max-width:1180px){nav>a:not(.btn){display:none}}
+/* devices without 3D: the opening becomes two plain sections, one after the other */
+.no3d{background:radial-gradient(90vw 70vh at 20% 10%,rgba(150,98,32,.22),transparent 70%),radial-gradient(80vw 80vh at 90% 60%,rgba(24,44,96,.28),transparent 70%),var(--ink);background-attachment:fixed}
+.no3d #stage{height:auto}.no3d .pin{position:relative;height:auto;overflow:visible}
+.no3d .hero{position:relative;min-height:100vh;min-height:100svh;background:none}
+.no3d #flat{top:14vh;top:14svh;height:72vh;height:72svh;border:3px solid #a8824a;box-shadow:0 0 0 7px #050506,0 50px 100px rgba(0,0,0,.7)}
+.no3d .apart{position:relative;inset:auto;background:none;padding-block:40px 60px;pointer-events:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px}
+.no3d .apart .hd{grid-column:1/-1}.no3d .apart svg{display:none}.no3d .lay{position:static;width:auto}
+@media(max-width:760px){.no3d #flat{left:0;right:0;margin-inline:auto;top:150px;height:calc(100vh - 246px);height:calc(100svh - 246px);width:calc((100vh - 246px)*.5);width:calc((100svh - 246px)*.5);max-width:84vw}}
+</style>
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -273,7 +284,7 @@ dialog video{display:block;max-width:96vw;max-height:92vh;max-height:92svh}
 <footer><span><bdi>KLIP AI Studio</bdi>. חלק מהסרטונים באתר נוצרו בעזרת AI.</span><a href="https://www.tiktok.com/@updos.phone">טיקטוק</a><a href="https://www.instagram.com/updos.comp/">אינסטגרם</a><a href="https://updos.co.il">אתר אפדוס</a></footer></div></section>
 </main>
 <dialog id="dlg" aria-label="נגן וידאו"><button id="shut" type="button" aria-label="סגירה"><svg class="ic" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.5"/></svg></button><video id="full" controls playsinline></video></dialog>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 <script src="three.min.js"></script>
-<script src="scene.js?v=3"></script>
+<script src="scene.js?v=4"></script>
 </body></html>
