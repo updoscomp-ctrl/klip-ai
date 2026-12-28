@@ -2,7 +2,7 @@
 (()=>{
 const $=s=>document.querySelector(s), cv=$('#gl'), T=window.THREE;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches, lite=innerWidth<760;
-let R; try{ if(!T)throw 0; R=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'}) }catch(e){ document.body.classList.add('no3d'); cv.remove(); [...document.querySelectorAll('.lay')].forEach((l,i)=>l.style.top=28+i*14+'%'); return }
+let R; try{ if(!T)throw 0; R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'}) }catch(e){ document.body.classList.add('no3d'); cv.remove(); [...document.querySelectorAll('.lay')].forEach((l,i)=>l.style.top=28+i*14+'%'); return }
 R.outputEncoding=T.sRGBEncoding; R.toneMapping=T.ACESFilmicToneMapping; R.toneMappingExposure=1.1;
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), ease=x=>x*x*(3-2*x), mix=(a,b,t)=>a+(b-a)*t;
 const C=h=>new T.Color(h).convertSRGBToLinear();
@@ -133,7 +133,8 @@ const rib=new T.Group();rib.add(ribbon);scene.add(rib);
 const names='track prodrive mom mavrik theft storage miwho city gaming gaming vs notme pov ps5 skin site'.split(' '),orbit=new T.Group(),cards=[];scene.add(orbit);
 const cg=flat(1.75,3.11,.16),tl=new T.TextureLoader();
 names.forEach((n,i)=>{const t=tl.load('media/w-'+n+'.jpg');t.encoding=T.sRGBEncoding;const m=new T.Mesh(cg,new T.MeshBasicMaterial({map:t,toneMapped:false,transparent:true}));orbit.add(m);cards.push(m)});
-if(!lite&&!calm)[0,1,8].forEach(i=>{const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.src='media/'+names[i]+'-p.mp4';v.onplaying=()=>{const t=new T.VideoTexture(v);t.encoding=T.sRGBEncoding;t.minFilter=T.LinearFilter;cards[i].material.map=t;v.onplaying=null};v.play().catch(()=>{})});
+const live=[];if(!lite&&!calm)[0,1,8].forEach(i=>{const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.src='media/'+names[i]+'-p.mp4';v.onplaying=()=>{const t=new T.VideoTexture(v);t.encoding=T.sRGBEncoding;t.minFilter=T.LinearFilter;cards[i].material.map=t;v.onplaying=null};live.push(v)});
+const run=(v,on)=>{if(on===v.paused)on?v.play().catch(()=>{}):v.pause()};
 
 /* visitor's screen */
 const [uc,u2]=canvas(720,1455);const ut=texOf(uc);
@@ -156,7 +157,7 @@ function drawUser(now){
 
 /* layout */
 let VW=0,VH=0,dpr=Math.min(devicePixelRatio,lite?1.8:1.9);
-const size=()=>{VW=cv.clientWidth;VH=cv.clientHeight;R.setPixelRatio(dpr);R.setSize(VW,VH,false);cam.aspect=VW/VH;cam.updateProjectionMatrix()};
+const size=()=>{VW=cv.clientWidth;VH=cv.clientHeight;R.setPixelRatio(Math.min(dpr,Math.sqrt((lite?2.6e6:4.2e6)/(VW*VH))));R.setSize(VW,VH,false);cam.aspect=VW/VH;cam.updateProjectionMatrix()};
 let lw=innerWidth,lh=innerHeight;addEventListener('resize',()=>{if(innerWidth!==lw||Math.abs(innerHeight-lh)>140){lw=innerWidth;lh=innerHeight;size()}});size();
 const ptr={x:0,y:0,X:0,Y:0};addEventListener('pointermove',e=>{ptr.x=e.clientX/innerWidth-.5;ptr.y=e.clientY/innerHeight-.5},{passive:true});
 const st=$('#stage'),tr=$('#try'),en=$('#end'),hero=$('#hero'),ap=$('#apart'),gap=$('#try .gap'),lays=[...document.querySelectorAll('.lay')],wires=$('#wires');
@@ -167,7 +168,7 @@ let ready=false;vid.addEventListener('playing',()=>{ready=true});
 const pal=[['#e0a044','#22407f'],['#c98a36','#1b3468'],['#a98350','#b9792e'],['#e6ad5c','#2a4684']].map(p=>p.map(c=>new T.Color(c)));
 let last=0,slow=0,sy=scrollY,spin=0;
 function frame(now){
-  requestAnimationFrame(frame); if(document.hidden)return;
+  requestAnimationFrame(frame); if(document.hidden||now-last<(root.visible?7.2:15.2))return;
   const dt=Math.min(60,now-last);last=now;
   if(dt>34){if(++slow>90&&dpr>1){dpr=Math.max(1,dpr-.35);slow=0;size()}}else slow=Math.max(0,slow-1);
   const a=st.getBoundingClientRect(),c=tr.getBoundingClientRect(),z=en.getBoundingClientRect(),small=VW<760,tt=calm?4:now*.001;
@@ -202,7 +203,7 @@ function frame(now){
     root.rotation.set(-.08+ptr.Y*.25,mix(-.95,.55,q)+ptr.X*.5,.05+(calm?0:Math.sin(tt*.6)*.03));
     rib.position.set(px,py,-3.4);rib.rotation.set(.55,tt*.2+q*2,tt*.12);rib.scale.setScalar(S*1.12);
   }
-  orbit.visible=oS>0&&fade>.05;
+  orbit.visible=oS>0&&fade>.05;live.forEach(v=>run(v,orbit.visible));if(vid.muted)run(vid,A);
   if(orbit.visible){orbit.position.set(ox,oy,-6.5);orbit.scale.setScalar(oS);orbit.rotation.z=.14;
     const N=cards.length;cards.forEach((m,i)=>{const f=((i/N+spin*.35)%1+1)%1,th=f*Math.PI*6,h=(f-.5)*17;m.position.set(Math.sin(th)*oR,h,Math.cos(th)*oR*.8);m.rotation.y=Math.sin(th)*.75;const dz=(Math.cos(th)+1)/2,ed=Math.min(1,f*9,(1-f)*9);const wy=oy+h*oS,hi=small?(A?clamp((lim-wy-1.6*oS)/.7)*clamp((wy-1.6*oS-low)/.5):1):clamp((X(.485)-ox-m.position.x*oS)/1.5);m.material.opacity=fade*ed*hi*mix(.35,1,dz);m.material.color.setScalar(mix(.32,.95,dz))})}
   R.render(scene,cam);

@@ -45,7 +45,7 @@ function lay(){
     if(Math.abs(d)<bd){bd=Math.abs(d);best=c}
     const a=Math.min(Math.abs(d),4), s=Math.sign(d), t=Math.min(a,1);
     c.firstChild.style.transform=`translateX(${-s*Math.max(0,a-.6)*24-d*100*(1-fan)}%) translateZ(${-t*170-a*70-(1-fan)*500}px) rotateY(${s*t*-40-(1-fan)*s*50}deg)`;
-    c.style.zIndex=20-Math.round(a*4); c.firstChild.style.filter=a>.5?`brightness(${1-Math.min(a,3)*.2})`:'none';
+    c.style.zIndex=20-Math.round(a*4); c.firstChild.style.filter=a>.5?`brightness(${1-Math.min(a,3)*.2})`:'';
   }
   if(best!==cur){cur=best;cards.forEach(c=>c.classList.toggle('on',c===best));const v=V.find(x=>x[0]===cur.dataset.play);$('#nt').textContent=v[2];$('#nd').textContent=v[3];clearTimeout(lay.t);lay.t=setTimeout(()=>preview(cur),180)}
 }
@@ -92,8 +92,8 @@ $('#snd').onclick=()=>{if(hv.muted){reel(true);hv.currentTime=0;hv.muted=false}e
 const cmp=$('#cmp'),cv=$('#cv'),cut=$('#cut'),bar2=$('#bar'),g=cmp.querySelector('canvas').getContext('2d'),still=new Image();still.src='media/cmp.jpg';
 let cmpOn=false,at=38,auto=true;
 cut.oninput=()=>{auto=false;at=+cut.value};
-function wipe(now){
-  if(!cmpOn)return; requestAnimationFrame(wipe);
+wipe.t=0;function wipe(now){
+  if(!cmpOn)return; requestAnimationFrame(wipe);if(now-wipe.t<15)return;wipe.t=now;
   if(auto&&!matchMedia('(prefers-reduced-motion:reduce)').matches)at=38+30*Math.sin(now*.0009);
   const s=cv.readyState>1?cv:still,w=(s.videoWidth||s.naturalWidth)/2,h=s.videoHeight||s.naturalHeight;if(!w)return;
   const x=at/100;g.drawImage(s,w,0,w,h,0,0,720,1280);g.save();g.beginPath();g.rect(0,0,720*x,1280);g.clip();g.drawImage(s,0,0,w,h,0,0,720,1280);g.restore();
@@ -139,14 +139,17 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 const nav=$('#nav'),bar=()=>nav.classList.toggle('on',scrollY>innerHeight*.5);addEventListener('scroll',bar,{passive:true});bar();
 
 /* background music: starts on the first touch (browsers block it earlier), steps aside for any clip with sound */
-const mb=$('#mus');const LOOP=55.3846;let ac,mg,mOn=true;try{mOn=localStorage.getItem('klip-music')!=='off'}catch(e){}
+const mb=$('#mus');const LOOP=79.9400,vs=$('#vol');let ac,mg,mOn=true,loud=false;try{mOn=localStorage.getItem('klip-music')!=='off';const q=localStorage.getItem('klip-vol');if(q!==null&&+q>=0&&+q<=100)vs.value=q}catch(e){}
 const mShow=()=>{const p=!!mOn;const live=p&&!!ac&&ac.state==='running';mb.setAttribute('aria-pressed',live);mb.setAttribute('aria-label',live?'השתקת המוזיקה':'הפעלת מוזיקה')};
-const mSet=()=>{if(!ac)return;const go=mOn&&!dlg.open&&hv.muted&&!document.hidden,n=ac.currentTime;mg.gain.cancelScheduledValues(n);mg.gain.setTargetAtTime(go?.55:0,n,go?.9:.12);if(go)ac.resume()};
+const paint=()=>vs.style.setProperty('--v',(mOn?vs.value:0)+'%'),lvl=()=>.95*Math.pow(vs.value/100,1.6);paint();
+const mSet=()=>{if(!ac)return;const go=mOn&&!dlg.open&&hv.muted&&!document.hidden,n=ac.currentTime;mg.gain.cancelScheduledValues(n);mg.gain.setTargetAtTime(go?lvl():0,n,go?(loud?.05:.7):.12);loud=true;if(go)ac.resume()};
 function mStart(){if(ac)return;const X=window.AudioContext||window.webkitAudioContext;if(!X)return;ac=new X();mg=ac.createGain();mg.gain.value=0;mg.connect(ac.destination);
-  fetch('media/music.mp3').then(r=>r.arrayBuffer()).then(b=>new Promise((y,n)=>ac.decodeAudioData(b,y,n))).then(b=>{const s=ac.createBufferSource();s.buffer=b;s.loop=true;s.loopEnd=Math.min(b.duration,LOOP);s.connect(mg);s.start();mSet()}).catch(()=>{});mShow()}
-const first=e=>{if(!mOn||mb.contains(e.target))return;mStart();if(!ac)return;if(ac.state==='running'||e.type!=='pointerdown')EV.forEach(x=>removeEventListener(x,first,true));ac.resume().catch(()=>{});setTimeout(mSet,60)},EV=['pointerdown','pointerup','touchend','click','keydown'];
+  fetch('media/klip-music.mp3').then(r=>r.arrayBuffer()).then(b=>new Promise((y,n)=>ac.decodeAudioData(b,y,n))).then(b=>{const s=ac.createBufferSource();s.buffer=b;s.loop=true;s.loopEnd=Math.min(b.duration,LOOP);s.connect(mg);s.start();mSet()}).catch(()=>{});mShow()}
+const first=e=>{if(!mOn||mb.parentNode.contains(e.target))return;mStart();if(!ac)return;if(ac.state==='running'||e.type!=='pointerdown')EV.forEach(x=>removeEventListener(x,first,true));ac.resume().catch(()=>{});setTimeout(mSet,60)},EV=['pointerdown','pointerup','touchend','click','keydown'];
 EV.forEach(x=>addEventListener(x,first,true));
 if(mOn){mStart();if(ac){ac.resume().catch(()=>{});ac.addEventListener('statechange',()=>{mShow();mSet()})}}
-mb.onclick=()=>{if(!ac||ac.state!=='running'){mOn=true;mStart();ac&&ac.resume().catch(()=>{})}else mOn=!mOn;try{localStorage.setItem('klip-music',mOn?'on':'off')}catch(e){}mShow();mSet()};
+mb.onclick=()=>{if(!ac||ac.state!=='running'){mOn=true;mStart();ac&&ac.resume().catch(()=>{})}else mOn=!mOn;try{localStorage.setItem('klip-music',mOn?'on':'off')}catch(e){}if(mOn&&+vs.value<5)vs.value=60;paint();mShow();mSet()};
+vs.oninput=()=>{mOn=+vs.value>0;if(mOn){mStart();ac&&ac.resume().catch(()=>{})}try{localStorage.setItem('klip-vol',vs.value);localStorage.setItem('klip-music',mOn?'on':'off')}catch(e){}paint();mShow();mSet()};
 document.addEventListener('visibilitychange',mSet);dlg.addEventListener('close',mSet);hv.addEventListener('volumechange',mSet);full.addEventListener('play',mSet);mShow();
+$$('a[href^="#"]').forEach(l=>l.addEventListener('click',e=>{const t=$(l.getAttribute('href'));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});history.replaceState(null,'',l.getAttribute('href'))}));
 }
