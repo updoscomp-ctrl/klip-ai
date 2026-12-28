@@ -1,5 +1,6 @@
 Options -Indexes
 RedirectMatch 404 /\.git
+RedirectMatch 404 ^/tools(/|$)
 <Files "CNAME">
 Require all denied
 </Files>
