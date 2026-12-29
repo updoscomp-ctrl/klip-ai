@@ -125,7 +125,7 @@ add(g5,slab(W-.12,H-.12,.06,.5,.025),std('#15171c',{roughness:.3,metalness:.4,en
 const [hc,hx]=canvas(256,256);{const q=hx.createRadialGradient(128,128,20,128,128,128);q.addColorStop(0,'rgba(4,5,8,.95)');q.addColorStop(.55,'rgba(4,5,8,.62)');q.addColorStop(1,'rgba(4,5,8,0)');hx.fillStyle=q;hx.fillRect(0,0,256,256)}
 const halo=new T.Mesh(new T.PlaneGeometry(7.4,10.4),new T.MeshBasicMaterial({map:texOf(hc),transparent:true,depthWrite:false,toneMapped:false}));halo.position.set(.35,-.35,-1.2);halo.renderOrder=2;root.add(halo);
 let day=silkU.l.value;const dayHalo=(()=>{const [q,x]=canvas(256,256),y=x.createRadialGradient(128,128,20,128,128,128);y.addColorStop(0,'rgba(74,84,112,.5)');y.addColorStop(.5,'rgba(96,106,134,.24)');y.addColorStop(1,'rgba(120,130,156,0)');x.fillStyle=y;x.fillRect(0,0,256,256);return texOf(q)})(),nightHalo=halo.material.map;
-const paint=()=>{const L=document.documentElement.dataset.theme==='light'&&!document.documentElement.classList.contains('a-hc');day=L?1:0;halo.material.map=L?dayHalo:nightHalo;dust.material.blending=L?T.NormalBlending:T.AdditiveBlending;dust.material.color.set(L?0xb07d1e:0xffcf8a);dust.material.opacity=L?.5:.7;dust.material.needsUpdate=true;scene.background.set(L?'#eef0f4':'#06070d');R.toneMappingExposure=L?1.22:1.1};
+const paint=()=>{const L=document.documentElement.dataset.theme==='light'&&!document.documentElement.classList.contains('a-hc');day=L?1:0;halo.material.map=L?dayHalo:nightHalo;dust.material.blending=L?T.NormalBlending:T.AdditiveBlending;dust.material.color.set(L?0xb07d1e:0xffcf8a);dust.material.opacity=L?.5:.7;dust.material.needsUpdate=true;scene.background.set(L?'#eef0f4':'#06070d');R.toneMappingExposure=L?1.22:1.1;};
 paint();silkU.l.value=day;addEventListener('klip-theme',()=>{paint();silkU.l.value=day});new MutationObserver(()=>{const w=day;paint();if(w!==day)silkU.l.value=day}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 [1,2,3,4].forEach(i=>L[i].scale.x=.93);
 const base=[.185,-.15,-.07,-.07,-.07,0];
@@ -137,11 +137,12 @@ const ribbon=(()=>{const n=lite?260:420,k=10,pos=[],ix=[],P=u=>{const a=u*Math.P
     for(let j=0;j<=k;j++){const v=(j/k-.5)*2,b=.1*(1-v*v),A=Math.cos(w),B=Math.sin(w);const d=s.clone().multiplyScalar(A*v*h-B*b).add(c.clone().multiplyScalar(B*v*h+A*b)).add(p);pos.push(d.x,d.y,d.z)}}
   for(let i=0;i<n;i++)for(let j=0;j<k;j++){const a=i*(k+1)+j,b=a+k+1;ix.push(a,b,a+1,b,b+1,a+1)}
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setIndex(ix);g.computeVertexNormals();
-  const m=new T.Mesh(g,new T.ShaderMaterial({uniforms:{t:silkU.t,a:silkU.a,b:silkU.b},side:T.DoubleSide,depthWrite:false,vertexShader:`varying vec3 n,p;void main(){n=normalMatrix*normal;vec4 q=modelViewMatrix*vec4(position,1.);p=q.xyz;gl_Position=projectionMatrix*q;}`,fragmentShader:`
-uniform vec3 a,b;uniform float t;varying vec3 n,p;
+  const m=new T.Mesh(g,new T.ShaderMaterial({uniforms:{t:silkU.t,a:silkU.a,b:silkU.b,l:silkU.l},side:T.DoubleSide,depthWrite:false,vertexShader:`varying vec3 n,p;void main(){n=normalMatrix*normal;vec4 q=modelViewMatrix*vec4(position,1.);p=q.xyz;gl_Position=projectionMatrix*q;}`,fragmentShader:`
+uniform vec3 a,b;uniform float t,l;varying vec3 n,p;
 void main(){vec3 N=normalize(n),v=normalize(-p);if(dot(N,v)<0.)N=-N;vec3 r=reflect(-v,N);float f=pow(1.-max(dot(N,v),0.),3.);
 float k=r.y*4.2+r.x*2.6+r.z*1.4,s1=smoothstep(.72,.98,sin(k*1.5+.4)),s2=smoothstep(.55,1.,sin(k*2.3+2.1+t*.25)),s3=smoothstep(.6,1.,sin(k*.9-1.2));
-vec3 c=vec3(.045,.032,.018)+vec3(1.,.83,.55)*s1*1.0+a*s2*.75+b*s3*.5+mix(a,vec3(1.,.86,.6),.6)*f*.7;gl_FragColor=vec4(c,1.);}`}));m.renderOrder=-3;return m})();
+vec3 c=vec3(.045,.032,.018)+vec3(1.,.83,.55)*s1*1.0+a*s2*.75+b*s3*.5+mix(a,vec3(1.,.86,.6),.6)*f*.7;
+vec3 w=mix(vec3(.60,.41,.16),vec3(.86,.67,.36),smoothstep(-.9,.9,sin(k*1.1+.6)));w=mix(w,vec3(1.,.95,.82),clamp(s1*.9+s2*.45+f*.5,0.,1.));gl_FragColor=vec4(mix(c,w,l),1.);}`}));m.renderOrder=-3;return m})();
 const rib=new T.Group();rib.add(ribbon);scene.add(rib);
 
 /* the real videos, orbiting */
