@@ -42,7 +42,7 @@ section{position:relative;z-index:2}
 
 
 
-<script>try{localStorage.getItem("klip-theme")==="light"&&(document.documentElement.dataset.theme="light")}catch(e){}</script><link rel="stylesheet" href="thm.css?v=1"><link rel="stylesheet" href="light.css?v=3"></head>
+<script>try{localStorage.getItem("klip-theme")==="light"&&(document.documentElement.dataset.theme="light")}catch(e){}</script><link rel="stylesheet" href="thm.css?v=1"><link rel="stylesheet" href="light.css?v=4"></head>
 <body><script>document.body.classList.add("js");(()=>{let o={};try{o=JSON.parse(localStorage.getItem("klip-a11y")||"{}")}catch(e){}window.A11Y=o;window.STILL=!!o.still||matchMedia("(prefers-reduced-motion:reduce)").matches;const c=document.documentElement.classList;for(const k of["hc","links","space","still"])c.toggle("a-"+k,!!o[k]);if(o.size)c.add("a-size"+o.size)})()</script><a class="skipto" href="#main">דילוג לתוכן</a>
 <canvas id="gl" aria-hidden="true"></canvas>
 
@@ -296,8 +296,8 @@ dialog video{display:block;max-width:96vw;max-height:92vh;max-height:92svh}
 <button id="ab" type="button" aria-haspopup="dialog" aria-label="תפריט נגישות"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.200" r="2"/><path d="M4 8.500l8 1.500 8-1.500M12 10v5M12 15l-4 6M12 15l4 6"/></svg></button>
 <dialog id="ad2" aria-labelledby="ah"><h2 id="ah">נגישות</h2><div class="ag"><button type="button" data-s="size">הגדלת טקסט</button><button type="button" data-s="hc">ניגודיות גבוהה</button><button type="button" data-s="links">הדגשת קישורים</button><button type="button" data-s="space">ריווח טקסט</button><button type="button" data-s="still">עצירת תנועה</button><button type="button" data-s="reset">איפוס</button></div><a href="info.html#access">הצהרת נגישות</a><button type="button" class="btn b2" data-close>סגירה</button></dialog>
 <dialog id="dlg" aria-label="נגן וידאו"><button id="shut" type="button" aria-label="סגירה"><svg class="ic" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.5"/></svg></button><video id="full" controls playsinline></video><i id="load" aria-hidden="true"></i><p id="ferr" role="alert" hidden>הסרטון לא נטען. בדקו את החיבור ונסו שוב</p></dialog>
-<script src="ad.js?v=44" defer></script>
-<script src="app.js?v=44" defer></script>
+<script src="ad.js?v=46" defer></script>
+<script src="app.js?v=46" defer></script>
 <dialog id="big" aria-label="ההדגמה במסך מלא"><button type="button" aria-label="סגירה"><svg class="ic" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.5"/></svg></button></dialog>
 <script src="three.min.js" defer></script>
 <script src="scene.js?v=46" defer></script>
@@ -801,5 +801,13 @@ summary{transition:color .2s}summary:hover{color:#f3d08f}}
 .a-still :is(.qn button,#of .cl button,.seg button,.tps a),.a-still :is(.qn button,#of .cl button,.seg button,.tps a)::after,.still :is(.qn button,#of .cl button,.seg button,.tps a)::after{animation:none!important;transition:none!important;transform:none}.a-still :is(.qn button,#of .cl button,.seg button,.tps a)::after,.still :is(.qn button,#of .cl button,.seg button,.tps a)::after{opacity:0}
 @media(prefers-reduced-motion:reduce){:is(.qn button,#of .cl button,.seg button,.tps a),:is(.qn button,#of .cl button,.seg button,.tps a)::after{animation:none!important;transition:none!important}:is(.qn button,#of .cl button,.seg button,.tps a):hover{transform:none!important}}
 @media(max-width:900px){#edit .adds p,#edit .adds li,.th .sub{text-wrap:balance}}
+/* pictures stay bright: only a thin shade behind the name, never over the whole picture */
+#kinds i{background-size:cover!important;background-position:50% 46%!important}
+#kinds button::after{background:linear-gradient(0deg,rgba(6,7,13,.86),rgba(6,7,13,.5) 24%,rgba(6,7,13,0) 56%)}
+#kinds button[aria-pressed=true]::after{background:linear-gradient(0deg,rgba(104,64,12,.92),rgba(104,64,12,.5) 26%,rgba(104,64,12,0) 58%)}
+#kinds span{text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 10px rgba(0,0,0,.55)}
+.shots button,.ce button{opacity:1!important}
+.outs img,.outs .raw img{filter:none!important}
+#of .cl button[aria-pressed=true]{color:#17110a!important;background:linear-gradient(170deg,#fbe3b0,#e2ae5c 60%,#c98f3c)!important}
 </style>
 <script src="theme.js?v=2" defer></script><script src="hit.js?v=2" defer></script></body></html>

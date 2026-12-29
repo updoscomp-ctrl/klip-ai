@@ -67,7 +67,8 @@ function draw(now){
   if(p){const r=p.width/p.height;if(r>.95){g.filter='blur(26px) brightness(.5)';cover(p,p.width,p.height,1.25);g.filter='none';const w=W*(1+.05*u),h=w/r,q=Math.max(1,860/h);g.save();g.beginPath();g.rect(0,727-430,W,860);g.clip();g.drawImage(p,(W-w*q)/2+(s%2?-1:1)*(u-.7)*26,727-h*q/2,w*q,h*q);g.restore()}else cover(p,p.width,p.height,z,(s%2?-.4:.4)*(u-.7),0);
     g.fillStyle='rgba(255,170,80,.07)';g.fillRect(0,0,W,H);sweep(u/1.1)}
   else cover(cur,cur.videoWidth,cur.videoHeight,z);
-  g.fillStyle=`rgba(6,7,13,${s<3?.2:.06})`;g.fillRect(0,0,W,H);
+  if(!p){g.globalCompositeOperation='color-dodge';g.fillStyle='rgb(68,66,62)';g.fillRect(0,0,W,H);g.globalCompositeOperation='source-over'}
+  g.fillStyle='rgba(6,7,13,.05)';g.fillRect(0,0,W,H);
   if(s===0){g.font=`700 120px ${F}`;L.hook(wrap(S.copy.hook,fast?500:580),u,left)}
   else if(s<3)L.word(S.copy.words[s-1],u,left);
   else if(s===3){g.font=`500 72px ${F}`;L.tag(wrap(S.copy.tag,580),u,left)}

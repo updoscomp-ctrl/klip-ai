@@ -51,7 +51,7 @@ function lay(now=performance.now()){
     const q=Math.abs(d)*c.offsetWidth;if(q<bd){bd=q;best=c}
     const a=Math.min(Math.abs(d),4), s=Math.sign(d), t=Math.min(a,1);
     c.firstChild.style.transform=`translateX(${-s*Math.max(0,a-.6)*24-d*100*(1-fan)}%) translateZ(${-t*170-a*70-(1-fan)*500}px) rotateY(${s*t*-40-(1-fan)*s*50+vel*26}deg) rotateZ(${vel*-3.2}deg) scale(${1-Math.abs(vel)*.07})`;
-    c.style.zIndex=20-Math.round(a*4); c.querySelector('s').style.opacity=a>.5?Math.min(a,3)*.2:0;
+    c.style.zIndex=20-Math.round(a*4); c.querySelector('s').style.opacity=a>.5?Math.min(a,3)*.09:0;
   }
   if(best!==cur){const mine2=cur&&seen&&performance.now()-hand<1600;cur=best;if(mine2)fx('whoosh',.55+Math.min(.45,Math.abs(vel)));cards.forEach(c=>c.classList.toggle('on',c===best));const v=V.find(x=>x[0]===cur.dataset.play);$('#nt').textContent=v[2];$('#nd').textContent=v[3];$('#watch').nextElementSibling.href=WA+encodeURIComponent(`היי, ראיתי באתר את הסרטון "${v[2]}" ואני רוצה משהו כזה לעסק שלי`);clearTimeout(lay.t);lay.t=setTimeout(()=>preview(cur),180)}
 }
@@ -204,7 +204,7 @@ function draft(){
   const l=$$('#looks button').find(b=>b.dataset.l===look).textContent,n=own||t[6];
   $('#send').href=WA+encodeURIComponent(`היי, ${own?`העסק שלי: ${own} (${C.kind})`:`יש לי עסק בתחום: ${C.kind}`}.\nראיתי באתר הדגמה בסגנון ${l} ואני רוצה סרטון כזה לעסק שלי. כמה זה עולה?`);
   [t[1],t[2],t[3],t[4],n].forEach((x,i)=>{LN[i]=x;shots.children[i].setAttribute('aria-label',`סצנה ${i+1} מתוך 5: ${x}`)});if(lit>=0)cap.textContent=LN[lit];
-  if(near)[...shots.children].forEach((q,i)=>{const b=q.firstChild;const m=i>0&&i<4&&mine.length?mine[(i-1)%mine.length].url:'';b.style.backgroundImage=`url(${m||`media/t-${t[0]}.webp?r=4`})`;b.style.backgroundSize=m?'cover':'500% auto';b.style.backgroundPosition=m?'50% 50%':`${i*25}% 34%`});
+  if(near)[...shots.children].forEach((q,i)=>{const b=q.firstChild;const m=i>0&&i<4&&mine.length?mine[(i-1)%mine.length].url:'';b.style.backgroundImage=`url(${m||`media/s-${t[0]}.webp?r=1`})`;b.style.backgroundSize=m?'cover':'500% auto';b.style.backgroundPosition=m?'50% 50%':`${i*25}% 50%`});
   AD.set({name:n,look,copy:{hook:t[1],words:[t[2],t[3]],tag:t[4],cta:t[5]}});if(near&&AD.state.kind!==t[0])AD.set({kind:t[0]});
 }
 $('#biz').oninput=e=>{touched=true;C.name=e.target.value;fx('tick',.45);draft();if(AD.time()<6.5)AD.seek(6.9)};
@@ -224,7 +224,7 @@ function reelLoop(now){if(!tryOn&&!big.open)return;requestAnimationFrame(reelLoo
   if(document.body.classList.contains('no3d')||big.open){if(AD.draw(now)&&!big.open)solo.getContext('2d').drawImage(AD.canvas,0,0)}
   /* until someone takes over, every round shows another trade */
   if(t<was-4&&!touched&&!big.open&&rounds<3){rounds++;const k=Object.keys(T);C.kind=k[(k.indexOf(C.kind)+1)%k.length];draft()}was=t}
-new IntersectionObserver(([e])=>{if(e.isIntersecting&&!near){near=true;$$('#kinds i').forEach((x,i)=>x.style.backgroundImage=`url(media/t-${Object.values(T)[i][0]}.webp?r=4)`);draft()}},{rootMargin:'450px'}).observe($('#try'));
+new IntersectionObserver(([e])=>{if(e.isIntersecting&&!near){near=true;$$('#kinds i').forEach((x,i)=>x.style.backgroundImage=`url(media/k-${Object.values(T)[i][0]}.webp?r=1)`);draft()}},{rootMargin:'450px'}).observe($('#try'));
 new IntersectionObserver(([e])=>{const o=e.isIntersecting;if(o&&!tryOn){tryOn=true;requestAnimationFrame(reelLoop)}tryOn=o;AD.run(o||big.open);if(calm&&o)rest()}).observe($('#try'));
 AD.state.onswap=()=>{was=0;const k=Object.keys(T);if(!(navigator.connection&&navigator.connection.saveData))AD.warm(T[k[(k.indexOf(C.kind)+1)%k.length]][0])};
 $('#bigb').onclick=()=>{fx('boom',.7);big.prepend(AD.canvas);big.showModal();AD.seek(0);AD.run(true);if(!tryOn)requestAnimationFrame(reelLoop)};
