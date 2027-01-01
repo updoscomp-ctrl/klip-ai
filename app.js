@@ -3,10 +3,11 @@ let fx=()=>{};
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const WA='https://wa.me/972504228878?text=';
 $$('[data-wa]').forEach(a=>a.href=WA+encodeURIComponent(a.dataset.wa||'היי, ראיתי את האתר ואני רוצה סרטון לעסק שלי'));
-const hv=$('#flat'),calm=!!window.STILL,small=innerWidth<760,wide=/^(ad|eduday|edu70)$/;
+const hv=$('#flat'),calm=!!window.STILL,small=innerWidth<760,wide=/^(ad|eduday|edu70|bouzouki)$/;
 
 /* gallery: file, kind (client | shop | event), title, line */
 const V=[
+ ['bouzouki','music','LIROX – BOUZOUKI TRIP','קליפ מלא לטראק פסייטראנס, בינה מלאכותית ועריכה מקצועית'],
  ['site','shop','האתר החדש של אפדוס','האווטאר לוקח את הצופים לסיור באתר'],
  ['skin','shop','מדבקת גב בהתאמה אישית','סרטון מבצע לחג החנוכה'],
  ['ps5','shop','הגרלת PS5','סרטון שהפקנו להגרלה באפדוס, עם שלבי השתתפות ברורים'],
@@ -27,10 +28,10 @@ const V=[
  ['notme','shop','זה לא באמת אני','האווטאר מציג את עצמו ואת המעבדה']
 ];
 /* who the film was made for, set like an opening credit */
-const CR={ad:['מכשיר לחיים','אפדוס מחשבים וסלולר'],edu70:['70 שנות חינוך וצמיחה','מחלקת החינוך<br>עיריית מעלות־תרשיחא'],eduday:['יום בחיי מחנך','מחלקת החינוך<br>עיריית מעלות־תרשיחא']};
-const K=[['','הכול'],['client','לקוחות'],['shop','אפדוס']];
+const CR={bouzouki:['BOUZOUKI TRIP','קליפ מוזיקלי<br>LIROX'],ad:['מכשיר לחיים','אפדוס מחשבים וסלולר'],edu70:['70 שנות חינוך וצמיחה','מחלקת החינוך<br>עיריית מעלות־תרשיחא'],eduday:['יום בחיי מחנך','מחלקת החינוך<br>עיריית מעלות־תרשיחא']};
+const K=[['','הכול'],['client','לקוחות'],['shop','אפדוס'],['music','קליפים']];
 const rail=$('#rail'),dlg=$('#dlg');
-rail.innerHTML=V.map(v=>`<button class="card${/^(ad|eduday|edu70)$/.test(v[0])?" wide":""}" type="button" data-k="${v[1]}" data-play="${v[0]}" aria-label="${v[2]}${CR[v[0]]?`, ${CR[v[0]].join(" ")}`:""}"><i><picture>${/^(ad|eduday|edu70)$/.test(v[0])?`<source media="(min-width:1000px)" srcset="media/${v[0]}-w.webp">`:""}<img src="media/${v[0]}-c.webp?r=4" alt="" decoding="async"></picture><s></s>${CR[v[0]]?`<span class="cr"><small>${CR[v[0]][0]}</small><b>${CR[v[0]][1]}</b></span>`:''}</i><em>${v[2]}</em></button>`).join('');
+rail.innerHTML=V.map(v=>`<button class="card${/^(ad|eduday|edu70|bouzouki)$/.test(v[0])?" wide":""}" type="button" data-k="${v[1]}" data-play="${v[0]}" aria-label="${v[2]}${CR[v[0]]?`, ${CR[v[0]].join(" ")}`:""}"><i><picture>${/^(ad|eduday|edu70|bouzouki)$/.test(v[0])?`<source media="(min-width:1000px)" srcset="media/${v[0]}-w.webp">`:""}<img src="media/${v[0]}-c.webp?r=4" alt="" decoding="async"></picture><s></s>${CR[v[0]]?`<span class="cr"><small>${CR[v[0]][0]}</small><b>${CR[v[0]][1]}</b></span>`:''}</i><em>${v[2]}</em></button>`).join('');
 $('#chips').innerHTML=K.map((k,i)=>`<button type="button" data-f="${k[0]}" aria-pressed="${!i}">${k[1]}</button>`).join('');
 const cards=$$('.card'); let cur=null, seen=false, tick=0;
 const vis=()=>cards.filter(c=>!c.hidden);
@@ -100,7 +101,7 @@ if(!calm)setInterval(()=>{const n=performance.now(),dt=Math.min(300,n-last);last
 const full=$('#full');
 const reel=on=>{const f='media/'+(on?'hero':'mix')+(small?'':'-hd')+'.mp4?r=4';if(!hv.src.endsWith(f)){hv.src=f;hv.load()}};
 const quiet=()=>{if(!hv.muted){hv.muted=true;reel(false);hv.play().catch(()=>{})}$('#snd span').textContent='שמעו את האווטאר'};
-function play(id){$('#ferr').hidden=true;fx('boom');quiet();full.poster=`media/${id}.jpg`;dlg.classList.add('wait');full.src=`media/${id}${id==='ad'&&small?'-m':''}.mp4?r=4`;dlg.showModal();$$('video').forEach(v=>v!==full&&v!==cv&&v!==hv&&v.pause());full.play().catch(()=>{})}
+function play(id){if(id==='bouzouki'){window.open('https://youtu.be/w46qokomwvI','_blank','noopener');return}$('#ferr').hidden=true;fx('boom');quiet();full.poster=`media/${id}.jpg`;dlg.classList.add('wait');full.src=`media/${id}${id==='ad'&&small?'-m':''}.mp4?r=4`;dlg.showModal();$$('video').forEach(v=>v!==full&&v!==cv&&v!==hv&&v.pause());full.play().catch(()=>{})}
 dlg.addEventListener('close',()=>{const seenNow=v=>{const r=v.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight};$$('.cp video,.card video,.scr video,.of video,#exv').forEach(v=>!calm&&seenNow(v)&&v.play().catch(()=>{}));full.pause();full.removeAttribute('src');full.load()});
 full.addEventListener('playing',()=>dlg.classList.remove('wait'));full.addEventListener('waiting',()=>dlg.classList.add('wait'));full.addEventListener('error',()=>{dlg.classList.remove('wait');if(full.hasAttribute('src'))$('#ferr').hidden=false});
 $('#shut').onclick=()=>dlg.close();dlg.addEventListener('close',()=>setTimeout(()=>fx('close'),40));dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
@@ -141,6 +142,7 @@ const S=[
  ['סרטון עם אווטאר','מצטלמים פעם אחת, ומכאן הדמות שלכם מדברת בכל סרטון חדש',['דמות וקול שנראים ונשמעים כמוכם','סרטונים חדשים מטקסט בלבד','כתוביות וגרפיקה'],'צילום קצר שלכם ואישור להשתמש בפנים ובקול',['track','notme','theft']],
  ['השקה או הגרלה','סרטון שמייצר עניין סביב מוצר חדש, אירוע או הגרלה',['פתיחה שעוצרת את הגלילה','הצגת המוצר מכל זווית','הסבר ברור איך משתתפים או קונים'],'פרטי המוצר או ההגרלה ותאריכים',['gaming','ps5']],
  ['אנימציה וסצנות AI','דמויות, מקומות וסיפורים שאי אפשר לצלם',['עיצוב דמויות ועולם','סיפור שלם עם דיאלוג וקריינות','מתאים גם לאירועים ולארגונים'],'הרעיון, למי זה מיועד ומה המסר',['eduday','city','pov']],
+ ['קליפ לשיר או לטראק','קליפ מלא עם סיפור אחד רצוף, לאמנים ולעסקים',['רעיון ובימוי לפי השיר','סצנות ודמויות בעזרת AI','עריכה שנופלת על הקצב'],'את השיר, כמה תמונות ואת הרעיון שלכם',['bouzouki']],
  ['סרט לעירייה או לארגון','סרט שמספר את הסיפור שלכם לכנס, לאירוע או לציון דרך',['תחקיר, תסריט ובימוי','שילוב ארכיון, צילום, אנימציה ו־AI','קריינות, מוזיקה מקורית וכתוביות'],'מה המטרה, מי הקהל, מתי האירוע ואילו חומרים יש',['edu70','eduday','miwho']]
 ];
 const of=$('#of');let sv=0,ex=0;
@@ -238,7 +240,7 @@ const FX={tick:[0,.37,.5],whoosh:[.49,1.02,.42],pick:[1.63,1.16,.5],boom:[2.91,3
 fx=(k,v=1)=>{if(!fxB||!mOn||ac.state!=='running'||document.hidden||(full&&!full.paused&&k!=='boom'))return;const n=performance.now();if(n-fxAt<70)return;fxAt=n;const q=FX[k],s=ac.createBufferSource(),g=ac.createGain();s.buffer=fxB;g.gain.value=q[2]*v*Math.pow(vs.value/100,1.2);s.connect(g);g.connect(fxG);s.start(0,q[0],q[1])};
 const mShow=()=>{const p=!!mOn;const live=p&&!!ac&&ac.state==='running';mb.classList.toggle('live',live);mb.setAttribute('aria-label',live?'השתקה, מוזיקת רקע':'הפעלה, מוזיקת רקע');mb.title=live?'לחצו להשתקה':'לחצו להפעלה';mb.querySelector('.lb').innerHTML=live?'<s>השתקה</s>':'<s>הפעלה</s>'};
 const paint=()=>vs.style.setProperty('--v',(mOn?vs.value:0)+'%'),lvl=()=>.95*Math.pow(vs.value/100,1.6);paint();
-const mSet=()=>{if(!ac)return;const go=mOn&&!dlg.open&&hv.muted&&!document.hidden,n=ac.currentTime;mg.gain.cancelScheduledValues(n);mg.gain.setTargetAtTime(go?lvl():0,n,go?(loud?.05:.7):.12);loud=true;if(go){mLoad();ac.resume()}};
+const mSet=()=>{if(!ac)return;const go=mOn&&!dlg.open&&hv.muted&&$('#mvv').muted&&!document.hidden,n=ac.currentTime;mg.gain.cancelScheduledValues(n);mg.gain.setTargetAtTime(go?lvl():0,n,go?(loud?.05:.7):.12);loud=true;if(go){mLoad();ac.resume()}};
 let mGot=0;function mLoad(){if(mGot||!ac)return;mGot=1;fetch('media/klip-music.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((y,n)=>ac.decodeAudioData(b,y,n))).then(b=>{const s=ac.createBufferSource();s.buffer=b;s.loop=true;s.loopEnd=Math.min(b.duration,LOOP);s.connect(mg);s.start();mSet()}).catch(()=>{mGot=0});}
 function mStart(){if(ac)return;const X=window.AudioContext||window.webkitAudioContext;if(!X)return;ac=new X();ac.addEventListener('statechange',()=>{mShow();mSet()});mg=ac.createGain();mg.gain.value=0;mg.connect(ac.destination);fxG=ac.createGain();fxG.connect(ac.destination);fetch('media/fx.mp3').then(r=>r.arrayBuffer()).then(b=>new Promise((y,n)=>ac.decodeAudioData(b,y,n))).then(b=>fxB=b).catch(()=>{});
 mLoad();mShow()}
@@ -279,4 +281,9 @@ $('#ab').onclick=()=>{show();d.showModal()};d.querySelector('[data-close]').oncl
 /* quiet touches: a soft rush of air the first time a section opens, a glass tick on buttons and questions */
 {const met=new Set(),io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!met.has(e.target)){met.add(e.target);fx('air')}}),{threshold:.35});$$('main>section:not(#work)').forEach(x=>io.observe(x));
 document.addEventListener('click',e=>{const b=e.target.closest('a,summary,button');if(b&&!b.closest('#kinds,#looks,#of,#rail,.o1,.sc,.scr')&&!b.matches('#watch,#bigb,[data-film],[data-ad],#shut,#mus'))fx(b.matches('nav a,#tabs a')?'whoosh':'tick')})}
+/* the music video clip: loops quietly, the button turns its sound on and the site music steps aside */
+{const v=$('#mvv'),b=$('#mvs');const set=on=>{v.muted=!on;b.setAttribute('aria-pressed',on);b.textContent=on?'השתקה':'שמעו את הקטע';mSet()};
+b.onclick=()=>{const on=v.muted;if(on){v.currentTime=0;v.play().catch(()=>{})}set(on)};
+new IntersectionObserver(([e])=>{clearTimeout(v.t);if(e.isIntersecting){if(!calm)v.t=setTimeout(()=>v.play().catch(()=>{}),v.currentTime?0:2800)}else{v.pause();if(!v.muted)set(false)}},{threshold:.25}).observe(v);
+dlg.addEventListener('close',()=>{const r=v.getBoundingClientRect();if(!calm&&r.bottom>0&&r.top<innerHeight)v.play().catch(()=>{})})}
 }
