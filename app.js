@@ -7,7 +7,6 @@ const hv=$('#flat'),calm=!!window.STILL,small=innerWidth<760,wide=/^(ad|eduday|e
 
 /* gallery: file, kind (client | shop | event), title, line */
 const V=[
- ['bouzouki','music','LIROX – BOUZOUKI TRIP','קליפ מלא לטראק פסייטראנס, בינה מלאכותית ועריכה מקצועית'],
  ['site','shop','האתר החדש של אפדוס','האווטאר לוקח את הצופים לסיור באתר'],
  ['skin','shop','מדבקת גב בהתאמה אישית','סרטון מבצע לחג החנוכה'],
  ['ps5','shop','הגרלת PS5','סרטון שהפקנו להגרלה באפדוס, עם שלבי השתתפות ברורים'],
@@ -18,6 +17,7 @@ const V=[
  ['theft','shop','גנבו לי את הטלפון','פתיחה כמו מצלמת אבטחה, ואז שלושה טיפים'],
  ['track','shop','ככה תדעו שלא עוקבים אחריכם','ארבע בדיקות פרטיות בדקה אחת'],
  ['mavrik','client','המבריק, שטיפת רכב','תמונות פשוטות של העסק הפכו לפרסומת'],
+ ['bouzouki','music','LIROX – BOUZOUKI TRIP','קליפ מלא לטראק פסייטראנס'],
  ['ad','shop','מכשיר לחיים','פרסומת קולנועית לאפדוס מחשבים וסלולר'],
  ['edu70','client','70 שנות חינוך וצמיחה','סרט לעיריית מעלות־תרשיחא'],
  ['eduday','client','יום בחיי מחנך','סרט אנימציה לעיריית מעלות־תרשיחא'],
@@ -87,7 +87,7 @@ $('#next').onclick=()=>step(1);$('#prev').onclick=()=>step(-1);
 rail.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();step(1)}if(e.key==='ArrowRight'){e.preventDefault();step(-1)}});
 $('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));cards.forEach(c=>c.hidden=!!b.dataset.f&&c.dataset.k!==b.dataset.f);cur=null;home()};
 const seer=new IntersectionObserver(es=>es.forEach(e=>{seen=e.isIntersecting;seen?preview(cur):cards.forEach(c=>{const v=c.querySelector('video');v&&v.remove()})}),{rootMargin:'100px'});seer.observe(rail);
-function home(){const l=vis(),c=l.find(x=>x.dataset.play==='ad')||l[l.length>>1];rail.style.scrollSnapType='none';rail.scrollLeft=c.offsetLeft+c.offsetWidth/2-rail.clientWidth/2;requestAnimationFrame(()=>{rail.style.scrollSnapType='';lay()})}
+function home(){const l=vis(),c=l.find(x=>x.dataset.play==='bouzouki')||l[l.length>>1];rail.style.scrollSnapType='none';rail.scrollLeft=c.offsetLeft+c.offsetWidth/2-rail.clientWidth/2;requestAnimationFrame(()=>{rail.style.scrollSnapType='';lay()})}
 home();
 /* opening: the cards fan out, then the row moves on by itself until someone takes over */
 if(fan<1){const t0=performance.now()+250,f=n=>{const k=Math.min(1,Math.max(0,(n-t0)/1500));fan=1-(1-k)**4;lay();k<1&&requestAnimationFrame(f)};requestAnimationFrame(f)}
